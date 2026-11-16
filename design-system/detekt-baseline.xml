@@ -35,7 +35,7 @@
     <ID>LongMethod:PvotAdjustmentSheet.kt:@Composable public fun PvotRuler</ID>
     <ID>LongMethod:PvotCallActionButton.kt:@Composable public fun PvotCallActionButton</ID>
     <ID>LongMethod:PvotCallButton.kt:@OptIn(ExperimentalFoundationApi::class) @Composable public fun PvotCallButton</ID>
-    <ID>LongMethod:PvotDayStrip.kt:@Composable public fun PvotDayStrip</ID>
+    <ID>LongMethod:PvotDayStrip.kt:@RequiresApi(Build.VERSION_CODES.O) @Composable public fun PvotDayStrip</ID>
     <ID>LongMethod:PvotDialog.kt:@Composable public fun PvotDialog</ID>
     <ID>LongMethod:PvotDialog.kt:@Composable public fun PvotDialogContent</ID>
     <ID>LongMethod:PvotFastScroller.kt:@Composable private fun FastScroller</ID>

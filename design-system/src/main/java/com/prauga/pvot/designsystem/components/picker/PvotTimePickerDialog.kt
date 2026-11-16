@@ -3,6 +3,8 @@
 
 package com.prauga.pvot.designsystem.components.picker
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,6 +28,7 @@ import java.time.LocalTime
  * @param modifier Modifier for the dialog's card
  * @param title The dialog's title, or null for none
  */
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 public fun PvotTimePickerDialog(
     visible: Boolean,

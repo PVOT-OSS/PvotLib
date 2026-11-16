@@ -108,6 +108,10 @@ versions add to it, and patch versions only fix things. `design-system`, `core-u
 - `design-system`: `PvotScreenScaffold` and `PvotGlassSurface` give their content the theme's
   `onSurface` as content color (a `contentColor` parameter on the glass surface), so text and icons
   without their own color stay readable in dark mode.
+- `design-system` and `core-ui`: minimum SDK 24 (was 27), so apps that still support Android 7 can
+  use their components. `PvotClockPicker`, `PvotTimePickerDialog`, `PvotDateHeader` and `PvotDayStrip`
+  need API 26 (`java.time`) and say so with `@RequiresApi`; reduced motion is read from the animator
+  scale below Android 8.
 - The glass bends the other way, as iOS does: the rim pulls what lies just inside it out to the
   edge, as a drop of water does, instead of showing what lies outside. The default
   `PvotGlassStyle` follows Glisse's measured defaults: the bend reaches 0.45 of the shorter side,
