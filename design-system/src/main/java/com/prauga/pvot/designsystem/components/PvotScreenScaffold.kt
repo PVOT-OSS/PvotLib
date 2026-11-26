@@ -84,6 +84,9 @@ public object PvotScreenScaffoldDefaults {
  * @param overlay Sheets, dialogs and anything else drawn last, over everything
  * @param fullBleedContent Whether the content runs under a camera cutout or navigation bar at the
  *   sides, as a photo grid does; it then keeps its own text and controls clear of them
+ * @param sampleContent Whether the chrome's glass frosts the content under it. Pass false when the
+ *   content hosts a WebView: it draws through a native callback that runs once per frame, so
+ *   copying it into the glass crashes the render thread. The glass then shows its tint alone
  * @param content The screen, given the padding that clears the top bar, or the status bar when
  *   there is no top bar; unless [fullBleedContent], it is already kept clear of a camera cutout or
  *   navigation bar at the sides
@@ -99,6 +102,7 @@ public fun PvotScreenScaffold(
     snackbarHost: @Composable () -> Unit = {},
     overlay: @Composable BoxScope.() -> Unit = {},
     fullBleedContent: Boolean = false,
+    sampleContent: Boolean = true,
     content: @Composable (PaddingValues) -> Unit,
 ) {
     val density = LocalDensity.current
@@ -121,11 +125,10 @@ public fun PvotScreenScaffold(
             Box(
                 modifier =
                     Modifier.fillMaxSize()
-                        // The background goes inside the backdrop: glass frosts what is recorded
-                        // there,
-                        // and a backdrop without an opaque background lets the content show through
-                        // sharp.
-                        .pvotGlassBackdrop(backdrop)
+                        // The background goes inside the backdrop: glass frosts what is
+                        // recorded there, and a backdrop without an opaque background lets the
+                        // content show through sharp.
+                        .then(if (sampleContent) Modifier.pvotGlassBackdrop(backdrop) else Modifier)
                         .background(MaterialTheme.colorScheme.background),
             ) {
                 background()
@@ -144,7 +147,9 @@ public fun PvotScreenScaffold(
                     }
                 }
             }
-            CompositionLocalProvider(LocalPvotGlassBackdrop provides backdrop) {
+            CompositionLocalProvider(
+                LocalPvotGlassBackdrop provides backdrop.takeIf { sampleContent },
+            ) {
                 Box(
                     modifier =
                         Modifier.align(Alignment.TopCenter)
