@@ -92,6 +92,9 @@ versions add to it, and patch versions only fix things. `design-system`, `core-u
   Camera page. They come from the PVOT Camera app's Compose screen.
 
 ### Changed
+- `design-system`: `PvotScreenScaffold` and `PvotGlassSurface` give their content the theme's
+  `onSurface` as content color (a `contentColor` parameter on the glass surface), so text and icons
+  without their own color stay readable in dark mode.
 - The glass bends the other way, as iOS does: the rim pulls what lies just inside it out to the
   edge, as a drop of water does, instead of showing what lies outside. The default
   `PvotGlassStyle` follows Glisse's measured defaults: the bend reaches 0.45 of the shorter side,
