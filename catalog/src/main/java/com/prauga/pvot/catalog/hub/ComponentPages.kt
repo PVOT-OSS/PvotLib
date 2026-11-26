@@ -317,6 +317,7 @@ private fun OnboardingDemo(
                 primaryActionLabel = "I saved it",
                 onPrimaryAction = { onStep(2) },
                 dismissible = false,
+                secure = true,
             ) {
                 DemoWords.chunked(3).forEachIndexed { row, words ->
                     Row(horizontalArrangement = Arrangement.spacedBy(PvotSpacing.S)) {
@@ -720,7 +721,8 @@ internal fun OverlaysPage(onBack: () -> Unit) {
         }
         DemoSection(
             title = "Onboarding sheet",
-            caption = "One sheet steps through a setup flow; the second step can't be dismissed",
+            caption =
+                "One sheet steps through a setup flow; the second step can't be dismissed or screenshotted",
         ) {
             TextButton(
                 onClick = {

@@ -39,6 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.SecureFlagPolicy
 import com.prauga.pvot.designsystem.components.button.PvotButton
 import com.prauga.pvot.designsystem.components.button.PvotButtonStyle
 import com.prauga.pvot.designsystem.theme.PvotSpacing
@@ -73,6 +74,8 @@ public object PvotOnboardingSheetDefaults {
  * @param secondaryActionLabel Text of a quieter button under the main one, such as "Not now"
  * @param onSecondaryAction Called when the secondary button is tapped
  * @param dismissible Whether the user can close the sheet without finishing the step
+ * @param secure Whether to keep the sheet out of screenshots and the recent-apps preview, for a
+ *   step that shows a secret such as a recovery phrase
  * @param onDismissRequest Called when a dismissible sheet is dragged away, its scrim tapped or back
  *   pressed
  * @param content Extra content between the message and the buttons; it scrolls with the header
@@ -91,6 +94,7 @@ public fun PvotOnboardingSheet(
     secondaryActionLabel: String? = null,
     onSecondaryAction: (() -> Unit)? = null,
     dismissible: Boolean = true,
+    secure: Boolean = false,
     onDismissRequest: () -> Unit = {},
     content: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
@@ -123,7 +127,12 @@ public fun PvotOnboardingSheet(
         tonalElevation = 0.dp,
         scrimColor = Color.Black.copy(alpha = PvotBottomSheetDefaults.ScrimAlpha),
         dragHandle = if (dismissible) ({ PvotSheetHandle() }) else null,
-        properties = ModalBottomSheetProperties(shouldDismissOnBackPress = dismissible),
+        properties =
+            ModalBottomSheetProperties(
+                securePolicy = if (secure) SecureFlagPolicy.SecureOn else SecureFlagPolicy.Inherit,
+                shouldDismissOnBackPress = dismissible,
+                shouldDismissOnClickOutside = dismissible,
+            ),
     ) {
         Column(
             modifier =
