@@ -91,8 +91,8 @@ public object PvotAdjustmentSheetDefaults {
     public fun colors(
         accentColor: Color = MaterialTheme.colorScheme.primary,
         contentColor: Color = MaterialTheme.colorScheme.onSurface,
-        choiceColor: Color = contentColor.copy(alpha = 0.08f),
-        selectedChoiceColor: Color = contentColor.copy(alpha = 0.2f),
+        choiceColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        selectedChoiceColor: Color = MaterialTheme.colorScheme.primaryContainer,
     ): PvotAdjustmentColors =
         PvotAdjustmentColors(accentColor, contentColor, choiceColor, selectedChoiceColor)
 }

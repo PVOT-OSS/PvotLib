@@ -47,14 +47,14 @@ public object PvotLinearProgressDefaults {
     public val Height: Dp = 4.dp
 
     /** Height of the touch area of a bar that seeks, round the thin bar. */
-    public val SeekTouchHeight: Dp = 24.dp
+    public val SeekTouchHeight: Dp = 48.dp
 
-    /** Colors from the theme: `primary` done, a faint `onSurface` to go. */
+    /** Colors from the theme: `primary` done, an opaque surface step to go. */
     @Composable
     public fun colors(): PvotLinearProgressColors =
         PvotLinearProgressColors(
             indicatorColor = MaterialTheme.colorScheme.primary,
-            trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = TrackAlpha),
+            trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
         )
 
     /** Opacity of the track color. */

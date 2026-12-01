@@ -67,13 +67,16 @@ public object PvotControlPanelDefaults {
     /** A tile's height, its circle and its label. */
     public val TileHeight: Dp = 110.dp
 
-    /** Colors from [MaterialTheme]: the primary color for a tile that is on. */
+    /**
+     * Colors from [MaterialTheme]: opaque tiles, the accent's container for a tile that is on, so
+     * neither washes out over a live camera preview.
+     */
     @Composable
     public fun tileColors(
         contentColor: Color = MaterialTheme.colorScheme.onSurface,
-        activeContentColor: Color = MaterialTheme.colorScheme.primary,
-        containerColor: Color = contentColor.copy(alpha = 0.1f),
-        activeContainerColor: Color = contentColor.copy(alpha = 0.2f),
+        activeContentColor: Color = MaterialTheme.colorScheme.onPrimaryContainer,
+        containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        activeContainerColor: Color = MaterialTheme.colorScheme.primaryContainer,
     ): PvotControlTileColors =
         PvotControlTileColors(
             contentColor,

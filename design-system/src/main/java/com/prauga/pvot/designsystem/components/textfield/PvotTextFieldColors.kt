@@ -56,7 +56,7 @@ public object PvotTextFieldDefaults {
     /** Text field colors derived from [colorScheme], each overridable. */
     public fun colors(
         colorScheme: ColorScheme,
-        containerColor: Color = colorScheme.onSurface.copy(alpha = 0.07f),
+        containerColor: Color = colorScheme.surfaceContainerHigh,
         focusedBorderColor: Color = colorScheme.primary,
         errorColor: Color = colorScheme.error,
         textColor: Color = colorScheme.onSurface,

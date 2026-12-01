@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -95,7 +96,7 @@ public object PvotSwitchDefaults {
     public fun colors(
         colorScheme: ColorScheme,
         checkedTrackColor: Color = colorScheme.primary,
-        uncheckedTrackColor: Color = colorScheme.onSurface.copy(alpha = 0.18f),
+        uncheckedTrackColor: Color = colorScheme.surfaceContainerHighest,
         thumbColor: Color = ThumbColor,
     ): PvotSwitchColors =
         PvotSwitchColors(
@@ -144,6 +145,8 @@ public fun PvotSwitch(
             animationSpec = if (dragging) PvotMotion.followSpring() else PvotMotion.slideSpring(),
             label = "pvotSwitchPosition",
         )
+    val heldLens =
+        MaterialTheme.colorScheme.onSurface.copy(alpha = PvotGlassDefaults.HeldLensAlpha)
     val lift by
         animateFloatAsState(
             targetValue = if (lifted) 1f else 0f,
@@ -265,10 +268,10 @@ public fun PvotSwitch(
                     .size(diameter)
                     .then(
                         if (lift > 0f) {
-                            Modifier.pvotGlass(
-                                backdrop,
-                                PvotGlassDefaults.CapsuleRadius,
-                                PvotGlassDefaults.lensStyle(lift),
+                            // Held, the thumb lifts into a plain, lighter lens with a lit rim.
+                            Modifier.background(
+                                heldLens.copy(alpha = heldLens.alpha * lift),
+                                CircleShape,
                             )
                         } else {
                             Modifier

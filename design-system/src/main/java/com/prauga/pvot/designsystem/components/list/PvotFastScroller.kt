@@ -103,7 +103,7 @@ public object PvotFastScrollerDefaults {
     /** The scroller's colors taken from [colorScheme]. */
     public fun colors(colorScheme: ColorScheme): PvotFastScrollerColors =
         PvotFastScrollerColors(
-            thumbColor = colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+            thumbColor = colorScheme.outline,
             activeThumbColor = colorScheme.primary,
             bubbleContainerColor = colorScheme.primary,
             bubbleContentColor = colorScheme.onPrimary,

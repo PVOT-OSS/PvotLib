@@ -97,13 +97,13 @@ public object PvotListRowDefaults {
     public fun colors(
         colorScheme: ColorScheme,
         containerColor: Color = Color.Transparent,
-        selectedContainerColor: Color = colorScheme.primary.copy(alpha = 0.14f),
+        selectedContainerColor: Color = colorScheme.primaryContainer,
         titleColor: Color = colorScheme.onSurface,
         supportingTextColor: Color = colorScheme.onSurfaceVariant,
         leadingColor: Color = colorScheme.onSurfaceVariant,
         trailingColor: Color = colorScheme.onSurfaceVariant,
-        iconContainerColor: Color = colorScheme.primary.copy(alpha = 0.14f),
-        iconColor: Color = colorScheme.primary,
+        iconContainerColor: Color = colorScheme.primaryContainer,
+        iconColor: Color = colorScheme.onPrimaryContainer,
         valueColor: Color = colorScheme.primary,
     ): PvotListRowColors =
         PvotListRowColors(
