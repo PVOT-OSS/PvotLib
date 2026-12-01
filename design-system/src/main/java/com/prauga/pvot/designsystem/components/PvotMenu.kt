@@ -84,6 +84,7 @@ import com.prauga.pvot.designsystem.effects.PvotGlassDefaults
 import com.prauga.pvot.designsystem.effects.PvotGlassMaterial
 import com.prauga.pvot.designsystem.effects.pvotGlassPress
 import com.prauga.pvot.designsystem.motion.PvotDurations
+import com.prauga.pvot.designsystem.theme.PvotCorners
 import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
@@ -156,7 +157,7 @@ public object PvotMenuDefaults {
     public val TitleHeight: Dp = 36.dp
 
     /** Corner radius of the open menu. */
-    public val CornerRadius: Dp = 20.dp
+    public val CornerRadius: Dp = PvotCorners.ExtraLarge
 
     /** Diameter of the trigger button. */
     public val TriggerSize: Dp = 48.dp

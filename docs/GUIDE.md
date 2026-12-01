@@ -93,49 +93,79 @@ A View-based app does not need Compose to look Pvot: see [XML and View-based app
 
 ## 2. Color
 
-Read colors from `MaterialTheme.colorScheme`. The Pvot palette fills every Material role in a
-light and a dark arrangement (`PvotPrimaryLight`, `PvotOnPrimaryDark`, …, `PvotScrim`), exposed
-as `PvotLightColorScheme` and `PvotDarkColorScheme`.
+Pvot is **dark only**. There is no light arrangement; [LIGHT_MODE.md](LIGHT_MODE.md) records how one
+would be derived if it is ever wanted.
 
-| Role | Light | Dark |
+The look is near-neutral grey ground with colour in a few places: the selected tab, the thumb and
+fill of a control, a container, and the glow behind the glass at the top of a screen. No surface
+ever turns into the accent.
+
+**Accents.** An app picks one `PvotAccent` and the whole scheme is derived from it by
+`pvotColorScheme(accent)`; `PvotAppTheme(accent = ...)` does this for you, and eases every role to a
+new accent when it changes. `PvotTheme.accent` reads the accent in scope. Each accent is a `main`
+(Material `primary`), a `partner` (`secondary`, the far side of the glow, gradients), a `soft` tone
+(`tertiary`, text on an accent container) and `onMain`. All ten are tuned to the same brightness,
+each a vivid pastel: lifted toward light at nearly the most chroma sRGB can show at that lightness
+(OKLCH), so every one passes the same contrast on the same surfaces (`PvotAccentTest` checks every
+pair).
+
+| `PvotAccent` | main | partner |
 |---|---|---|
-| primary | `#5A4BFF` | `#8577FF` |
-| secondary | `#1F6FFF` | `#6FA3FF` |
-| tertiary | `#E5287A` | `#FF6BA6` |
-| error | `#BA1A1A` | `#FFB4AB` |
-| background / surface | `#FFFFFF` | `#000000` |
-| surfaceVariant | `#EEE9FF` | `#231F36` |
+| `Azure` | `#39A4FD` | `#2BD5E7` |
+| `Sky` | `#18D2FD` | `#2BDBB7` |
+| `Teal` | `#18D3BF` | `#2BE26A` |
+| `Green` | `#17DB69` | `#A5D125` |
+| `Lime` | `#94EE18` | `#2BDCB1` |
+| `Sunflower` | `#FECD49` | `#FCA862` |
+| `Tangerine` | `#FE9054` | `#FC9FAD` |
+| `Red` | `#FD7273` | `#FCA677` |
+| `Pink` | `#FE82B8` | `#FCA584` |
+| `Lilac` (default) | `#BC8BFD` | `#FC9BC6` |
+
+**Neutrals.** The ground sits just off black (`#0D0D0E`), and surfaces step up by lightness
+(`surfaceContainerLow` `#131315` to `surfaceContainerHighest` `#27272A`). Every grey takes a faint
+tint of the accent, 3 to 8 percent, so a Teal app reads a little cool and a Tangerine one a little
+warm. Containers mix the hue into the base surface (`primaryContainer` is 32 percent of `main`).
 
 **Semantic roles.** Material has no success or warning role, so `PvotTheme.extendedColors` adds
 them: `success`, `onSuccess`, `successContainer`, `onSuccessContainer` and the four `warning`
-roles, arranged as the Material roles are (`PvotLightExtendedColors`, `PvotDarkExtendedColors`,
-passed to `PvotAppTheme` as `extendedColors`). Success is an answer button or a saved state;
-warning a caution that is not an error, such as a call on hold. Errors keep `colorScheme.error`.
-The hues stay the same under dynamic color. Every pair meets 4.5:1.
+roles (`PvotDefaultExtendedColors`, passed to `PvotAppTheme` as `extendedColors`). Success is an
+answer button or a saved state; warning a caution that is not an error, such as a call on hold.
+Errors keep `colorScheme.error` (`#FF6B6E`). These hues stay the same under every accent and under
+dynamic color. Every pair meets 4.5:1.
 
-| Role | Light | Dark |
-|---|---|---|
-| success | `#137A3F` | `#5FD48A` |
-| successContainer | `#B9F0C8` | `#005A2C` |
-| warning | `#8A5A00` | `#F5C451` |
-| warningContainer | `#FFDEA6` | `#634100` |
+| Role | Value |
+|---|---|
+| success | `#5FD48A` |
+| successContainer | `#1C3A28` |
+| warning | `#F5C451` |
+| warningContainer | `#3D3218` |
 
 Component colors come from each component's `*Defaults` object and are never read from the theme
 directly; see [Components](#6-components).
 
 ## 3. Typography
 
-`PvotTypography` overrides `bodyLarge` (16sp / 24sp, 0.5sp tracking, normal weight); every other
-style is the Material default.
+`PvotTypography` sets every style in **Plus Jakarta Sans**, bundled as one variable font
+(`pvot_plus_jakarta_sans`, SIL Open Font License) and exposed as `PvotFontFamily`. Display and
+headline styles are bold with tight tracking (down to -0.03em), titles and labels semi-bold, body
+regular with a little tracking. Use tabular figures (`fontFeatureSettings = "tnum"`) for numbers
+that change.
 
 ## 4. Shape & spacing
 
+Corners come in four radii only: **12, 14, 16 and 18dp** (`PvotCorners.Small`, `Medium`, `Large`,
+`ExtraLarge`). Nothing is rounder than 18dp except a true circle or capsule; a larger radius makes
+a surface look inflated and cartoonish. The one exception is `PvotNavBar`, which keeps its
+capsule bar and capsule items (`PvotNavBarSizes`).
+
 | `PvotShapes` | Value | Used by |
 |---|---|---|
-| `Small` | 8dp corners | `PvotSkeleton` |
-| `Card` | 16dp corners | `PvotCard` |
-| `Selection` | 20dp corners | picker selection row |
-| `Pill` | circle | unselected nav item |
+| `Small` | 12dp corners | `PvotSkeleton`, chips, swatches |
+| `Selection` | 14dp corners | picker selection row, rows inside a card |
+| `Card` | 16dp corners | `PvotCard`, `PvotGlassCard` |
+| `Overlay` | 18dp corners | `PvotDialog`, sheets, menus, floating panels |
+| `Pill` | circle | avatars, thumbs, round and capsule controls |
 
 | `PvotSpacing` | Value | Used for |
 |---|---|---|
@@ -151,6 +181,8 @@ style is the Material default.
 | `Short` | 200 | quick state changes, e.g. a nav item scaling on selection |
 | `Medium` | 240 | a nav item growing into or out of its pill |
 | `Long` | 260 | a list item revealing into place |
+| `ThemeChange` | 420 | every color role easing to a new accent |
+| `GlowBreath` | 14000 | one slow breath of the glow behind the glass |
 
 `PvotMotion` holds the rest:
 
@@ -178,7 +210,8 @@ point of touch, and on release it springs back past its size on `ReleaseSpring`.
 
 **Lift to lens:** a thumb or selection held under the finger lifts into a lens over its track
 (`liftSpring`), follows the finger (`followSpring`), and settles where it is let go
-(`slideSpring`). `PvotSegmentedControl`, `PvotNavBar`, `PvotSlider` and `PvotSwitch` do this; the
+(`slideSpring`). `PvotSegmentedControl`, `PvotSlider` and `PvotSwitch` do this (`PvotNavBar` lifts its
+pill into a plain lighter lens with a rim instead, on `quickSpring`, `restSpring` and `glideSpring`); the
 lens is `pvotGlass` over the control's own content marked as a `pvotGlassBackdrop`, in
 `PvotGlassDefaults.lensStyle(lift)`. A quick swipe up or down that starts on such a control still
 scrolls the list; a press that rests `TouchHoldMillis`, or a drag already under way along the
@@ -223,19 +256,23 @@ Box {
 
 | Android | What the glass shows |
 |---|---|
-| 13+ | frost and the bending rim |
-| 12 | frost |
-| 11 and older | the tint alone |
+| 12+ | the frost and the smoked glass |
+| 11 and older | the tint alone (solid) |
 
 **How much glass:** `LocalPvotGlassIntensity` (0 to 1, default 1) is read by every glass in the tree,
-including `PvotNavBar`, `PvotTopBar`, `PvotGlassCard` and `PvotGlassIconButton`. 1 is the full
-effect. `PvotGlassDefaults.FrostedIntensity` (0.1) is a frosted blur with a surface-colored tint and
-no edge lens, rim or light, which is what a frosted header or bar looks like.
-`PvotGlassDefaults.SolidIntensity` (0) is an opaque surface with no blur at all, which costs
-nothing: the stop for a user who wants no transparency. Below `PvotGlassDefaults.LensThreshold`
-the edge lens is switched off entirely, so the glass stops paying for it. For a style of your own,
-`PvotGlassDefaults.style(intensity, base)` returns `base` at that intensity, and
-`pvotGlassRim(alpha = intensity)` fades the rim.
+including `PvotNavBar`, `PvotTopBar`, `PvotGlassCard` and `PvotGlassIconButton`. It has three stops:
+
+| Stop | Value | Look |
+|---|---|---|
+| `SolidIntensity` | 0 | An opaque surface, no blur, costs nothing |
+| `FrostedIntensity` | 0.1 | A light frost: a 12dp blur under a surface-colored tint |
+| `GlassIntensity` | 1 | Smoked glass: a soft `GlassBlur` (16dp) under the ground's own color at `GlassTintAlpha` (0.55), the color behind lifted by `GlassSaturation` (1.35), and a hairline rim |
+
+No stop refracts. Bending the whole edge of a bar or card reads as a gimmick on Android, so surfaces
+are smoked glass, as the best apps draw their bars; the lens is kept only for a thumb or selection
+lifted under the finger. A glass with its own tint (`Regular` or `Thick`, carrying text) keeps that
+tint at every stop. For a style of your own, `PvotGlassDefaults.style(intensity, base)` returns
+`base` at that intensity, and `pvotGlassRim(alpha = intensity)` fades the rim.
 
 Let the user choose, and let the device cap it: persist a `Float`, offer Solid / Frosted / Glass
 (or a slider up to `PvotGlassDefaults.maxIntensity()`), and wrap the root in
@@ -275,9 +312,12 @@ and keep what moves behind glass to what the user scrolls. `Modifier.pvotGlassSu
 is built from (press swell, shadow, hairline edge, glass, clip, rim, click); use it, or
 `PvotGlassSurface`, for a control of your own rather than composing the pieces.
 
-**Backgrounds:** the design is glass over the plain theme background: the bars and floating
-controls refract the content that scrolls under them, never a decorative backdrop. A moving
-gradient behind glass was the old catalog look and is not the design. `PvotPhotoBackground` draws
+**Backgrounds:** the design is glass over the near-neutral ground, lit by `PvotGlowBackground`: a
+soft light in the accent and its partner at the top of the screen, gone well before the middle.
+The top bar and the first cards frost it into a gentle wash of colour; the rest of the screen sits
+on calm ground, and the bars refract the content that scrolls under them. The glow is the only
+place the background carries colour. A full-screen moving gradient behind glass was the old
+catalog look and is not the design. `PvotPhotoBackground` draws
 a photo blurred and dimmed, for a screen about that photo, such as a call; blur it once with
 `preparePvotPhotoBackground` off the main thread and pass the result, so the backdrop never blurs
 again. `PvotLiveBackground` and `PvotGradientBackground` stay for the catalog's old UI and demos;
@@ -302,7 +342,7 @@ PvotScreenScaffold(
 
 Glass belongs to the layer that floats over the content: the nav bar, buttons and cards over a
 screen that scrolls under them. Mark the whole screen as the backdrop and pass it to
-`PvotNavBar`, so the content shows through the bar, bent at its edge, as it scrolls by:
+`PvotNavBar`, so the content shows through the bar, blurred and smoked, as it scrolls by:
 
 ```kotlin
 val backdrop = rememberPvotGlassBackdrop()
@@ -320,6 +360,7 @@ Scaffold(bottomBar = { PvotNavBar(selectedTab, onTabClick, tabs, backdrop = back
 | `PvotGlassIconButton` | `components` | Round glass button for an icon floating over a backdrop |
 | `PvotGlassSurface`, `Modifier.pvotGlassSurface` | `components` | The recipe every glass control is built from: press swell, shadow, hairline edge, glass, clip, rim and click; for a glass control of your own |
 | `PvotScreenScaffold` | `components` | The frame of a glass screen: background and content inside one backdrop, bars, floating action, snackbars and overlays over it, each glass over that backdrop by default |
+| `PvotGlowBackground` | `components.background` | The screen background: the accent and its partner as a soft light at the top, fading to the ground before the middle, breathing once every 14s; `PvotScreenScaffold` draws it by default; still when animations are off |
 | `PvotLiveBackground` | `components.background` | A slow drift of soft color: the catalog's old UI and demos, not a screen background; still when animations are off |
 | `PvotGradientBackground` | `components.background` | The still version of it, for the same demos |
 | `PvotPhotoBackground` | `components.background` | A photo blurred once with `preparePvotPhotoBackground` and dimmed, as the background of a screen about it |
@@ -336,7 +377,7 @@ Scaffold(bottomBar = { PvotNavBar(selectedTab, onTabClick, tabs, backdrop = back
 | `PvotClockPicker` | `components.picker` | Wheel picker for a `LocalTime` (hours, minutes) |
 | `PvotTimePickerDialog` | `components.picker` | A `PvotClockPicker` in a `PvotDialog` with OK and Cancel |
 | `PvotDurationPicker` | `components.picker` | Wheel picker for a `Duration` under 24h (hours, minutes, seconds) |
-| `PvotNavBar` | `navigation` | Floating bottom bar; selected tab opens into a filled pill; dragging along the bar lifts a lens that follows the finger, previews and selects; `compact` shrinks it to icons. Takes a list of `PvotTabItem` or a slot of `PvotNavBarItem`; pass a `backdrop` to make it glass |
+| `PvotNavBar` | `navigation` | Floating glass capsule of icons, as wide as its tabs (68dp each); the selected tab sits on a soft accent pill (`highlightColor`) that glides between tabs on critically damped springs, and its icon cross-fades to the filled twin (`PvotTabItem.expandedIconRes`) in the accent as the pill passes. **Hold and scrub:** rest 260ms or start sliding and the pill lifts into a lighter, rim-lit lens that follows the finger with a tick per tab; let go to select. **Compact:** `rememberPvotCompactNavState(resetKey)` turns it compact after 24dp of scrolling toward the end (back after 24dp up, at the top, or on a new tab); it eases 64 to 52dp tall, tabs 68 to 52dp, icons to 90%, inside the full bar's slot so content never shifts. Takes a list of `PvotTabItem`, or a slot of `PvotNavBarItem` for the older pill items |
 | `PvotNavBarItem` | `navigation` | One item for the slot overload of `PvotNavBar` |
 | `PvotTopBar` | `navigation` | Back button, title and actions; the large title folds into the bar when `compact`, driven by `rememberPvotTopBarCompact(listState)`; over a `backdrop` the compact bar is glass. `PvotTopBarAction` for its icon buttons |
 | `PvotButton` | `components.button` | Pill button in four `PvotButtonStyle`s: `Filled`, `Tonal`, `Text`, `Destructive`; optional icon |
@@ -504,18 +545,18 @@ For dynamic color parity with `PvotAppTheme(dynamicColor = true)`, call
 | Kotlin | XML |
 |---|---|
 | `PvotPrimaryLight`, `PvotOnSurfaceDark`, ... | `@color/pvot_primary_light`, `@color/pvot_on_surface_dark`, ... (55 colors) |
-| `PvotShapes.Small` / `Card` / `Selection` | `@dimen/pvot_corner_small` / `pvot_corner_card` / `pvot_corner_selection`; `PvotShapeAppearance.Small` / `.Card` / `.Selection` / `.Overlay` (28dp) / `.Pill` |
+| `PvotShapes.Small` / `Card` / `Selection` | `@dimen/pvot_corner_small` / `pvot_corner_card` / `pvot_corner_selection`; `PvotShapeAppearance.Small` / `.Card` / `.Selection` / `.Overlay` (18dp) / `.Pill` |
 | `PvotSpacing.XS` ... `L` | `@dimen/pvot_spacing_xs` ... `pvot_spacing_l`; `pvot_spacing_section` (28dp), `pvot_touch_target` (48dp) |
 | `PvotDurations.Short` / `Medium` / `Long` | `@integer/pvot_duration_short` / `_medium` / `_long` |
 | `PvotMotion.Settle` | `@interpolator/pvot_settle` |
 | `PvotTypography.bodyLarge` | `PvotTextAppearance.BodyLarge`, set as `textAppearanceBodyLarge` |
 | `PvotCardDefaults` | `PvotWidget.CardView`, set as `materialCardViewStyle` (16dp, surface variant at half alpha, no stroke or shadow) |
 | `PvotFabDefaults` | `PvotWidget.FloatingActionButton` / `.ExtendedFloatingActionButton`, set as `floatingActionButtonStyle` / `extendedFloatingActionButtonStyle` (pill, primary, 6dp shadow) |
-| `PvotDialogDefaults`, `PvotDialogAction` | `PvotThemeOverlay.Dialog.Alert` / `.MaterialAlertDialog`, set as `alertDialogTheme` / `materialAlertDialogTheme`, and on `PvotTheme.Dialog` itself: surface variant, 28dp corners, 48dp pill actions (positive filled primary, negative and neutral `onSurface` at 8%) |
-| (no Compose menu yet) | `pvot_popup_background`, set as `popupMenuBackground` for popup and overflow menus (surface variant, 8dp corners) |
+| `PvotDialogDefaults`, `PvotDialogAction` | `PvotThemeOverlay.Dialog.Alert` / `.MaterialAlertDialog`, set as `alertDialogTheme` / `materialAlertDialogTheme`, and on `PvotTheme.Dialog` itself: surface variant, 18dp corners, 48dp pill actions (positive filled primary, negative and neutral `onSurface` at 8%) |
+| (no Compose menu yet) | `pvot_popup_background`, set as `popupMenuBackground` for popup and overflow menus (surface variant, 12dp corners) |
 
-The theme also maps the Material 3 shape scale to the Pvot corners (extra small and small 8dp,
-medium 16dp, large 20dp, extra large 28dp), sets `toolbarStyle` to the surface toolbar and turns
+The theme also maps the Material 3 shape scale to the Pvot corners (extra small and small 12dp,
+medium 16dp, large 14dp, extra large 18dp), sets `toolbarStyle` to the surface toolbar and turns
 off app bar lift-on-scroll, so nothing casts a shadow.
 
 **Keeping the tokens in step.** `design-system-views/src/main/res/values/pvot_tokens.xml` is

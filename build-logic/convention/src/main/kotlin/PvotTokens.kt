@@ -98,7 +98,7 @@ internal object PvotTokens {
 
     private fun parseColors(file: File): Map<String, String> {
         val regex =
-            Regex("""public val Pvot(\w+?)(Light|Dark)?: Color = Color\(0x([0-9A-Fa-f]{8})\)""")
+            Regex("""(?:public|internal) val Pvot(\w+?)(Light|Dark)?: Color = Color\(0x([0-9A-Fa-f]{8})\)""")
         return regex.findAll(file.readText()).associate { match ->
             val (role, variant, hex) = match.destructured
             val name =

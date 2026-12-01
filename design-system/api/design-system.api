@@ -100,6 +100,8 @@ public final class com/prauga/pvot/designsystem/components/PvotCardDefaults {
 	public static final field $stable I
 	public static final field ContainerAlpha F
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/components/PvotCardDefaults;
+	public static final field RimAlpha F
+	public final fun border (Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/BorderStroke;
 	public final fun colors-Iv8Zu3U (JLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/CardColors;
 	public final fun elevation (Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/CardElevation;
 	public final fun getShape ()Landroidx/compose/ui/graphics/Shape;
@@ -557,6 +559,20 @@ public final class com/prauga/pvot/designsystem/components/background/PvotBackgr
 	public static final fun PvotGradientBackground-cf5BqRc (Landroidx/compose/ui/Modifier;Ljava/util/List;JFLandroidx/compose/runtime/Composer;II)V
 	public static final fun PvotLiveBackground-T042LqI (Landroidx/compose/ui/Modifier;Ljava/util/List;JLcom/prauga/pvot/designsystem/components/background/PvotBackgroundMotion;FLandroidx/compose/runtime/Composer;II)V
 	public static final fun PvotPhotoBackground-cf5BqRc (Landroidx/compose/ui/graphics/ImageBitmap;Landroidx/compose/ui/Modifier;JLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/prauga/pvot/designsystem/components/background/PvotGlowBackgroundDefaults {
+	public static final field $stable I
+	public static final field Breath F
+	public static final field INSTANCE Lcom/prauga/pvot/designsystem/components/background/PvotGlowBackgroundDefaults;
+	public static final field MaxDepth F
+	public static final field PrimaryAlpha F
+	public static final field Reach F
+	public static final field SecondaryAlpha F
+}
+
+public final class com/prauga/pvot/designsystem/components/background/PvotGlowBackgroundKt {
+	public static final fun PvotGlowBackground-Jy8F4Js (Landroidx/compose/ui/Modifier;JJJLcom/prauga/pvot/designsystem/components/background/PvotBackgroundMotion;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/prauga/pvot/designsystem/components/button/PvotButtonColors {
@@ -1450,6 +1466,7 @@ public final class com/prauga/pvot/designsystem/components/slider/PvotSliderColo
 public final class com/prauga/pvot/designsystem/components/slider/PvotSliderDefaults {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/components/slider/PvotSliderDefaults;
+	public static final field LensTintAlpha F
 	public static final field LiftedFaceFade F
 	public static final field LiftedThumbScale F
 	public static final field PressedThumbScale F
@@ -1525,6 +1542,9 @@ public final class com/prauga/pvot/designsystem/effects/PvotGlassBackdropKt {
 public final class com/prauga/pvot/designsystem/effects/PvotGlassDefaults {
 	public static final field $stable I
 	public static final field FrostedIntensity F
+	public static final field GlassIntensity F
+	public static final field GlassSaturation F
+	public static final field GlassTintAlpha F
 	public static final field HighlightFadeMillis I
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/effects/PvotGlassDefaults;
 	public static final field LensThreshold F
@@ -1540,6 +1560,7 @@ public final class com/prauga/pvot/designsystem/effects/PvotGlassDefaults {
 	public final fun getClearStyle ()Lcom/prauga/pvot/designsystem/effects/PvotGlassStyle;
 	public final fun getFillColor-0d7_KjU ()J
 	public final fun getFrostBlur-D9Ej5fM ()F
+	public final fun getGlassBlur-D9Ej5fM ()F
 	public final fun getHighlightRadius-D9Ej5fM ()F
 	public final fun getLabelLensStyle ()Lcom/prauga/pvot/designsystem/effects/PvotGlassStyle;
 	public final fun getLensStyle ()Lcom/prauga/pvot/designsystem/effects/PvotGlassStyle;
@@ -1658,10 +1679,12 @@ public final class com/prauga/pvot/designsystem/effects/PvotPressScaleKt {
 
 public final class com/prauga/pvot/designsystem/motion/PvotDurations {
 	public static final field $stable I
+	public static final field GlowBreath I
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/motion/PvotDurations;
 	public static final field Long I
 	public static final field Medium I
 	public static final field Short I
+	public static final field ThemeChange I
 }
 
 public final class com/prauga/pvot/designsystem/motion/PvotMotion {
@@ -1677,8 +1700,11 @@ public final class com/prauga/pvot/designsystem/motion/PvotMotion {
 	public final fun getPressSpring ()Landroidx/compose/animation/core/SpringSpec;
 	public final fun getRevealRise-D9Ej5fM ()F
 	public final fun getSettle ()Landroidx/compose/animation/core/Easing;
+	public final fun glideSpring ()Landroidx/compose/animation/core/SpringSpec;
 	public final fun liftSpring ()Landroidx/compose/animation/core/SpringSpec;
 	public final fun pressSpring ()Landroidx/compose/animation/core/SpringSpec;
+	public final fun quickSpring ()Landroidx/compose/animation/core/SpringSpec;
+	public final fun restSpring ()Landroidx/compose/animation/core/SpringSpec;
 	public final fun slideSpring ()Landroidx/compose/animation/core/SpringSpec;
 }
 
@@ -1686,21 +1712,37 @@ public final class com/prauga/pvot/designsystem/motion/PvotRevealKt {
 	public static final fun pvotReveal-AFY4PWA (Landroidx/compose/ui/Modifier;IFIIILandroidx/compose/animation/core/Easing;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
 }
 
+public final class com/prauga/pvot/designsystem/navigation/PvotCompactNavState {
+	public static final field $stable I
+	public final fun expand ()V
+	public final fun getCompact ()Z
+	public final fun getConnection ()Landroidx/compose/ui/input/nestedscroll/NestedScrollConnection;
+}
+
+public final class com/prauga/pvot/designsystem/navigation/PvotCompactNavStateKt {
+	public static final fun rememberPvotCompactNavState-rAjV9yQ (Ljava/lang/Object;FLandroidx/compose/runtime/Composer;II)Lcom/prauga/pvot/designsystem/navigation/PvotCompactNavState;
+}
+
 public final class com/prauga/pvot/designsystem/navigation/PvotNavBarColors {
 	public static final field $stable I
-	public synthetic fun <init> (Landroidx/compose/ui/graphics/Brush;JJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/Brush;JJJJJJJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/Brush;JJJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Landroidx/compose/ui/graphics/Brush;
 	public final fun component2-0d7_KjU ()J
 	public final fun component3-0d7_KjU ()J
 	public final fun component4-0d7_KjU ()J
 	public final fun component5-0d7_KjU ()J
 	public final fun component6-0d7_KjU ()J
-	public final fun copy-jdqzblg (Landroidx/compose/ui/graphics/Brush;JJJJJ)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarColors;
-	public static synthetic fun copy-jdqzblg$default (Lcom/prauga/pvot/designsystem/navigation/PvotNavBarColors;Landroidx/compose/ui/graphics/Brush;JJJJJILjava/lang/Object;)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarColors;
+	public final fun component7-0d7_KjU ()J
+	public final fun component8-0d7_KjU ()J
+	public final fun copy-zoLT1gQ (Landroidx/compose/ui/graphics/Brush;JJJJJJJ)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarColors;
+	public static synthetic fun copy-zoLT1gQ$default (Lcom/prauga/pvot/designsystem/navigation/PvotNavBarColors;Landroidx/compose/ui/graphics/Brush;JJJJJJJILjava/lang/Object;)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarColors;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCollapsedChipColor-0d7_KjU ()J
 	public final fun getContainerColor-0d7_KjU ()J
 	public final fun getGradient ()Landroidx/compose/ui/graphics/Brush;
+	public final fun getHighlightColor-0d7_KjU ()J
+	public final fun getIconHighlightedColor-0d7_KjU ()J
 	public final fun getIconSelectedColor-0d7_KjU ()J
 	public final fun getIconUnselectedColor-0d7_KjU ()J
 	public final fun getRippleColor-0d7_KjU ()J
@@ -1710,11 +1752,17 @@ public final class com/prauga/pvot/designsystem/navigation/PvotNavBarColors {
 
 public final class com/prauga/pvot/designsystem/navigation/PvotNavBarDefaults {
 	public static final field $stable I
+	public static final field CompactIconScale F
+	public static final field HighlightAlpha F
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/navigation/PvotNavBarDefaults;
+	public static final field ScrubHoldMillis J
+	public static final field ScrubIconSwell F
+	public static final field ScrubLensAlpha F
 	public final fun colors (Landroidx/compose/material3/ColorScheme;)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarColors;
 	public final fun colors-jdqzblg (Landroidx/compose/ui/graphics/Brush;JJJJJ)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarColors;
 	public static synthetic fun colors-jdqzblg$default (Lcom/prauga/pvot/designsystem/navigation/PvotNavBarDefaults;Landroidx/compose/ui/graphics/Brush;JJJJJILjava/lang/Object;)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarColors;
 	public final fun getCollapsedChipColor-0d7_KjU ()J
+	public final fun getCompactThreshold-D9Ej5fM ()F
 	public final fun getContainerColor-0d7_KjU ()J
 	public final fun getGradient ()Landroidx/compose/ui/graphics/Brush;
 	public final fun getGradientEnd-0d7_KjU ()J
@@ -1725,6 +1773,8 @@ public final class com/prauga/pvot/designsystem/navigation/PvotNavBarDefaults {
 	public final fun getItemHorizontalPadding-D9Ej5fM ()F
 	public final fun getLensGrow-MYxV2XQ ()J
 	public final fun getRippleColor-0d7_KjU ()J
+	public final fun getScrubLensGrow-D9Ej5fM ()F
+	public final fun getScrubLensRise-D9Ej5fM ()F
 	public final fun glassColors (Landroidx/compose/runtime/Composer;I)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarColors;
 	public final fun themeColors (Landroidx/compose/runtime/Composer;I)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarColors;
 }
@@ -1741,8 +1791,8 @@ public final class com/prauga/pvot/designsystem/navigation/PvotNavBarKt {
 public final class com/prauga/pvot/designsystem/navigation/PvotNavBarSizes {
 	public static final field $stable I
 	public fun <init> ()V
-	public synthetic fun <init> (FLandroidx/compose/ui/unit/Dp;ZFFFFFFFFFJFFFFFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (FLandroidx/compose/ui/unit/Dp;ZFFFFFFFFFJFFFFFFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (FLandroidx/compose/ui/unit/Dp;ZFFFFFFFFFJFFFFFFFFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (FLandroidx/compose/ui/unit/Dp;ZFFFFFFFFFJFFFFFFFFFLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-D9Ej5fM ()F
 	public final fun component10-D9Ej5fM ()F
 	public final fun component11-D9Ej5fM ()F
@@ -1755,6 +1805,9 @@ public final class com/prauga/pvot/designsystem/navigation/PvotNavBarSizes {
 	public final fun component18-D9Ej5fM ()F
 	public final fun component19-D9Ej5fM ()F
 	public final fun component2-lTKBWiU ()Landroidx/compose/ui/unit/Dp;
+	public final fun component20-D9Ej5fM ()F
+	public final fun component21-D9Ej5fM ()F
+	public final fun component22-D9Ej5fM ()F
 	public final fun component3 ()Z
 	public final fun component4-D9Ej5fM ()F
 	public final fun component5-D9Ej5fM ()F
@@ -1762,8 +1815,8 @@ public final class com/prauga/pvot/designsystem/navigation/PvotNavBarSizes {
 	public final fun component7-D9Ej5fM ()F
 	public final fun component8-D9Ej5fM ()F
 	public final fun component9-D9Ej5fM ()F
-	public final fun copy-v06HTkQ (FLandroidx/compose/ui/unit/Dp;ZFFFFFFFFFJFFFFFF)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarSizes;
-	public static synthetic fun copy-v06HTkQ$default (Lcom/prauga/pvot/designsystem/navigation/PvotNavBarSizes;FLandroidx/compose/ui/unit/Dp;ZFFFFFFFFFJFFFFFFILjava/lang/Object;)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarSizes;
+	public final fun copy--rO3cfM (FLandroidx/compose/ui/unit/Dp;ZFFFFFFFFFJFFFFFFFFF)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarSizes;
+	public static synthetic fun copy--rO3cfM$default (Lcom/prauga/pvot/designsystem/navigation/PvotNavBarSizes;FLandroidx/compose/ui/unit/Dp;ZFFFFFFFFFJFFFFFFFFFILjava/lang/Object;)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarSizes;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBarHeight-D9Ej5fM ()F
 	public final fun getBarShadowElevation-D9Ej5fM ()F
@@ -1771,8 +1824,10 @@ public final class com/prauga/pvot/designsystem/navigation/PvotNavBarSizes {
 	public final fun getCollapsedIconSize-D9Ej5fM ()F
 	public final fun getCollapsedItemSize-D9Ej5fM ()F
 	public final fun getCompactBarHeight-D9Ej5fM ()F
+	public final fun getCompactContentPadding-D9Ej5fM ()F
 	public final fun getCompactItemSize-D9Ej5fM ()F
 	public final fun getCompactPillWidth-D9Ej5fM ()F
+	public final fun getCompactTabWidth-D9Ej5fM ()F
 	public final fun getContentPaddingHorizontal-D9Ej5fM ()F
 	public final fun getCornerRadius-D9Ej5fM ()F
 	public final fun getExpandedIconSize-D9Ej5fM ()F
@@ -1784,6 +1839,7 @@ public final class com/prauga/pvot/designsystem/navigation/PvotNavBarSizes {
 	public final fun getLabelFontSize-XSAIIZE ()J
 	public final fun getMaxExpandedWidth-D9Ej5fM ()F
 	public final fun getMinExpandedWidth-D9Ej5fM ()F
+	public final fun getTabWidth-D9Ej5fM ()F
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -1866,86 +1922,71 @@ public abstract class com/prauga/pvot/designsystem/platform/PvotBaseActivity : a
 }
 
 public final class com/prauga/pvot/designsystem/theme/ColorKt {
-	public static final fun getPvotBackgroundDark ()J
-	public static final fun getPvotBackgroundLight ()J
 	public static final fun getPvotCallAnswer ()J
 	public static final fun getPvotCallEnd ()J
-	public static final fun getPvotErrorContainerDark ()J
-	public static final fun getPvotErrorContainerLight ()J
-	public static final fun getPvotErrorDark ()J
-	public static final fun getPvotErrorLight ()J
-	public static final fun getPvotInverseOnSurfaceDark ()J
-	public static final fun getPvotInverseOnSurfaceLight ()J
-	public static final fun getPvotInversePrimaryDark ()J
-	public static final fun getPvotInversePrimaryLight ()J
-	public static final fun getPvotInverseSurfaceDark ()J
-	public static final fun getPvotInverseSurfaceLight ()J
-	public static final fun getPvotOnBackgroundDark ()J
-	public static final fun getPvotOnBackgroundLight ()J
+	public static final fun getPvotError ()J
 	public static final fun getPvotOnCallAnswer ()J
 	public static final fun getPvotOnCallEnd ()J
-	public static final fun getPvotOnErrorContainerDark ()J
-	public static final fun getPvotOnErrorContainerLight ()J
-	public static final fun getPvotOnErrorDark ()J
-	public static final fun getPvotOnErrorLight ()J
-	public static final fun getPvotOnPrimaryContainerDark ()J
-	public static final fun getPvotOnPrimaryContainerLight ()J
-	public static final fun getPvotOnPrimaryDark ()J
-	public static final fun getPvotOnPrimaryLight ()J
-	public static final fun getPvotOnSecondaryContainerDark ()J
-	public static final fun getPvotOnSecondaryContainerLight ()J
-	public static final fun getPvotOnSecondaryDark ()J
-	public static final fun getPvotOnSecondaryLight ()J
-	public static final fun getPvotOnSuccessContainerDark ()J
-	public static final fun getPvotOnSuccessContainerLight ()J
-	public static final fun getPvotOnSuccessDark ()J
-	public static final fun getPvotOnSuccessLight ()J
-	public static final fun getPvotOnSurfaceDark ()J
-	public static final fun getPvotOnSurfaceLight ()J
-	public static final fun getPvotOnSurfaceVariantDark ()J
-	public static final fun getPvotOnSurfaceVariantLight ()J
-	public static final fun getPvotOnTertiaryContainerDark ()J
-	public static final fun getPvotOnTertiaryContainerLight ()J
-	public static final fun getPvotOnTertiaryDark ()J
-	public static final fun getPvotOnTertiaryLight ()J
-	public static final fun getPvotOnWarningContainerDark ()J
-	public static final fun getPvotOnWarningContainerLight ()J
-	public static final fun getPvotOnWarningDark ()J
-	public static final fun getPvotOnWarningLight ()J
-	public static final fun getPvotOutlineDark ()J
-	public static final fun getPvotOutlineLight ()J
-	public static final fun getPvotOutlineVariantDark ()J
-	public static final fun getPvotOutlineVariantLight ()J
-	public static final fun getPvotPrimaryContainerDark ()J
-	public static final fun getPvotPrimaryContainerLight ()J
-	public static final fun getPvotPrimaryDark ()J
-	public static final fun getPvotPrimaryLight ()J
+	public static final fun getPvotOnError ()J
+	public static final fun getPvotOnErrorContainer ()J
+	public static final fun getPvotOnSuccess ()J
+	public static final fun getPvotOnSuccessContainer ()J
+	public static final fun getPvotOnWarning ()J
+	public static final fun getPvotOnWarningContainer ()J
 	public static final fun getPvotScrim ()J
-	public static final fun getPvotSecondaryContainerDark ()J
-	public static final fun getPvotSecondaryContainerLight ()J
-	public static final fun getPvotSecondaryDark ()J
-	public static final fun getPvotSecondaryLight ()J
-	public static final fun getPvotSuccessContainerDark ()J
-	public static final fun getPvotSuccessContainerLight ()J
-	public static final fun getPvotSuccessDark ()J
-	public static final fun getPvotSuccessLight ()J
-	public static final fun getPvotSurfaceDark ()J
-	public static final fun getPvotSurfaceLight ()J
-	public static final fun getPvotSurfaceVariantDark ()J
-	public static final fun getPvotSurfaceVariantLight ()J
-	public static final fun getPvotTertiaryContainerDark ()J
-	public static final fun getPvotTertiaryContainerLight ()J
-	public static final fun getPvotTertiaryDark ()J
-	public static final fun getPvotTertiaryLight ()J
-	public static final fun getPvotWarningContainerDark ()J
-	public static final fun getPvotWarningContainerLight ()J
-	public static final fun getPvotWarningDark ()J
-	public static final fun getPvotWarningLight ()J
+	public static final fun getPvotSuccess ()J
+	public static final fun getPvotSuccessContainer ()J
+	public static final fun getPvotWarning ()J
+	public static final fun getPvotWarningContainer ()J
 }
 
 public final class com/prauga/pvot/designsystem/theme/ExtendedColorsKt {
-	public static final fun getPvotDarkExtendedColors ()Lcom/prauga/pvot/designsystem/theme/PvotExtendedColors;
-	public static final fun getPvotLightExtendedColors ()Lcom/prauga/pvot/designsystem/theme/PvotExtendedColors;
+	public static final fun getPvotDefaultExtendedColors ()Lcom/prauga/pvot/designsystem/theme/PvotExtendedColors;
+}
+
+public final class com/prauga/pvot/designsystem/theme/PvotAccent {
+	public static final field $stable I
+	public static final field Companion Lcom/prauga/pvot/designsystem/theme/PvotAccent$Companion;
+	public synthetic fun <init> (Ljava/lang/String;JJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2-0d7_KjU ()J
+	public final fun component3-0d7_KjU ()J
+	public final fun component4-0d7_KjU ()J
+	public final fun component5-0d7_KjU ()J
+	public final fun copy--hDc7uY (Ljava/lang/String;JJJJ)Lcom/prauga/pvot/designsystem/theme/PvotAccent;
+	public static synthetic fun copy--hDc7uY$default (Lcom/prauga/pvot/designsystem/theme/PvotAccent;Ljava/lang/String;JJJJILjava/lang/Object;)Lcom/prauga/pvot/designsystem/theme/PvotAccent;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMain-0d7_KjU ()J
+	public final fun getName ()Ljava/lang/String;
+	public final fun getOnMain-0d7_KjU ()J
+	public final fun getPartner-0d7_KjU ()J
+	public final fun getSoft-0d7_KjU ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/prauga/pvot/designsystem/theme/PvotAccent$Companion {
+	public final fun getAzure ()Lcom/prauga/pvot/designsystem/theme/PvotAccent;
+	public final fun getDefault ()Lcom/prauga/pvot/designsystem/theme/PvotAccent;
+	public final fun getGreen ()Lcom/prauga/pvot/designsystem/theme/PvotAccent;
+	public final fun getLilac ()Lcom/prauga/pvot/designsystem/theme/PvotAccent;
+	public final fun getLime ()Lcom/prauga/pvot/designsystem/theme/PvotAccent;
+	public final fun getPink ()Lcom/prauga/pvot/designsystem/theme/PvotAccent;
+	public final fun getPresets ()Ljava/util/List;
+	public final fun getRed ()Lcom/prauga/pvot/designsystem/theme/PvotAccent;
+	public final fun getSky ()Lcom/prauga/pvot/designsystem/theme/PvotAccent;
+	public final fun getSunflower ()Lcom/prauga/pvot/designsystem/theme/PvotAccent;
+	public final fun getTangerine ()Lcom/prauga/pvot/designsystem/theme/PvotAccent;
+	public final fun getTeal ()Lcom/prauga/pvot/designsystem/theme/PvotAccent;
+}
+
+public final class com/prauga/pvot/designsystem/theme/PvotCorners {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/prauga/pvot/designsystem/theme/PvotCorners;
+	public final fun getExtraLarge-D9Ej5fM ()F
+	public final fun getLarge-D9Ej5fM ()F
+	public final fun getMedium-D9Ej5fM ()F
+	public final fun getSmall-D9Ej5fM ()F
 }
 
 public final class com/prauga/pvot/designsystem/theme/PvotExtendedColors {
@@ -1978,6 +2019,7 @@ public final class com/prauga/pvot/designsystem/theme/PvotShapes {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/theme/PvotShapes;
 	public final fun getCard ()Landroidx/compose/ui/graphics/Shape;
+	public final fun getOverlay ()Landroidx/compose/ui/graphics/Shape;
 	public final fun getPill ()Landroidx/compose/ui/graphics/Shape;
 	public final fun getSelection ()Landroidx/compose/ui/graphics/Shape;
 	public final fun getSmall ()Landroidx/compose/ui/graphics/Shape;
@@ -1995,6 +2037,7 @@ public final class com/prauga/pvot/designsystem/theme/PvotSpacing {
 public final class com/prauga/pvot/designsystem/theme/PvotTheme {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/theme/PvotTheme;
+	public final fun getAccent (Landroidx/compose/runtime/Composer;I)Lcom/prauga/pvot/designsystem/theme/PvotAccent;
 	public final fun getExtendedColors (Landroidx/compose/runtime/Composer;I)Lcom/prauga/pvot/designsystem/theme/PvotExtendedColors;
 	public final fun isDynamicColor (Landroidx/compose/runtime/Composer;I)Z
 }
@@ -2002,18 +2045,20 @@ public final class com/prauga/pvot/designsystem/theme/PvotTheme {
 public final class com/prauga/pvot/designsystem/theme/PvotThemeDefaults {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/theme/PvotThemeDefaults;
-	public final fun colorScheme (ZZLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/ColorScheme;
-	public final fun extendedColors (Z)Lcom/prauga/pvot/designsystem/theme/PvotExtendedColors;
+	public final fun colorScheme (Lcom/prauga/pvot/designsystem/theme/PvotAccent;ZLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/ColorScheme;
+	public final fun extendedColors ()Lcom/prauga/pvot/designsystem/theme/PvotExtendedColors;
 	public final fun isDynamicColorSupported ()Z
 	public final fun usingDynamicColor (Z)Z
 }
 
 public final class com/prauga/pvot/designsystem/theme/ThemeKt {
-	public static final fun PvotAppTheme (ZZLandroidx/compose/material3/ColorScheme;Landroidx/compose/material3/Typography;Lcom/prauga/pvot/designsystem/theme/PvotExtendedColors;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
-	public static final fun getPvotDarkColorScheme ()Landroidx/compose/material3/ColorScheme;
-	public static final fun getPvotLightColorScheme ()Landroidx/compose/material3/ColorScheme;
+	public static final fun PvotAppTheme (Lcom/prauga/pvot/designsystem/theme/PvotAccent;ZLandroidx/compose/material3/ColorScheme;Landroidx/compose/material3/Typography;Lcom/prauga/pvot/designsystem/theme/PvotExtendedColors;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun getPvotColorScheme ()Landroidx/compose/material3/ColorScheme;
+	public static final fun pvotColorScheme (Lcom/prauga/pvot/designsystem/theme/PvotAccent;)Landroidx/compose/material3/ColorScheme;
+	public static synthetic fun pvotColorScheme$default (Lcom/prauga/pvot/designsystem/theme/PvotAccent;ILjava/lang/Object;)Landroidx/compose/material3/ColorScheme;
 }
 
 public final class com/prauga/pvot/designsystem/theme/TypeKt {
+	public static final fun getPvotFontFamily ()Landroidx/compose/ui/text/font/FontFamily;
 	public static final fun getPvotTypography ()Landroidx/compose/material3/Typography;
 }

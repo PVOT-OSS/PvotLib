@@ -11,7 +11,50 @@ versions add to it, and patch versions only fix things. `design-system`, `core-u
 
 ## Unreleased
 
+### Changed (breaking)
+- `design-system`: a new look. Pvot is now **dark only**, built from one of ten `PvotAccent` presets
+  (Azure, Sky, Teal, Green, Lime, Sunflower, Tangerine, Red, Pink and the default Lilac) over
+  near-neutral grey ground lifted off black. `PvotAppTheme` takes `accent` and `animateChanges`
+  (every role eases to a new accent) and no longer takes `darkTheme`; `PvotThemeDefaults.colorScheme`
+  takes `accent` instead of `darkTheme`. `pvotColorScheme(accent)` and `PvotColorScheme` replace
+  `PvotLightColorScheme` and `PvotDarkColorScheme`; the per-role `PvotPrimaryLight`,
+  `PvotOnPrimaryDark`, … constants are gone, and `PvotDefaultExtendedColors` replaces
+  `PvotLightExtendedColors` and `PvotDarkExtendedColors`. How a light arrangement would be added is
+  in `docs/LIGHT_MODE.md`.
+- `design-system`: the type scale is Plus Jakarta Sans (`PvotFontFamily`, bundled, SIL OFL), bold and
+  tight at display sizes.
+- `design-system`: corners come in four radii only, 12, 14, 16 and 18dp (`PvotCorners`), and nothing
+  is rounder except a circle or capsule. `PvotShapes.Small` is 12dp, `Selection` 14dp, `Card` 16dp,
+  and the new `Overlay` 18dp; dialogs, sheets, menus, floating panels, call buttons and the camera
+  panels drop to 18dp. `PvotNavBar` is the exception and keeps its capsule.
+  `PvotCard` draws a hairline rim light by default (`PvotCardDefaults.border()`).
+- `design-system`: `PvotScreenScaffold` draws `PvotGlowBackground` by default.
+- `design-system-views`: `PvotTheme` is the dark theme in every configuration, with the new palette.
+- `design-system`: glass has three stops, `SolidIntensity`, `FrostedIntensity` and the new
+  `GlassIntensity`: smoked glass with a soft blur (`GlassBlur`), the ground's own color as its tint
+  (`GlassTintAlpha`), a little more color (`GlassSaturation`) and a hairline rim. No surface refracts
+  any more; the lens stays on a thumb or selection lifted under the finger. `maxIntensity()` is 1
+  wherever the device can blur (Android 12+).
+- `design-system`: `PvotNavBar` (the tab list overload) is a glass capsule of icons as wide as its
+  tabs, with no labels drawn: a soft accent pill glides to the selected tab, whose icon cross-fades
+  to its filled twin; hold or slide to scrub, and the pill lifts into a lighter lens that follows the
+  finger with a tick per tab. The pill is opaque (the accent mixed into a dark surface) and the icons
+  solid, so neither washes out when bright content passes under the glass. The compact form eases 64 to 52dp tall and 68 to 52dp per tab inside
+  the full bar's slot. New: `rememberPvotCompactNavState` and `PvotCompactNavState`, which turn the
+  bar compact after 24dp of scrolling one way; `PvotMotion.quickSpring`, `restSpring` and
+  `glideSpring` (critically damped); `PvotNavBarColors.highlightColor` and `iconHighlightedColor`;
+  `PvotNavBarSizes.tabWidth`, `compactTabWidth` and `compactContentPadding`.
+- `design-system` and catalog: every icon is from [Phosphor Icons](https://phosphoricons.com) (MIT),
+  the Regular weight, with the Fill twin for a selected tab.
+
 ### Added
+- `design-system`: `PvotGlowBackground`, the accent and its partner as a soft light at the top of a
+  screen that the glass frosts, breathing once every 14s and still when animations are off.
+- `design-system`: `PvotAccent`, `PvotTheme.accent`, `PvotDurations.ThemeChange` and
+  `PvotDurations.GlowBreath`.
+- `design-system`: the slider's glass lens takes a tint of the thumb's color
+  (`PvotSliderDefaults.LensTintAlpha`), on the single, range and stepped sliders alike.
+- Catalog: an accent picker on the Color page and in About, Settings.
 - `design-system`: `PvotScreenScaffold` takes `fullBleedContent`, letting content such as a photo
   grid run under a side camera cutout or navigation bar while it keeps its own text clear of them.
 - `design-system`: `PvotTopBar` takes `inlineTitle`: the large title sits in the bar beside the

@@ -70,9 +70,9 @@ internal fun catalogEntries(): List<CatalogEntry> =
             id = "icons",
             title = "Icons",
             group = CatalogGroup.Foundations,
-            summary = "The Tabler icon set the catalog uses, resizable.",
+            summary = "The Phosphor icon set the catalog uses, resizable.",
             icon = R.drawable.ic_t_icons,
-            keywords = "tabler glyph symbol",
+            keywords = "phosphor glyph symbol",
             page = { IconsPage(it) },
         ),
         // Pvot components

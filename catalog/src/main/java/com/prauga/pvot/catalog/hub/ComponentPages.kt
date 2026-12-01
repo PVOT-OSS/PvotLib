@@ -110,8 +110,10 @@ internal fun NavBarPage(onBack: () -> Unit) {
                 "mode shrinks it to icons.",
         onBack = onBack,
         code =
-            "PvotNavBar(\n    selectedTab = selectedTab,\n    onTabClick = { selectedTab = it },\n" +
-                "    tabs = tabs,\n    compact = scrolledDown\n)",
+            "val compactNav = rememberPvotCompactNavState(resetKey = selectedTab)\n" +
+                "// Modifier.nestedScroll(compactNav.connection) on the screen\n" +
+                "PvotNavBar(\n    selectedTab = selectedTab,\n    onTabClick = { selectedTab = it },\n" +
+                "    tabs = tabs,\n    compact = compactNav.compact\n)",
     ) {
         DemoSection(title = "Tab list", caption = "Selected: ${stringTab(tab)}") {
             PvotNavBar(
@@ -758,7 +760,7 @@ private fun PersistentSheetDemo() {
         modifier =
             Modifier.fillMaxWidth()
                 .height(440.dp)
-                .clip(RoundedCornerShape(24.dp))
+                .clip(RoundedCornerShape(16.dp))
                 .background(
                     Brush.verticalGradient(
                         listOf(

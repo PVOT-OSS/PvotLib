@@ -50,6 +50,7 @@ import com.prauga.pvot.designsystem.effects.PvotGlassMaterial
 import com.prauga.pvot.designsystem.effects.pvotPressScale
 import com.prauga.pvot.designsystem.motion.PvotDurations
 import com.prauga.pvot.designsystem.motion.PvotMotion
+import com.prauga.pvot.designsystem.theme.PvotCorners
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
 /**
@@ -80,7 +81,7 @@ public object PvotCallButtonDefaults {
     public val Width: Dp = 96.dp
 
     /** Corner radius the circle morphs to while the button is on. */
-    public val CheckedCornerRadius: Dp = 20.dp
+    public val CheckedCornerRadius: Dp = PvotCorners.ExtraLarge
 
     /** Diameter of the dot that says a button opens more choices. */
     public val BadgeSize: Dp = 6.dp
