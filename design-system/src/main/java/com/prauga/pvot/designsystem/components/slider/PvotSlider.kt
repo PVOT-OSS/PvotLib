@@ -369,7 +369,13 @@ private fun BoxScope.Thumb(
                         Modifier.pvotGlass(
                             backdrop,
                             PvotGlassDefaults.CapsuleRadius,
-                            PvotGlassDefaults.lensStyle(lift),
+                            PvotGlassDefaults.lensStyle(
+                                lift,
+                                PvotGlassDefaults.LensStyle.copy(
+                                    fillColor =
+                                        color.copy(alpha = PvotSliderDefaults.LensTintAlpha)
+                                ),
+                            ),
                         )
                     } else {
                         Modifier

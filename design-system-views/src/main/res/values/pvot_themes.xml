@@ -51,7 +51,7 @@
         <item name="materialAlertDialogTheme">@style/PvotThemeOverlay.MaterialAlertDialog</item>
     </style>
 
-    <style name="PvotTheme" parent="PvotTheme.Light" />
+    <style name="PvotTheme" parent="PvotTheme.Dark" />
 
     <style name="PvotTheme.Light.Dialog" parent="PvotTheme.Base.Light.Dialog">
         <item name="android:textColorTertiary">@color/pvot_text_tertiary</item>
@@ -95,6 +95,6 @@
         <item name="materialAlertDialogTheme">@style/PvotThemeOverlay.MaterialAlertDialog</item>
     </style>
 
-    <style name="PvotTheme.Dialog" parent="PvotTheme.Light.Dialog" />
+    <style name="PvotTheme.Dialog" parent="PvotTheme.Dark.Dialog" />
 
 </resources>

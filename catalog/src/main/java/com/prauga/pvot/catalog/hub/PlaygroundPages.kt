@@ -133,14 +133,14 @@ internal fun GlassPlaygroundPage(onBack: () -> Unit) {
                         Modifier.align(Alignment.Center)
                             .offset { IntOffset(offset.x.roundToInt(), offset.y.roundToInt()) }
                             .size(170.dp, 110.dp)
-                            .pvotGlassPress(cornerRadius = 28.dp)
+                            .pvotGlassPress(cornerRadius = 18.dp)
                             .pointerInput(Unit) {
                                 detectDragGestures { change, drag ->
                                     change.consume()
                                     offset += drag
                                 }
                             },
-                    cornerRadius = 28.dp,
+                    cornerRadius = 18.dp,
                     style = style,
                     rim = rimLine,
                 ) {

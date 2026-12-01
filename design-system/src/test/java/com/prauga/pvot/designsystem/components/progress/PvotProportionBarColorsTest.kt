@@ -5,10 +5,7 @@ package com.prauga.pvot.designsystem.components.progress
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
-import com.prauga.pvot.designsystem.theme.PvotPrimaryDark
-import com.prauga.pvot.designsystem.theme.PvotPrimaryLight
-import com.prauga.pvot.designsystem.theme.PvotSecondaryDark
-import com.prauga.pvot.designsystem.theme.PvotSecondaryLight
+import com.prauga.pvot.designsystem.theme.PvotAccent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -17,12 +14,11 @@ import org.junit.Test
 class PvotProportionBarColorsTest {
 
     private val darkTrack = Color(0xFF2B2930)
-    private val lightTrack = Color(0xFFECE6F0)
 
     @Test
     fun theFirstStepIsTheBaseColor() {
-        val steps = PvotProportionBarDefaults.tonalSteps(PvotSecondaryDark, darkTrack)
-        assertEquals(PvotSecondaryDark, steps.first())
+        val steps = PvotProportionBarDefaults.tonalSteps(PvotAccent.Lilac.partner, darkTrack)
+        assertEquals(PvotAccent.Lilac.partner, steps.first())
     }
 
     @Test
@@ -62,16 +58,16 @@ class PvotProportionBarColorsTest {
     @Test
     fun stepsAreOpaque() {
         val steps =
-            PvotProportionBarDefaults.tonalSteps(PvotPrimaryDark.copy(alpha = 0.5f), darkTrack)
+            PvotProportionBarDefaults.tonalSteps(PvotAccent.Lilac.main.copy(alpha = 0.5f), darkTrack)
         assertTrue(steps.all { it.alpha == 1f })
     }
 
     private fun pairs() =
         listOf(
-            PvotPrimaryDark to darkTrack,
-            PvotSecondaryDark to darkTrack,
-            PvotPrimaryLight to lightTrack,
-            PvotSecondaryLight to lightTrack,
+            PvotAccent.Lilac.main to darkTrack,
+            PvotAccent.Lilac.partner to darkTrack,
+            PvotAccent.Azure.main to darkTrack,
+            PvotAccent.Lime.main to darkTrack,
         )
 
     private fun contrast(a: Color, b: Color): Float {

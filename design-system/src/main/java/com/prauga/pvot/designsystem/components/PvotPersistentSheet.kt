@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.lerp
 import com.prauga.pvot.designsystem.R
 import com.prauga.pvot.designsystem.effects.PvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassDefaults
+import com.prauga.pvot.designsystem.theme.PvotCorners
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
@@ -80,7 +81,7 @@ public object PvotPersistentSheetDefaults {
     public val FloatingMargin: Dp = PvotSpacing.L
 
     /** Corner radius of a floating sheet once it is open; collapsed, it is a capsule. */
-    public val FloatingCornerRadius: Dp = 32.dp
+    public val FloatingCornerRadius: Dp = PvotCorners.ExtraLarge
 
     /** Width of a floating sheet's drag handle, wider so the collapsed bar reads as grabbable. */
     public val FloatingHandleWidth: Dp = PvotBottomSheetDefaults.HandleWidth * 1.5f

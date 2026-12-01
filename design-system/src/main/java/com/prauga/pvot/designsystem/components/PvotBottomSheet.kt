@@ -44,13 +44,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.designsystem.effects.pvotPressScale
+import com.prauga.pvot.designsystem.theme.PvotCorners
+import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
 /** Defaults for [PvotBottomSheet]. */
 public object PvotBottomSheetDefaults {
 
     /** Corner shape of the sheet, rounded at the top only. */
-    public val Shape: Shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+    public val Shape: Shape = RoundedCornerShape(topStart = PvotCorners.ExtraLarge, topEnd = PvotCorners.ExtraLarge)
 
     /** Width of the drag handle. */
     public val HandleWidth: Dp = 36.dp
@@ -195,7 +197,7 @@ public fun PvotSheetItem(
             modifier
                 .fillMaxWidth()
                 .pvotPressScale(interactionSource)
-                .clip(RoundedCornerShape(16.dp))
+                .clip(PvotShapes.Card)
                 .clickable(
                     interactionSource = interactionSource,
                     indication = null,
