@@ -100,7 +100,7 @@ public object PvotKeypadDefaults {
     public fun flatColors(): PvotKeypadColors =
         PvotKeypadColors(
             keyColor = Color.Transparent,
-            pressedKeyColor = MaterialTheme.colorScheme.onSurface.copy(alpha = PressedFillAlpha),
+            pressedKeyColor = MaterialTheme.colorScheme.surfaceContainerHighest,
             digitColor = MaterialTheme.colorScheme.onSurface,
             lettersColor = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -312,5 +312,3 @@ private fun KeypadKey(
         }
     }
 }
-
-private const val PressedFillAlpha = 0.08f

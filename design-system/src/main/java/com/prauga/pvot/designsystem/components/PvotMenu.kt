@@ -296,7 +296,7 @@ public fun PvotMenu(
 
     LaunchedEffect(phase) {
         when (phase) {
-            MenuPhase.Open -> morph.animateTo(1f, spring(dampingRatio = 0.85f, stiffness = 420f))
+            MenuPhase.Open -> morph.animateTo(1f, spring(dampingRatio = 1f, stiffness = 420f))
             MenuPhase.Leaving -> {
                 morph.animateTo(0f, tween(PvotDurations.Short))
                 phase = MenuPhase.Closed

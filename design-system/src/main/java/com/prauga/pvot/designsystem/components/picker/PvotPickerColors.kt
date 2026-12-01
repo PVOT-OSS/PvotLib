@@ -48,9 +48,9 @@ public object PvotPickerDefaults {
     /** Picker colors derived from [colorScheme]. */
     public fun colors(colorScheme: ColorScheme): PvotPickerColors =
         PvotPickerColors(
-            textColor = colorScheme.onBackground,
-            textSecondaryColor = colorScheme.onBackground.copy(alpha = 0.7f),
-            selectionBackgroundColor = colorScheme.onBackground.copy(alpha = 0.1f),
+            textColor = colorScheme.onSurface,
+            textSecondaryColor = colorScheme.onSurfaceVariant,
+            selectionBackgroundColor = colorScheme.surfaceContainerHighest,
         )
 
     /** Picker colors derived from the theme's color scheme. */

@@ -8,6 +8,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -174,7 +175,7 @@ public fun PvotDialog(
         Box(
             modifier =
                 Modifier.fillMaxSize()
-                    .background(Color.Black.copy(alpha = scrim.value))
+                    .background(MaterialTheme.colorScheme.scrim.copy(alpha = scrim.value))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -240,6 +241,11 @@ public fun PvotDialogContent(
                 .heightIn(max = 560.dp)
                 .clip(PvotDialogDefaults.Shape)
                 .background(PvotDialogDefaults.containerColor)
+                .border(
+                    Dp.Hairline,
+                    MaterialTheme.colorScheme.onSurface.copy(alpha = PvotCardDefaults.RimAlpha),
+                    PvotDialogDefaults.Shape,
+                )
                 .padding(PvotSpacing.L * 1.5f),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(PvotSpacing.M),
@@ -319,8 +325,7 @@ public fun PvotDialogAction(
         when (style) {
             PvotDialogActionStyle.Primary -> colors.primary to colors.onPrimary
             PvotDialogActionStyle.Destructive -> colors.error to colors.onError
-            PvotDialogActionStyle.Neutral ->
-                colors.onSurface.copy(alpha = 0.08f) to colors.onSurface
+            PvotDialogActionStyle.Neutral -> colors.surfaceContainerHighest to colors.onSurface
         }
     val interactionSource = remember { MutableInteractionSource() }
     Box(

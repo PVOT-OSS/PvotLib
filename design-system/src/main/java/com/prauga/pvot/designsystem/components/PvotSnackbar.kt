@@ -72,9 +72,9 @@ public object PvotSnackbarDefaults {
     /** Snackbar colors derived from [colorScheme], each overridable. */
     public fun colors(
         colorScheme: ColorScheme,
-        containerColor: Color = colorScheme.inverseSurface,
-        contentColor: Color = colorScheme.inverseOnSurface,
-        actionColor: Color = colorScheme.inversePrimary,
+        containerColor: Color = colorScheme.surfaceContainerHighest,
+        contentColor: Color = colorScheme.onSurface,
+        actionColor: Color = colorScheme.primary,
     ): PvotSnackbarColors = PvotSnackbarColors(containerColor, contentColor, actionColor)
 
     /** Snackbar colors from the theme's color scheme. */

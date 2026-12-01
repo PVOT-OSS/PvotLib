@@ -95,7 +95,7 @@ public object PvotButtonDefaults {
     /** Button colors for [style] derived from [colorScheme]. */
     public fun colors(colorScheme: ColorScheme, style: PvotButtonStyle): PvotButtonColors {
         val disabledContent = colorScheme.onSurface.copy(alpha = 0.38f)
-        val disabledContainer = colorScheme.onSurface.copy(alpha = 0.12f)
+        val disabledContainer = colorScheme.surfaceContainerHigh
         return when (style) {
             PvotButtonStyle.Filled ->
                 PvotButtonColors(
@@ -106,8 +106,8 @@ public object PvotButtonDefaults {
                 )
             PvotButtonStyle.Tonal ->
                 PvotButtonColors(
-                    containerColor = colorScheme.primary.copy(alpha = 0.14f),
-                    contentColor = colorScheme.primary,
+                    containerColor = colorScheme.primaryContainer,
+                    contentColor = colorScheme.onPrimaryContainer,
                     disabledContainerColor = disabledContainer,
                     disabledContentColor = disabledContent,
                 )

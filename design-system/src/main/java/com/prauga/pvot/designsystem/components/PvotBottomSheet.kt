@@ -69,7 +69,7 @@ public object PvotBottomSheetDefaults {
 
     /** Fill of the sheet. */
     public val containerColor: Color
-        @Composable get() = MaterialTheme.colorScheme.surfaceVariant
+        @Composable get() = MaterialTheme.colorScheme.surfaceContainerHigh
 }
 
 /**
@@ -120,7 +120,8 @@ public fun PvotBottomSheet(
         containerColor = PvotBottomSheetDefaults.containerColor,
         contentColor = MaterialTheme.colorScheme.onSurface,
         tonalElevation = 0.dp,
-        scrimColor = Color.Black.copy(alpha = PvotBottomSheetDefaults.ScrimAlpha),
+        scrimColor =
+            MaterialTheme.colorScheme.scrim.copy(alpha = PvotBottomSheetDefaults.ScrimAlpha),
         dragHandle = { PvotSheetHandle() },
     ) {
         Column(
@@ -191,7 +192,8 @@ public fun PvotSheetItem(
     enabled: Boolean = true,
 ) {
     val colors = MaterialTheme.colorScheme
-    val accent = if (destructive) colors.error else colors.primary
+    // Only a destructive item carries colour; the rest stay neutral, as list rows do.
+    val accent = if (destructive) colors.error else colors.onSurface
     val interactionSource = remember { MutableInteractionSource() }
     Row(
         modifier =
@@ -212,7 +214,13 @@ public fun PvotSheetItem(
     ) {
         if (icon != null) {
             Box(
-                modifier = Modifier.size(44.dp).background(accent.copy(alpha = 0.14f), CircleShape),
+                modifier =
+                    Modifier.size(44.dp)
+                        .background(
+                            if (destructive) accent.copy(alpha = 0.16f)
+                            else colors.surfaceContainerHighest,
+                            CircleShape,
+                        ),
                 contentAlignment = Alignment.Center,
             ) {
                 CompositionLocalProvider(LocalContentColor provides accent, content = { icon() })

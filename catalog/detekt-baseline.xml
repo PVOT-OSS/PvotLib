@@ -159,7 +159,6 @@
     <ID>MaxLineLength:MaterialPages.kt:"PrimaryTabRow(selectedTabIndex = tab) {\n tabs.forEachIndexed { i, t -&gt;\n Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t) })\n }\n}"</ID>
     <ID>MaxLineLength:MaterialPages.kt:"Switch(checked = on, onCheckedChange = { on = it })\nCheckbox(checked = ok, onCheckedChange = { ok = it })"</ID>
     <ID>MaxLineLength:PlaygroundPages.kt:" PvotMenuItem(\"Copy\", onClick = { copy() }, icon = R.drawable.ic_t_copy),\n"</ID>
-    <ID>MaxLineLength:PlaygroundPages.kt:"split, how frosted it is, how bright its rim is, how much the middle swells, and "</ID>
     <ID>MaxLineLength:RowAndControlPages.kt:" PvotSwipeRowDefaults.destructiveAction(\"Delete\", trash, { remove(entry) }),\n )\n) { ... }"</ID>
     <ID>MaxLineLength:RowAndControlPages.kt:" PvotTopBarAction(searchIcon, \"Search\", onClick = { search() })\n }\n)\n\n"</ID>
     <ID>MaxLineLength:RowAndControlPages.kt:" endAction = PvotSwipeRowDefaults.destructiveAction(\"Delete\", trash, {\n"</ID>

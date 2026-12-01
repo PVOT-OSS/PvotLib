@@ -52,7 +52,6 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.designsystem.effects.PvotGlassDefaults
-import com.prauga.pvot.designsystem.effects.pvotGlass
 import com.prauga.pvot.designsystem.effects.pvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.pvotGlassRim
 import com.prauga.pvot.designsystem.effects.rememberPvotGlassBackdrop
@@ -96,9 +95,9 @@ public object PvotSegmentedControlDefaults {
     /** Control colors derived from [colorScheme], each overridable. */
     public fun colors(
         colorScheme: ColorScheme,
-        trackColor: Color = colorScheme.onSurface.copy(alpha = 0.07f),
-        indicatorColor: Color = colorScheme.primary,
-        selectedContentColor: Color = colorScheme.onPrimary,
+        trackColor: Color = colorScheme.surfaceContainerHigh,
+        indicatorColor: Color = colorScheme.primaryContainer,
+        selectedContentColor: Color = colorScheme.onPrimaryContainer,
         contentColor: Color = colorScheme.onSurfaceVariant,
     ): PvotSegmentedControlColors =
         PvotSegmentedControlColors(
@@ -156,6 +155,7 @@ public fun PvotSegmentedControl(
             animationSpec = if (dragging) PvotMotion.followSpring() else PvotMotion.slideSpring(),
             label = "pvotSegmentIndicator",
         )
+    val heldLens = MaterialTheme.colorScheme.onSurface.copy(alpha = PvotGlassDefaults.HeldLensAlpha)
     val lift by
         animateFloatAsState(
             targetValue = if (lifted) 1f else 0f,
@@ -278,11 +278,7 @@ public fun PvotSegmentedControl(
                         }
                         .size(lensWidth, lensHeight)
                         .graphicsLayer { alpha = lift }
-                        .pvotGlass(
-                            backdrop,
-                            PvotGlassDefaults.CapsuleRadius,
-                            PvotGlassDefaults.lensStyle(lift, PvotGlassDefaults.LabelLensStyle),
-                        )
+                        .background(heldLens, PvotSegmentedControlDefaults.Shape)
                         .pvotGlassRim(alpha = lift),
             )
         }

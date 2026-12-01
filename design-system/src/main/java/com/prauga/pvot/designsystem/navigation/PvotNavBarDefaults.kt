@@ -9,10 +9,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import com.prauga.pvot.designsystem.effects.PvotGlassDefaults
 import com.prauga.pvot.designsystem.theme.PvotAccent
 import com.prauga.pvot.designsystem.theme.PvotColorScheme
 import com.prauga.pvot.designsystem.theme.PvotSpacing
@@ -44,15 +44,8 @@ public object PvotNavBarDefaults {
     /** Ripple drawn over an item while it is pressed. */
     public val RippleColor: Color = Color.White.copy(alpha = 0.25f)
 
-    /**
-     * How much of the accent the pill behind the selected tab carries, mixed into an opaque dark
-     * surface. Opaque on purpose: a see-through pill washes out over a bright photo or card under
-     * the glass, whatever the accent.
-     */
-    public const val HighlightAlpha: Float = 0.34f
-
     /** How much lighter than the bar the lens is while a finger scrubs along the tabs. */
-    public const val ScrubLensAlpha: Float = 0.14f
+    public const val ScrubLensAlpha: Float = PvotGlassDefaults.HeldLensAlpha
 
     /** How much wider than its tab the lens grows while a finger scrubs. */
     public val ScrubLensGrow: Dp = 10.dp
@@ -93,20 +86,17 @@ public object PvotNavBarDefaults {
             rippleColor = rippleColor,
         )
 
-    /** Nav bar colors derived from [colorScheme]: a solid primary pill on a tinted surface bar. */
+    /** Nav bar colors derived from [colorScheme]: an opaque accent pill on a surface bar. */
     public fun colors(colorScheme: ColorScheme): PvotNavBarColors =
         PvotNavBarColors(
-            gradient = SolidColor(colorScheme.primary),
+            gradient = SolidColor(colorScheme.primaryContainer),
             collapsedChipColor = Color.Transparent,
-            containerColor = colorScheme.surfaceVariant,
-            iconSelectedColor = colorScheme.onPrimary,
+            containerColor = colorScheme.surfaceContainerHigh,
+            iconSelectedColor = colorScheme.onPrimaryContainer,
             iconUnselectedColor = colorScheme.onSurfaceVariant,
             rippleColor = colorScheme.primary.copy(alpha = 0.16f),
-            highlightColor =
-                colorScheme.primary
-                    .copy(alpha = HighlightAlpha)
-                    .compositeOver(colorScheme.surfaceContainerHigh),
-            iconHighlightedColor = colorScheme.tertiary,
+            highlightColor = colorScheme.primaryContainer,
+            iconHighlightedColor = colorScheme.onPrimaryContainer,
         )
 
     /**

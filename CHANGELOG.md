@@ -16,10 +16,12 @@ Full notes: [pvot-oss.github.io/developer/documentation/pvotlib/release-notes](h
 - Glass has three stops, Solid, Frosted and Glass; only a held slider thumb refracts
 - `PvotNavBar` is an icon capsule with an opaque accent pill and scrubbing
 - Phosphor icons replace Tabler
+- Every spring is critically damped; selection is the opaque `primaryContainer`; tracks and fills are opaque surfaces; held controls lift into a plain lens
 
 ### Added
 - `PvotAccent`, `pvotColorScheme`, `PvotTheme.accent`, `PvotGlowBackground`, `rememberPvotCompactNavState`
 - Catalog: accent picker
+- `PvotGlassDefaults.HeldLensAlpha`; `contentDescription` on `PvotGlassIconButton`; 48dp touch targets on small icon buttons and seekable progress
 - `PvotOnboardingSheet`, `PvotTileGrid`, `PvotStatusDot`
 - `PvotPageSheet`, `PvotPullToRefreshBox`, `PvotSearchField`
 - `PvotPageTransitions`: `push`, `pop`, `presentSheet`, `dismissSheet`
