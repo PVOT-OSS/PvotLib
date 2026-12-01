@@ -12,14 +12,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.tooling.preview.Preview
 import com.prauga.pvot.catalog.components.LiveBackground
@@ -39,11 +34,13 @@ import com.prauga.pvot.catalog.screens.EmptyScreen
 import com.prauga.pvot.catalog.screens.HomeScreen
 import com.prauga.pvot.catalog.utils.PreferencesManager
 import com.prauga.pvot.designsystem.components.PvotScreenScaffold
+import com.prauga.pvot.designsystem.components.background.PvotGlowBackground
 import com.prauga.pvot.designsystem.effects.LocalPvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.ProvidePvotGlassIntensity
 import com.prauga.pvot.designsystem.effects.pvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.rememberPvotGlassBackdrop
 import com.prauga.pvot.designsystem.navigation.PvotTabItem
+import com.prauga.pvot.designsystem.navigation.rememberPvotCompactNavState
 import com.prauga.pvot.designsystem.platform.PvotBaseActivity
 import com.prauga.pvot.designsystem.theme.PvotAppTheme
 
@@ -53,17 +50,14 @@ class MainActivity : PvotBaseActivity() {
         PreferencesManager.init(applicationContext)
         GithubRepository.init(applicationContext)
         setPvotContent {
-            val dynamicColor by PreferencesManager.dynamicColorEnabled.collectAsState()
             val newUi by PreferencesManager.newUiEnabled.collectAsState()
             val glassIntensity by PreferencesManager.glassIntensity.collectAsState()
+            val accent by PreferencesManager.accent.collectAsState()
             CompositionLocalProvider(
                 LocalNewUi provides newUi,
                 LocalAppIcons provides if (newUi) NewIcons else LegacyIcons,
             ) {
-                PvotAppTheme(
-                    dynamicColor = dynamicColor,
-                    colorScheme = catalogColorScheme(newUi, dynamicColor),
-                ) {
+                PvotAppTheme(accent = accent, colorScheme = catalogColorScheme(newUi, accent)) {
                     // The preference, held to the device: solid under battery saver.
                     ProvidePvotGlassIntensity(glassIntensity) { DesignSystemShowcase() }
                 }
@@ -72,22 +66,10 @@ class MainActivity : PvotBaseActivity() {
     }
 }
 
-// Pixels of scroll in one event before the nav bar reacts, so a jitter doesn't flip it.
-private const val ScrollThreshold = 4f
-
 @Composable
 fun DesignSystemShowcase() {
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
-    var navCompact by rememberSaveable { mutableStateOf(false) }
-    val scrollConnection = remember {
-        object : NestedScrollConnection {
-            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                if (available.y < -ScrollThreshold) navCompact = true
-                else if (available.y > ScrollThreshold) navCompact = false
-                return Offset.Zero
-            }
-        }
-    }
+    val compactNav = rememberPvotCompactNavState(resetKey = selectedTab)
     val newUi = LocalNewUi.current
     val backgroundBackdrop = rememberPvotGlassBackdrop()
 
@@ -96,21 +78,25 @@ fun DesignSystemShowcase() {
         listOf(
             PvotTabItem(
                 iconRes = icons.home,
+                expandedIconRes = icons.homeSelected,
                 labelRes = R.string.tab_home,
                 contentDescriptionRes = R.string.cd_home,
             ),
             PvotTabItem(
                 iconRes = icons.apps,
+                expandedIconRes = icons.appsSelected,
                 labelRes = R.string.tab_apps,
                 contentDescriptionRes = R.string.cd_apps,
             ),
             PvotTabItem(
                 iconRes = icons.catalog,
+                expandedIconRes = icons.catalogSelected,
                 labelRes = R.string.tab_catalog,
                 contentDescriptionRes = R.string.cd_catalog,
             ),
             PvotTabItem(
                 iconRes = icons.about,
+                expandedIconRes = icons.aboutSelected,
                 labelRes = R.string.tab_about,
                 contentDescriptionRes = R.string.cd_about,
             ),
@@ -119,7 +105,9 @@ fun DesignSystemShowcase() {
     PvotScreenScaffold(
         modifier = Modifier.fillMaxSize(),
         background = {
-            if (!newUi) {
+            if (newUi) {
+                PvotGlowBackground(Modifier.matchParentSize())
+            } else {
                 LiveBackground(
                     modifier = Modifier.fillMaxSize().pvotGlassBackdrop(backgroundBackdrop),
                 )
@@ -128,12 +116,9 @@ fun DesignSystemShowcase() {
         bottomBar = {
             CatalogNavBar(
                 selectedTab = selectedTab,
-                onTabClick = {
-                    selectedTab = it
-                    navCompact = false
-                },
+                onTabClick = { selectedTab = it },
                 tabs = tabs,
-                compact = navCompact,
+                compact = compactNav.compact,
                 backdrop = LocalPvotGlassBackdrop.current,
             )
         },
@@ -144,7 +129,7 @@ fun DesignSystemShowcase() {
             ) {
                 val containerModifier =
                     Modifier.fillMaxSize()
-                        .nestedScroll(scrollConnection)
+                        .nestedScroll(compactNav.connection)
                         .padding(top = innerPadding.calculateTopPadding())
 
                 when (selectedTab) {

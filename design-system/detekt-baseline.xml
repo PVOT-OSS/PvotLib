@@ -10,15 +10,16 @@
     <ID>ComposableParamOrder:PvotGlassSurface.kt:@Composable public fun PvotGlassSurface</ID>
     <ID>ComposableParamOrder:PvotGlassSurface.kt:@OptIn(ExperimentalFoundationApi::class) @Composable internal fun Modifier.glassSurface: Modifier</ID>
     <ID>ComposableParamOrder:PvotKeypadDisplay.kt:@Composable public fun PvotKeypadDisplay</ID>
-    <ID>CompositionLocalAllowlist:ExtendedColors.kt:internal val LocalPvotExtendedColors = staticCompositionLocalOf { PvotDarkExtendedColors }</ID>
+    <ID>CompositionLocalAllowlist:ExtendedColors.kt:internal val LocalPvotExtendedColors = staticCompositionLocalOf { PvotDefaultExtendedColors }</ID>
     <ID>CompositionLocalAllowlist:NavIndicator.kt:internal val LocalNavBarState = staticCompositionLocalOf&lt;NavBarState?&gt; { null }</ID>
     <ID>CompositionLocalAllowlist:PvotGlass.kt:/** * How much liquid glass the app asks for, from 0 to 1, read by every glass in the tree. * * 1 is the full effect, 0 the cheapest: a frosted blur and a tint, with none of the edge bend, rim * or light, as a frosted header or bar would be. Provide it near the root and let the user set it; * see [PvotGlassDefaults.style]. */ public val LocalPvotGlassIntensity: ProvidableCompositionLocal&lt;Float&gt; = staticCompositionLocalOf { 1f }</ID>
     <ID>CompositionLocalAllowlist:PvotGlassBackdrop.kt:/** * The backdrop the glass components draw over by default, or null for the tint alone. * * [PvotScreenScaffold][com.prauga.pvot.designsystem.components.PvotScreenScaffold] provides its * backdrop to its bars, floating action and overlays, and null to its content, since glass inside * its own backdrop shows only its fill. */ public val LocalPvotGlassBackdrop: ProvidableCompositionLocal&lt;PvotGlassBackdrop?&gt; = staticCompositionLocalOf { null }</ID>
     <ID>CompositionLocalAllowlist:PvotGlassIntensity.kt:/** * Whether the device asks for less glass than the app would draw, or null to ask the device. * * Provided by tests to force one answer; apps leave it alone. */ public val LocalPvotGlassReduced: ProvidableCompositionLocal&lt;Boolean?&gt; = staticCompositionLocalOf { null }</ID>
     <ID>CompositionLocalAllowlist:PvotNavBarSizes.kt:/** The [PvotNavBarSizes] in scope, read by PvotNavBar and PvotScreen for their defaults. */ public val LocalPvotNavBarSizes: ProvidableCompositionLocal&lt;PvotNavBarSizes&gt; = staticCompositionLocalOf { PvotNavBarSizes() }</ID>
     <ID>CompositionLocalAllowlist:PvotTopBar.kt:/** The fold the enclosing scaffold listens to, or null outside one. */ internal val LocalPvotTopBarFold: ProvidableCompositionLocal&lt;PvotTopBarFold?&gt; = compositionLocalOf { null }</ID>
+    <ID>CompositionLocalAllowlist:Theme.kt:internal val LocalPvotAccent = staticCompositionLocalOf { PvotAccent.Default }</ID>
     <ID>CompositionLocalAllowlist:Theme.kt:internal val LocalPvotDynamicColor = staticCompositionLocalOf { false }</ID>
-    <ID>ContentSlotReused:PvotScreenScaffold.kt:background: @Composable BoxScope.() -&gt; Unit = {}</ID>
+    <ID>ContentSlotReused:PvotScreenScaffold.kt:background: @Composable BoxScope.() -&gt; Unit = { PvotGlowBackground(Modifier.matchParentSize()) }</ID>
     <ID>CyclomaticComplexMethod:PvotFastScroller.kt:@Composable private fun FastScroller</ID>
     <ID>CyclomaticComplexMethod:PvotGlassPress.kt:@Composable public fun Modifier.pvotGlassPress: Modifier</ID>
     <ID>CyclomaticComplexMethod:PvotMenu.kt:@Composable private fun MenuCard</ID>
@@ -31,6 +32,7 @@
     <ID>CyclomaticComplexMethod:PvotSwitch.kt:@Composable public fun PvotSwitch</ID>
     <ID>CyclomaticComplexMethod:PvotTextField.kt:@Composable public fun PvotTextField</ID>
     <ID>CyclomaticComplexMethod:PvotZoomSelector.kt:@Composable public fun PvotZoomSelector</ID>
+    <ID>CyclomaticComplexMethod:TabNavBar.kt:@Composable internal fun TabNavBar</ID>
     <ID>EmptyFunctionBlock:TiltLight.kt:TiltLight.&lt;no name provided&gt;${}</ID>
     <ID>LongMethod:PvotAdjustmentSheet.kt:@Composable public fun PvotRuler</ID>
     <ID>LongMethod:PvotCallActionButton.kt:@Composable public fun PvotCallActionButton</ID>
@@ -60,10 +62,13 @@
     <ID>LongMethod:PvotTextField.kt:@Composable public fun PvotTextField</ID>
     <ID>LongMethod:PvotTopBar.kt:@Composable private fun TopBarColumn</ID>
     <ID>LongMethod:PvotZoomSelector.kt:@Composable public fun PvotZoomSelector</ID>
+    <ID>LongMethod:TabNavBar.kt:@Composable internal fun TabNavBar</ID>
+    <ID>LongMethod:TabNavBar.kt:@Composable private fun TabIcon</ID>
     <ID>LongMethod:WheelEngine.kt:@Composable internal fun WheelEngine</ID>
     <ID>LoopWithTooManyJumpStatements:PvotGlassPress.kt:while</ID>
     <ID>LoopWithTooManyJumpStatements:PvotMenu.kt:while</ID>
     <ID>LoopWithTooManyJumpStatements:PvotZoomSelector.kt:while</ID>
+    <ID>LoopWithTooManyJumpStatements:TabNavBar.kt:while</ID>
     <ID>MagicNumber:PhotoBlur.kt:0xFF</ID>
     <ID>MagicNumber:PhotoBlur.kt:16</ID>
     <ID>MagicNumber:PhotoBlur.kt:24</ID>
@@ -75,6 +80,11 @@
     <ID>MagicNumber:PvotGlassPress.kt:1e-3f</ID>
     <ID>MagicNumber:PvotGlassRim.kt:GlassRimNode$24</ID>
     <ID>MagicNumber:PvotGlassRim.kt:GlassRimNode$255</ID>
+    <ID>MagicNumber:PvotGlowBackground.kt:0.04f</ID>
+    <ID>MagicNumber:PvotGlowBackground.kt:0.12f</ID>
+    <ID>MagicNumber:PvotGlowBackground.kt:0.45f</ID>
+    <ID>MagicNumber:PvotGlowBackground.kt:0.8f</ID>
+    <ID>MagicNumber:PvotGlowBackground.kt:0.92f</ID>
     <ID>MagicNumber:PvotKeypad.kt:PvotKeypadDefaults$10</ID>
     <ID>MagicNumber:PvotKeypad.kt:PvotKeypadDefaults$9</ID>
     <ID>MagicNumber:PvotMenu.kt:0.5f</ID>
@@ -101,6 +111,8 @@
     <ID>MagicNumber:PvotZoomSelector.kt:3f</ID>
     <ID>MagicNumber:PvotZoomSelector.kt:50f</ID>
     <ID>MagicNumber:PvotZoomSelector.kt:5f</ID>
+    <ID>MagicNumber:TabNavBar.kt:0.01f</ID>
+    <ID>MagicNumber:TabNavBar.kt:0.5f</ID>
     <ID>MagicNumber:TiltLight.kt:TiltLight$0.5f</ID>
     <ID>MagicNumber:WheelAdapters.kt:10</ID>
     <ID>MagicNumber:WheelAdapters.kt:3</ID>
@@ -115,6 +127,7 @@
     <ID>ModifierWithoutDefault:PvotListRow.kt:modifier: Modifier</ID>
     <ID>ModifierWithoutDefault:PvotSkeleton.kt:modifier: Modifier</ID>
     <ID>ModifierWithoutDefault:PvotTileGrid.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:TabNavBar.kt:modifier: Modifier</ID>
     <ID>MutableStateAutoboxing:NavIndicator.kt:NavBarState$mutableStateOf(0f)</ID>
     <ID>ParameterNaming:WheelEngine.kt:onValueSelected: (Int) -&gt; Unit</ID>
     <ID>ParameterNaming:WheelEngine.kt:onValuesSelected: (List&lt;Int&gt;) -&gt; Unit</ID>
@@ -125,9 +138,9 @@
     <ID>ReturnCount:TiltLight.kt:TiltLight$private fun wake</ID>
     <ID>ReturnCount:TiltLight.kt:TiltLight.&lt;no name provided&gt;$override fun doFrame</ID>
     <ID>StateParam:PvotTopBar.kt:progress: State&lt;Float&gt;</ID>
+    <ID>StateParam:TabNavBar.kt:shrink: State&lt;Float&gt;</ID>
     <ID>TooManyFunctions:PvotGlass.kt:PvotGlassDefaults</ID>
     <ID>TopLevelPropertyNaming:PhotoBlur.kt:private const val BlurPasses = 3</ID>
-    <ID>TopLevelPropertyNaming:PillNavItem.kt:private const val MaxBadgeCount = 999</ID>
     <ID>TopLevelPropertyNaming:PvotDialog.kt:private const val EnterScale: Float = 0.88f</ID>
     <ID>TopLevelPropertyNaming:PvotKeypad.kt:private const val PressedFillAlpha = 0.08f</ID>
     <ID>TopLevelPropertyNaming:PvotLetterTile.kt:private const val LetterFraction: Float = 0.45f</ID>
@@ -140,6 +153,9 @@
     <ID>TopLevelPropertyNaming:PvotTextField.kt:private const val DisabledAlpha: Float = 0.5f</ID>
     <ID>TopLevelPropertyNaming:PvotTextField.kt:private const val FloatedLabelScale: Float = 0.75f</ID>
     <ID>TopLevelPropertyNaming:PvotTextField.kt:private const val ShakeMillis: Int = 300</ID>
+    <ID>TopLevelPropertyNaming:TabNavBar.kt:/** How far the lens closes on the finger each frame of a scrub. */ private const val FollowRate = 0.55f</ID>
+    <ID>TopLevelPropertyNaming:TabNavBar.kt:private const val MaxBadge = 999</ID>
+    <ID>TopLevelPropertyNaming:Theme.kt:/** How long an accent change takes to ease across the scheme; `PvotDurations.ThemeChange`. */ internal const val ThemeChangeMillis: Int = 420</ID>
     <ID>UnusedParameter:PvotSlider.kt:steps: Int</ID>
   </CurrentIssues>
 </SmellBaseline>

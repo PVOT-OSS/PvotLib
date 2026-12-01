@@ -9,7 +9,17 @@ Full notes: [pvot-oss.github.io/developer/documentation/pvotlib/release-notes](h
 
 ## Unreleased
 
+### Changed (breaking)
+- Dark only, built from a `PvotAccent` (ten presets, Lilac by default); `PvotAppTheme` takes `accent` instead of `darkTheme`; the light and dark palette constants are gone
+- Plus Jakarta Sans type scale (`PvotFontFamily`)
+- Corners are 12, 14, 16 or 18dp (`PvotCorners`, `PvotShapes.Overlay`)
+- Glass has three stops, Solid, Frosted and Glass; only a held slider thumb refracts
+- `PvotNavBar` is an icon capsule with an opaque accent pill and scrubbing
+- Phosphor icons replace Tabler
+
 ### Added
+- `PvotAccent`, `pvotColorScheme`, `PvotTheme.accent`, `PvotGlowBackground`, `rememberPvotCompactNavState`
+- Catalog: accent picker
 - `PvotOnboardingSheet`, `PvotTileGrid`, `PvotStatusDot`
 - `PvotPageSheet`, `PvotPullToRefreshBox`, `PvotSearchField`
 - `PvotPageTransitions`: `push`, `pop`, `presentSheet`, `dismissSheet`

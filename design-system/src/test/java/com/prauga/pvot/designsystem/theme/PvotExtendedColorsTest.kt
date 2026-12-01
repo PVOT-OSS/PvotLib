@@ -10,9 +10,7 @@ import org.junit.Test
 /** The success and warning roles keep their content readable, as the Material roles do. */
 class PvotExtendedColorsTest {
 
-    @Test fun lightRolesMeetBodyTextContrast() = assertPairs(PvotLightExtendedColors)
-
-    @Test fun darkRolesMeetBodyTextContrast() = assertPairs(PvotDarkExtendedColors)
+    @Test fun rolesMeetBodyTextContrast() = assertPairs(PvotDefaultExtendedColors)
 
     private fun assertPairs(colors: PvotExtendedColors) {
         assertContrast("success", colors.onSuccess, colors.success)

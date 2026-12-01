@@ -16,6 +16,8 @@ import androidx.compose.ui.graphics.Color
  * @param iconSelectedColor Icon and label color of a selected item
  * @param iconUnselectedColor Icon color of an unselected item
  * @param rippleColor Ripple drawn over an item while it is pressed
+ * @param highlightColor The pill that glides behind the selected tab of a tab bar
+ * @param iconHighlightedColor Icon color of the tab the pill rests on, cross-faded as it passes
  */
 @Immutable
 public data class PvotNavBarColors(
@@ -25,4 +27,6 @@ public data class PvotNavBarColors(
     val iconSelectedColor: Color,
     val iconUnselectedColor: Color,
     val rippleColor: Color,
+    val highlightColor: Color = Color.Transparent,
+    val iconHighlightedColor: Color = iconSelectedColor,
 )

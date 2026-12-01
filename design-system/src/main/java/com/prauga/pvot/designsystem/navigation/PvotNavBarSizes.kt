@@ -38,10 +38,14 @@ import com.prauga.pvot.designsystem.theme.PvotSpacing
  * @param compactBarHeight Height of the bar while compact
  * @param compactItemSize Height of an item while compact, and the width of an unselected one
  * @param compactPillWidth Width of the selected item while compact: a pill around its icon
+ * @param tabWidth Width of each tab of the tab-list bar, which is as wide as its tabs
+ * @param compactTabWidth Width of each tab while the tab-list bar is compact
+ * @param compactContentPadding Padding inside the tab-list bar, around its pill, while compact;
+ *   [contentPaddingHorizontal] when full
  */
 @Immutable
 public data class PvotNavBarSizes(
-    val barHeight: Dp = 68.dp,
+    val barHeight: Dp = 64.dp,
     val barWidth: Dp? = null,
     val fillWidth: Boolean = false,
     val collapsedItemSize: Dp = 52.dp,
@@ -54,12 +58,15 @@ public data class PvotNavBarSizes(
     val collapsedIconSize: Dp = 24.dp,
     val expandedIconSize: Dp = 24.dp,
     val labelFontSize: TextUnit = 15.sp,
-    val horizontalPadding: Dp = 22.dp,
-    val contentPaddingHorizontal: Dp = 8.dp,
+    val horizontalPadding: Dp = PvotSpacing.L,
+    val contentPaddingHorizontal: Dp = 6.dp,
     val itemSpacing: Dp = PvotSpacing.XS,
     val compactBarHeight: Dp = 52.dp,
     val compactItemSize: Dp = 40.dp,
     val compactPillWidth: Dp = 60.dp,
+    val tabWidth: Dp = 68.dp,
+    val compactTabWidth: Dp = 52.dp,
+    val compactContentPadding: Dp = 4.dp,
 )
 
 /** The [PvotNavBarSizes] in scope, read by PvotNavBar and PvotScreen for their defaults. */

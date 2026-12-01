@@ -13,6 +13,7 @@ import com.prauga.pvot.catalog.R
 import com.prauga.pvot.designsystem.effects.PvotGlassBackdrop
 import com.prauga.pvot.designsystem.navigation.PvotNavBar
 import com.prauga.pvot.designsystem.navigation.PvotTabItem
+import com.prauga.pvot.designsystem.theme.PvotAccent
 import com.prauga.pvot.designsystem.theme.PvotThemeDefaults
 
 internal val LocalNewUi = staticCompositionLocalOf { true }
@@ -25,6 +26,10 @@ internal class AppIcons(
     @DrawableRes val github: Int,
     @DrawableRes val link: Int,
     @DrawableRes val star: Int,
+    @DrawableRes val homeSelected: Int = home,
+    @DrawableRes val appsSelected: Int = apps,
+    @DrawableRes val catalogSelected: Int = catalog,
+    @DrawableRes val aboutSelected: Int = about,
 )
 
 internal val NewIcons =
@@ -36,6 +41,10 @@ internal val NewIcons =
         github = R.drawable.ic_github,
         link = R.drawable.ic_link,
         star = R.drawable.ic_star,
+        homeSelected = R.drawable.ic_home_fill,
+        appsSelected = R.drawable.ic_apps_fill,
+        catalogSelected = R.drawable.ic_catalog_fill,
+        aboutSelected = R.drawable.ic_about_fill,
     )
 
 internal val LegacyIcons =
@@ -52,15 +61,12 @@ internal val LegacyIcons =
 internal val LocalAppIcons = staticCompositionLocalOf { NewIcons }
 
 @Composable
-internal fun catalogColorScheme(newUi: Boolean, dynamicColor: Boolean): ColorScheme {
-    val darkTheme = isSystemInDarkTheme()
-    return when {
-        newUi || PvotThemeDefaults.usingDynamicColor(dynamicColor) ->
-            PvotThemeDefaults.colorScheme(darkTheme, dynamicColor)
-        darkTheme -> LegacyDarkColorScheme
+internal fun catalogColorScheme(newUi: Boolean, accent: PvotAccent): ColorScheme =
+    when {
+        newUi -> PvotThemeDefaults.colorScheme(accent)
+        isSystemInDarkTheme() -> LegacyDarkColorScheme
         else -> LegacyLightColorScheme
     }
-}
 
 @Composable
 internal fun CatalogNavBar(

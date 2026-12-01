@@ -53,6 +53,12 @@ public object PvotSliderDefaults {
     /** How much of the thumb's fill fades out once lifted, so the track shows through the lens. */
     public const val LiftedFaceFade: Float = 0.85f
 
+    /**
+     * How much of the thumb's color tints the glass lens it lifts into, so the drop of glass under
+     * the finger carries the accent instead of reading as a grey bubble.
+     */
+    public const val LensTintAlpha: Float = 0.22f
+
     /** Slider colors derived from [colorScheme], each overridable. */
     public fun colors(
         colorScheme: ColorScheme,

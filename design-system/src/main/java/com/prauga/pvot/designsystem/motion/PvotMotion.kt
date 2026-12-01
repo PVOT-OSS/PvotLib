@@ -3,19 +3,19 @@
 
 package com.prauga.pvot.designsystem.motion
 
-import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.SpringSpec
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.prauga.pvot.designsystem.theme.SettleEasing
 
 /** Shared motion defaults. Every value is overridable at the call site. */
 public object PvotMotion {
 
     /** Expo-out: arrives fast, eases to rest. */
-    public val Settle: Easing = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
+    public val Settle: Easing = SettleEasing
 
     /** Length of a single item's reveal. */
     public const val RevealDurationMillis: Int = PvotDurations.Long
@@ -58,4 +58,22 @@ public object PvotMotion {
 
     /** A thumb or selection lifting into a lens while held, and settling back when let go. */
     public fun <T> liftSpring(): SpringSpec<T> = spring(dampingRatio = 0.92f, stiffness = 676f)
+
+    /**
+     * Critically damped and quick: something that should catch up with the finger at once, such as
+     * the nav bar's pill jumping under a finger that starts a scrub. Never overshoots.
+     */
+    public fun <T> quickSpring(): SpringSpec<T> = spring(dampingRatio = 1f, stiffness = 700f)
+
+    /**
+     * Critically damped and calm: a selection gliding to rest on its target, such as the nav bar's
+     * pill moving to a tapped tab. Never overshoots, so nothing wobbles in the bar.
+     */
+    public fun <T> restSpring(): SpringSpec<T> = spring(dampingRatio = 1f, stiffness = 320f)
+
+    /**
+     * Critically damped and slow: a shape easing into another, such as the nav bar easing into its
+     * compact form while the content scrolls. Interruptible mid-way, never overshoots.
+     */
+    public fun <T> glideSpring(): SpringSpec<T> = spring(dampingRatio = 1f, stiffness = 170f)
 }

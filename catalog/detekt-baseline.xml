@@ -41,9 +41,10 @@
     <ID>LongMethod:RowAndControlPages.kt:@Composable internal fun SettingsRowsPage</ID>
     <ID>LongMethod:RowAndControlPages.kt:@Composable internal fun SwipeRowPage</ID>
     <ID>LongMethod:RowAndControlPages.kt:@Composable internal fun TopBarPage</ID>
-    <ID>MagicNumber:AboutScreen.kt:0.02f</ID>
-    <ID>MagicNumber:AboutScreen.kt:0.34f</ID>
-    <ID>MagicNumber:AboutScreen.kt:0.67f</ID>
+    <ID>MagicNumber:AboutScreen.kt:0.001f</ID>
+    <ID>MagicNumber:AccentPicker.kt:0.08f</ID>
+    <ID>MagicNumber:AccentPicker.kt:0.2f</ID>
+    <ID>MagicNumber:AccentPicker.kt:0.8f</ID>
     <ID>MagicNumber:CallPages.kt:0xFF3D5A80</ID>
     <ID>MagicNumber:CallPages.kt:0xFFE07A5F</ID>
     <ID>MagicNumber:CallPages.kt:0xFFF2CC8F</ID>
@@ -197,8 +198,6 @@
     <ID>TopLevelPropertyNaming:CatalogScreen.kt:private const val RevealSampleCount = 4</ID>
     <ID>TopLevelPropertyNaming:HomeScreen.kt:private const val SkeletonCount = 4</ID>
     <ID>TopLevelPropertyNaming:LiveBackground.kt:private const val BackgroundLoopMillis = 30_000</ID>
-    <ID>TopLevelPropertyNaming:MainActivity.kt:// Pixels of scroll in one event before the nav bar reacts, so a jitter doesn't flip it. private const val ScrollThreshold = 4f</ID>
     <ID>TopLevelPropertyNaming:MaterialPages.kt:private const val MaterialNote = "Material 3, styled by PvotAppTheme. A Pvot version is on the roadmap."</ID>
-    <ID>WildcardImport:ExampleUnitTest.kt:import org.junit.Assert.*</ID>
   </CurrentIssues>
 </SmellBaseline>

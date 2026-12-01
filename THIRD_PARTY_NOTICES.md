@@ -5,12 +5,18 @@ SPDX-License-Identifier: Apache-2.0
 
 # Third-party notices
 
-## Tabler Icons
+## Phosphor Icons
 
 The catalog app's icons (`catalog/src/main/res/drawable/ic_*.xml`) and the design system's icons
 (`design-system/src/main/res/drawable/pvot_ic_*.xml`) are converted from
-[Tabler Icons](https://tabler.io/icons), Copyright (c) 2020-2026 Paweł Kuna, MIT License.
+[Phosphor Icons](https://phosphoricons.com), Copyright (c) 2023 Phosphor Icons, MIT License.
 The license text is in `LICENSES/MIT.txt`.
+
+## Plus Jakarta Sans
+
+`design-system/src/main/res/font/pvot_plus_jakarta_sans.ttf` is
+[Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans), Copyright 2020 The Plus Jakarta
+Sans Project Authors, SIL Open Font License 1.1. The license text is in `LICENSES/OFL-1.1.txt`.
 
 ## Material Design Icons
 

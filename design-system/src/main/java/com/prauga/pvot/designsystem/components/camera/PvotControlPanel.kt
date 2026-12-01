@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,6 +33,8 @@ import com.prauga.pvot.designsystem.components.pvotGlassSurface
 import com.prauga.pvot.designsystem.effects.LocalPvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassStyle
+import com.prauga.pvot.designsystem.theme.PvotCorners
+import com.prauga.pvot.designsystem.theme.PvotShapes
 
 /**
  * Color configuration for [PvotControlTile].
@@ -54,7 +55,7 @@ public data class PvotControlTileColors(
 /** Defaults for [PvotControlPanel] and [PvotControlTile]. */
 public object PvotControlPanelDefaults {
     /** The panel's corner radius. */
-    public val CornerRadius: Dp = 58.dp
+    public val CornerRadius: Dp = PvotCorners.ExtraLarge
 
     /** Tiles in each row of the panel. */
     public const val Columns: Int = 3
@@ -162,7 +163,7 @@ public fun PvotControlTile(
             modifier
                 .fillMaxWidth()
                 .height(PvotControlPanelDefaults.TileHeight)
-                .clip(RoundedCornerShape(24.dp))
+                .clip(PvotShapes.Card)
                 .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
