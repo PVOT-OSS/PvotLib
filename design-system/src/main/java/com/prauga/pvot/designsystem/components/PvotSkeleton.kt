@@ -35,11 +35,11 @@ public object PvotSkeletonDefaults {
 
     /** Fill of the placeholder outside the moving highlight. */
     public val baseColor: Color
-        @Composable get() = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)
+        @Composable get() = MaterialTheme.colorScheme.surfaceContainerHigh
 
     /** Fill of the moving highlight. */
     public val highlightColor: Color
-        @Composable get() = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.16f)
+        @Composable get() = MaterialTheme.colorScheme.surfaceContainerHighest
 }
 
 /**

@@ -258,6 +258,12 @@ public object PvotGlassDefaults {
         )
     }
 
+    /**
+     * How much of the content color fills the lens a held control lifts into: a plain, lighter
+     * capsule with a lit rim, never a refraction of what is under it.
+     */
+    public const val HeldLensAlpha: Float = 0.14f
+
     /** The look of [PvotGlassMaterial.Regular]: a blur behind the glass and a softer bend. */
     public val RegularStyle: PvotGlassStyle = Style.copy(blur = 10.dp, strength = 15.dp)
 
@@ -442,10 +448,10 @@ public object PvotGlassDefaults {
     public const val HighlightFadeMillis: Int = 220
 
     /** How a glass control swells under the finger: firm, settles quickly. */
-    public val PressSpring: SpringSpec<Float> = spring(dampingRatio = 0.6f, stiffness = 515f)
+    public val PressSpring: SpringSpec<Float> = spring(dampingRatio = 1f, stiffness = 515f)
 
-    /** How a glass control springs back when let go: loose enough to overshoot its size. */
-    public val ReleaseSpring: SpringSpec<Float> = spring(dampingRatio = 0.37f, stiffness = 250f)
+    /** How a glass control eases back when let go: critically damped, so it settles without overshooting. */
+    public val ReleaseSpring: SpringSpec<Float> = spring(dampingRatio = 1f, stiffness = 320f)
 
     /** Elevation of the shadow that lifts glass controls off the content behind them. */
     public val ShadowElevation: Dp = 12.dp

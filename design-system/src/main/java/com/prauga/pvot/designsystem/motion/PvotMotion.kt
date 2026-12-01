@@ -15,6 +15,10 @@ import androidx.compose.ui.unit.dp
 /** Shared motion defaults. Every value is overridable at the call site. */
 public object PvotMotion {
 
+    // Every Pvot spring is critically damped: things glide and rest, they never overshoot or wobble.
+    private const val PressStiffness: Float = 700f
+
+
     /** Expo-out: arrives fast, eases to rest. */
     public val Settle: Easing = SettleEasing
 
@@ -33,16 +37,19 @@ public object PvotMotion {
     /** Scale of an element while it is pressed. */
     public const val PressedScale: Float = 0.97f
 
-    /** Slightly underdamped, so a press settles with some life. */
+    /** Quick and critically damped, so a press lands at once and settles without a wobble. */
     public val PressSpring: SpringSpec<Float> = pressSpring()
 
     /** [PressSpring] for animations of other types. */
     public fun <T> pressSpring(): SpringSpec<T> =
-        spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow)
+        spring(dampingRatio = 1f, stiffness = PressStiffness)
 
-    /** Springy overshoot for playful state changes, such as a nav item growing into its pill. */
+    /**
+     * A lively state change, such as a value snapping back: quick but critically damped, so it
+     * arrives without overshooting.
+     */
     public fun <T> bounceSpring(): SpringSpec<T> =
-        spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMedium)
+        spring(dampingRatio = 1f, stiffness = Spring.StiffnessMediumLow)
 
     /**
      * How long a touch rests on a control before the control owns it rather than the list it is in:
@@ -52,13 +59,13 @@ public object PvotMotion {
     public const val TouchHoldMillis: Long = 150
 
     /** A selection sliding to the item picked: firm, and settles without a bounce. */
-    public fun <T> slideSpring(): SpringSpec<T> = spring(dampingRatio = 0.92f, stiffness = 1024f)
+    public fun <T> slideSpring(): SpringSpec<T> = spring(dampingRatio = 1f, stiffness = 1024f)
 
     /** A selection following the finger: stiffer than [slideSpring], so it keeps up. */
-    public fun <T> followSpring(): SpringSpec<T> = spring(dampingRatio = 0.94f, stiffness = 2500f)
+    public fun <T> followSpring(): SpringSpec<T> = spring(dampingRatio = 1f, stiffness = 2500f)
 
     /** A thumb or selection lifting into a lens while held, and settling back when let go. */
-    public fun <T> liftSpring(): SpringSpec<T> = spring(dampingRatio = 0.92f, stiffness = 676f)
+    public fun <T> liftSpring(): SpringSpec<T> = spring(dampingRatio = 1f, stiffness = 676f)
 
     /**
      * Critically damped and quick: something that should catch up with the finger at once, such as

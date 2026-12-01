@@ -63,7 +63,7 @@ public object PvotSliderDefaults {
     public fun colors(
         colorScheme: ColorScheme,
         activeTrackColor: Color = colorScheme.primary,
-        inactiveTrackColor: Color = colorScheme.onSurface.copy(alpha = 0.12f),
+        inactiveTrackColor: Color = colorScheme.surfaceContainerHighest,
         thumbColor: Color = colorScheme.primary,
         tickColor: Color = colorScheme.onSurface.copy(alpha = 0.3f),
         activeTickColor: Color = colorScheme.onPrimary.copy(alpha = 0.7f),

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -43,14 +42,15 @@ import com.prauga.pvot.catalog.utils.Constants
 import com.prauga.pvot.catalog.utils.PreferencesManager
 import com.prauga.pvot.coreui.PvotSectionHeader
 import com.prauga.pvot.designsystem.components.PvotScreen
+import com.prauga.pvot.designsystem.components.PvotSwitch
 import com.prauga.pvot.designsystem.components.slider.PvotSlider
 import com.prauga.pvot.designsystem.effects.PvotGlassDefaults
 import com.prauga.pvot.designsystem.effects.PvotGlassIntensity
 import com.prauga.pvot.designsystem.motion.pvotReveal
+import kotlin.math.roundToInt
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import kotlin.math.roundToInt
 
 data class TeamMember(val username: String, val role: String)
 
@@ -248,7 +248,7 @@ fun AboutScreen(label: String, modifier: Modifier = Modifier) {
                             modifier = Modifier.padding(top = 4.dp),
                         )
                     }
-                    Switch(
+                    PvotSwitch(
                         checked = newUiEnabled,
                         onCheckedChange = { PreferencesManager.setNewUiEnabled(it) },
                     )

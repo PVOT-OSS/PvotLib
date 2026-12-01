@@ -69,11 +69,11 @@ public object PvotDayStripDefaults {
     /** How far a horizontal drag must go to count as a swipe to the next or previous days. */
     public val SwipeThreshold: Dp = 48.dp
 
-    /** Colors from [colorScheme]: the selected day filled in primary. */
+    /** Colors from [colorScheme]: the selected day on the accent's container. */
     public fun colors(colorScheme: ColorScheme): PvotDayStripColors =
         PvotDayStripColors(
-            selectedContainer = colorScheme.primary,
-            selectedContent = colorScheme.onPrimary,
+            selectedContainer = colorScheme.primaryContainer,
+            selectedContent = colorScheme.onPrimaryContainer,
             content = colorScheme.onSurface,
             todayOutline = colorScheme.primary,
             outline = colorScheme.outlineVariant,

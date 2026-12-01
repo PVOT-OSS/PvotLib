@@ -16,7 +16,6 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -166,7 +165,8 @@ private fun CatalogIndex(
             }
 
     PvotScreen(
-        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+        // No background of its own: the scaffold's ground and accent glow show through.
+        modifier = Modifier.fillMaxSize(),
         state = listState,
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(ItemGap),

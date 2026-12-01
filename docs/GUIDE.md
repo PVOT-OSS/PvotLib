@@ -141,6 +141,12 @@ dynamic color. Every pair meets 4.5:1.
 | warning | `#F5C451` |
 | warningContainer | `#3D3218` |
 
+**Selection is opaque.** Anything selected or on (a segment, a tab's pill, a row, a toggled icon
+button, a day) sits on `primaryContainer` with `onPrimaryContainer` content: the accent mixed into a
+dark surface, so it holds its colour over a photo or bright content under glass. Tracks and fills
+that can sit over unknown content are opaque surface steps (`surfaceContainerHigh`/`Highest`), never
+a see-through white.
+
 Component colors come from each component's `*Defaults` object and are never read from the theme
 directly; see [Components](#6-components).
 

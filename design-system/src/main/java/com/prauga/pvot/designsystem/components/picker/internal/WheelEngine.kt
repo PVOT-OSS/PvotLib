@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -198,10 +199,20 @@ private fun WheelItem(
         contentAlignment = Alignment.Center,
     ) {
         Row(verticalAlignment = Alignment.Bottom) {
-            Text(text = text, fontSize = 28.sp, color = colors.textColor)
+            Text(
+                text = text,
+                style = MaterialTheme.typography.headlineSmall.copy(fontFeatureSettings = "tnum"),
+                fontSize = 28.sp,
+                color = colors.textColor,
+            )
             if (suffix.isNotEmpty()) {
                 Spacer(Modifier.width(PvotSpacing.XS))
-                Text(text = suffix, fontSize = 16.sp, color = colors.textSecondaryColor)
+                Text(
+                    text = suffix,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontSize = 16.sp,
+                    color = colors.textSecondaryColor,
+                )
             }
         }
     }

@@ -8,7 +8,6 @@ import android.view.LayoutInflater
 import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.view.ContextThemeWrapper
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
@@ -25,7 +24,6 @@ import com.prauga.pvot.designsystem.views.R as ViewsR
 
 @Composable
 internal fun ViewsPage(onBack: () -> Unit) {
-    val dark = isSystemInDarkTheme()
     val dynamic = PvotTheme.isDynamicColor
     DetailPage(
         title = "XML theme",
@@ -45,12 +43,11 @@ internal fun ViewsPage(onBack: () -> Unit) {
                 "Stock widgets inflated from an XML layout. The theme follows the catalog's dark " +
                     "mode and dynamic color setting.",
         ) {
-            key(dark, dynamic) {
+            key(dynamic) {
                 AndroidView(
                     modifier = Modifier.fillMaxWidth().clip(PvotShapes.Card),
                     factory = { context ->
-                        val themeRes =
-                            if (dark) ViewsR.style.PvotTheme_Dark else ViewsR.style.PvotTheme_Light
+                        val themeRes = ViewsR.style.PvotTheme_Dark
                         var themed: Context = ContextThemeWrapper(context, themeRes)
                         if (dynamic) themed = DynamicColors.wrapContextIfAvailable(themed)
                         LayoutInflater.from(themed).inflate(R.layout.views_demo, null).apply {

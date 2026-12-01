@@ -32,7 +32,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.R
-import com.prauga.pvot.designsystem.components.PvotGlassSurface
 import com.prauga.pvot.designsystem.components.PvotMenu
 import com.prauga.pvot.designsystem.components.PvotMenuAlign
 import com.prauga.pvot.designsystem.components.PvotMenuItem
@@ -41,9 +40,12 @@ import com.prauga.pvot.designsystem.components.PvotSwitch
 import com.prauga.pvot.designsystem.components.background.PvotLiveBackground
 import com.prauga.pvot.designsystem.effects.PvotGlassDefaults
 import com.prauga.pvot.designsystem.effects.PvotGlassStyle
+import com.prauga.pvot.designsystem.effects.pvotGlass
 import com.prauga.pvot.designsystem.effects.pvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.pvotGlassPress
+import com.prauga.pvot.designsystem.effects.pvotGlassRim
 import com.prauga.pvot.designsystem.effects.rememberPvotGlassBackdrop
+import com.prauga.pvot.designsystem.theme.PvotCorners
 import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 import kotlin.math.roundToInt
@@ -77,9 +79,9 @@ internal fun GlassPlaygroundPage(onBack: () -> Unit) {
     DetailPage(
         title = "Glass playground",
         summary =
-            "The knobs of a glass: how far the edge bends what is behind it, how far its colors " +
-                "split, how frosted it is, how bright its rim is, how much the middle swells, and " +
-                "how vivid what shows through is. Drag the pane over the background.",
+            "The raw glass engine, every knob live: the edge bend, color split, frost, rim, dome " +
+                "and saturation. Pvot surfaces use only the Solid, Frosted and Glass stops and " +
+                "never refract; the lens is kept for a thumb held under the finger. Drag the pane.",
         onBack = onBack,
         code =
             "PvotGlassStyle(\n    strength = ${bend.roundToInt()}.dp,\n" +
@@ -127,22 +129,26 @@ internal fun GlassPlaygroundPage(onBack: () -> Unit) {
                         }
                     }
                 }
-                PvotGlassSurface(
-                    backdrop = backdrop,
+                // The raw glass engine, not PvotGlassSurface: surfaces go through the three glass
+                // stops, which never refract, so the lens knobs would do nothing there.
+                Box(
                     modifier =
                         Modifier.align(Alignment.Center)
                             .offset { IntOffset(offset.x.roundToInt(), offset.y.roundToInt()) }
                             .size(170.dp, 110.dp)
-                            .pvotGlassPress(cornerRadius = 18.dp)
+                            .pvotGlassPress(cornerRadius = PvotCorners.ExtraLarge)
                             .pointerInput(Unit) {
                                 detectDragGestures { change, drag ->
                                     change.consume()
                                     offset += drag
                                 }
-                            },
-                    cornerRadius = 18.dp,
-                    style = style,
-                    rim = rimLine,
+                            }
+                            .pvotGlass(backdrop, PvotCorners.ExtraLarge, style)
+                            .then(
+                                if (rimLine) Modifier.pvotGlassRim(PvotCorners.ExtraLarge)
+                                else Modifier
+                            ),
+                    contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = "Glass",

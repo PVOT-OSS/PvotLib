@@ -22,6 +22,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -54,9 +55,15 @@ internal fun AccentPicker(
     modifier: Modifier = Modifier,
 ) {
     val haptics = LocalHapticFeedback.current
+    val scroll = rememberScrollState()
+    // Open with the chosen accent in view: it may be at the far end of the row.
+    LaunchedEffect(Unit) {
+        val index = PvotAccent.Presets.indexOf(selected).coerceAtLeast(0)
+        scroll.scrollTo(scroll.maxValue * index / (PvotAccent.Presets.size - 1).coerceAtLeast(1))
+    }
     Column(modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            modifier = Modifier.fillMaxWidth().horizontalScroll(scroll),
             horizontalArrangement = Arrangement.spacedBy(PvotSpacing.XS),
         ) {
             PvotAccent.Presets.forEach { accent ->

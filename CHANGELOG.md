@@ -44,6 +44,18 @@ versions add to it, and patch versions only fix things. `design-system`, `core-u
   bar compact after 24dp of scrolling one way; `PvotMotion.quickSpring`, `restSpring` and
   `glideSpring` (critically damped); `PvotNavBarColors.highlightColor` and `iconHighlightedColor`;
   `PvotNavBarSizes.tabWidth`, `compactTabWidth` and `compactContentPadding`.
+- `design-system`: one component language. Every spring is critically damped (`PvotMotion`,
+  `PvotGlassDefaults.PressSpring`/`ReleaseSpring`, the menu): nothing overshoots. Selection everywhere is
+  the opaque `primaryContainer` with `onPrimaryContainer` content (segmented control, nav bars, list rows,
+  tonal button, icon button and call button when on, day strip, camera tiles and choices). Tracks and
+  fills that can sit over unknown content are opaque surface steps (switch, slider, segmented control,
+  linear progress, text field, skeleton, picker band, keypad, fast scroller). Held controls (switch,
+  segmented control, nav bar) lift into a plain lighter lens (`PvotGlassDefaults.HeldLensAlpha`) with a
+  rim; only the slider's held thumb refracts. The snackbar is a raised dark surface with an accent
+  action; the dialog gets a rim; scrims use `colorScheme.scrim`; sheet items are neutral unless
+  destructive; the tab row's indicator is the accent. `PvotIconButton` keeps a 48dp touch area at any
+  size, a seeking `PvotLinearProgress` has a 48dp touch height, and `PvotGlassIconButton` takes a
+  `contentDescription`.
 - `design-system` and catalog: every icon is from [Phosphor Icons](https://phosphoricons.com) (MIT),
   the Regular weight, with the Fill twin for a selected tab.
 

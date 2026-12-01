@@ -21,7 +21,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -76,13 +76,13 @@ public object PvotTabRowDefaults {
     /** Padding at each side of a tab's label; the indicator spans the label and this padding. */
     public val TabHorizontalPadding: Dp = PvotSpacing.M
 
-    /** Colors from the theme: the selected tab `onSurface`, the indicator `onSurface` too. */
+    /** Colors from the theme: the selected tab `onSurface`, the indicator the accent. */
     @Composable
     public fun colors(): PvotTabRowColors =
         PvotTabRowColors(
             selectedContentColor = MaterialTheme.colorScheme.onSurface,
             contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            indicatorColor = MaterialTheme.colorScheme.onSurface,
+            indicatorColor = MaterialTheme.colorScheme.primary,
             dividerColor = MaterialTheme.colorScheme.outlineVariant,
         )
 }
@@ -202,7 +202,7 @@ public fun PvotTabRow(
                         .height(PvotTabRowDefaults.IndicatorHeight)
                         .background(
                             colors.indicatorColor,
-                            RoundedCornerShape(topStart = IndicatorCorner, topEnd = IndicatorCorner),
+                            CircleShape,
                         )
                 )
             }
@@ -210,4 +210,3 @@ public fun PvotTabRow(
     }
 }
 
-private val IndicatorCorner = 3.dp

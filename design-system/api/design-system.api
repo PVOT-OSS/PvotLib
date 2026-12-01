@@ -165,7 +165,7 @@ public final class com/prauga/pvot/designsystem/components/PvotGlassIconButtonDe
 }
 
 public final class com/prauga/pvot/designsystem/components/PvotGlassIconButtonKt {
-	public static final fun PvotGlassIconButton-Y6xPZig (Lkotlin/jvm/functions/Function0;Lcom/prauga/pvot/designsystem/effects/PvotGlassBackdrop;Landroidx/compose/ui/Modifier;ZFLcom/prauga/pvot/designsystem/effects/PvotGlassStyle;JLandroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun PvotGlassIconButton-0-d4Et8 (Lkotlin/jvm/functions/Function0;Lcom/prauga/pvot/designsystem/effects/PvotGlassBackdrop;Landroidx/compose/ui/Modifier;ZFLcom/prauga/pvot/designsystem/effects/PvotGlassStyle;JLandroidx/compose/foundation/interaction/MutableInteractionSource;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/prauga/pvot/designsystem/components/PvotGlassSurfaceDefaults {
@@ -1545,6 +1545,7 @@ public final class com/prauga/pvot/designsystem/effects/PvotGlassDefaults {
 	public static final field GlassIntensity F
 	public static final field GlassSaturation F
 	public static final field GlassTintAlpha F
+	public static final field HeldLensAlpha F
 	public static final field HighlightFadeMillis I
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/effects/PvotGlassDefaults;
 	public static final field LensThreshold F
@@ -1753,7 +1754,6 @@ public final class com/prauga/pvot/designsystem/navigation/PvotNavBarColors {
 public final class com/prauga/pvot/designsystem/navigation/PvotNavBarDefaults {
 	public static final field $stable I
 	public static final field CompactIconScale F
-	public static final field HighlightAlpha F
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/navigation/PvotNavBarDefaults;
 	public static final field ScrubHoldMillis J
 	public static final field ScrubIconSwell F
