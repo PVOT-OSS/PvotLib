@@ -4,10 +4,11 @@
 package com.prauga.pvot.designsystem.effects
 
 import androidx.compose.ui.graphics.Color
-import com.prauga.pvot.designsystem.theme.PvotDarkColorScheme
-import com.prauga.pvot.designsystem.theme.PvotLightColorScheme
+import com.prauga.pvot.designsystem.theme.PvotAccent
+import com.prauga.pvot.designsystem.theme.PvotColorScheme
 import com.prauga.pvot.designsystem.theme.composite
 import com.prauga.pvot.designsystem.theme.contrastRatio
+import com.prauga.pvot.designsystem.theme.pvotColorScheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -28,13 +29,15 @@ class PvotGlassMaterialTest {
     fun clearKeepsTheHaze() {
         assertEquals(
             PvotGlassDefaults.FillColor,
-            PvotGlassDefaults.materialFill(PvotGlassMaterial.Clear, PvotDarkColorScheme),
+            PvotGlassDefaults.materialFill(PvotGlassMaterial.Clear, PvotColorScheme),
         )
     }
 
-    @Test fun textReadsOnRegularAndThickOverTheDarkPalette() = assertReadable(PvotDarkColorScheme)
+    @Test fun textReadsOnRegularAndThickOverTheDarkPalette() = assertReadable(PvotColorScheme)
 
-    @Test fun textReadsOnRegularAndThickOverTheLightPalette() = assertReadable(PvotLightColorScheme)
+    @Test
+    fun textReadsOnRegularAndThickUnderEveryAccent() =
+        PvotAccent.Presets.forEach { assertReadable(pvotColorScheme(it)) }
 
     /**
      * The worst case for the tint is a vivid blob of the live background right under the text: the

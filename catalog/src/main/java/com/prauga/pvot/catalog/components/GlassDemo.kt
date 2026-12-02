@@ -99,8 +99,17 @@ private fun GlassButtons(
     modifier: Modifier = Modifier,
 ) {
     Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        listOf(R.drawable.ic_home, R.drawable.ic_apps, R.drawable.ic_catalog).forEach { icon ->
-            PvotGlassIconButton(onClick = onClick, backdrop = backdrop) {
+        listOf(
+                R.drawable.ic_home to R.string.tab_home,
+                R.drawable.ic_apps to R.string.tab_apps,
+                R.drawable.ic_catalog to R.string.tab_catalog,
+            )
+            .forEach { (icon, label) ->
+            PvotGlassIconButton(
+                onClick = onClick,
+                backdrop = backdrop,
+                contentDescription = stringResource(label),
+            ) {
                 Icon(
                     painter = painterResource(icon),
                     contentDescription = null,

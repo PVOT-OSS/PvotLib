@@ -23,3 +23,9 @@ path = "gradle/wrapper/**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2007-2023 Gradle, Inc."
 SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "design-system/src/main/res/font/pvot_plus_jakarta_sans.ttf"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2020 The Plus Jakarta Sans Project Authors"
+SPDX-License-Identifier = "OFL-1.1"

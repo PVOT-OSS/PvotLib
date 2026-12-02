@@ -48,6 +48,7 @@ import com.prauga.pvot.designsystem.effects.LocalPvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassStyle
 import com.prauga.pvot.designsystem.motion.PvotDurations
+import com.prauga.pvot.designsystem.theme.PvotCorners
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.ln
@@ -275,7 +276,7 @@ public fun PvotZoomDial(
                 .height(PvotZoomSelectorDefaults.DialHeight)
                 .pvotGlassSurface(
                     backdrop = backdrop,
-                    cornerRadius = 48.dp,
+                    cornerRadius = PvotCorners.ExtraLarge,
                     style = style,
                     role = null,
                 ),

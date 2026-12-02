@@ -171,22 +171,14 @@ public object PvotGlassDefaults {
         get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
 
     /**
-     * The most glass this device can draw: 1 with the edge lens (Android 13+), a little over the
-     * lens threshold with only the blur (Android 12), and 0 with neither, where the glass is a
-     * flat, nearly opaque frost. Every glass reads its intensity through this, so a setting above
-     * it is harmless.
+     * The most glass this device can draw: 1 ([GlassIntensity]) where it can blur (Android 12+),
+     * and 0 elsewhere, where the glass is a flat, nearly opaque surface. Every glass reads its
+     * intensity through this, so a setting above it is harmless.
      */
-    public fun maxIntensity(): Float =
-        when {
-            isLensSupported -> 1f
-            isBlurSupported -> BlurOnlyIntensity
-            else -> 0f
-        }
+    public fun maxIntensity(): Float = if (isBlurSupported) GlassIntensity else SolidIntensity
 
-    /**
-     * What an app should start with: full glass where the device can, the frosted look elsewhere.
-     */
-    public fun defaultIntensity(): Float = if (isLensSupported) 1f else FrostedIntensity
+    /** What an app should start with: [GlassIntensity] where the device can blur, else solid. */
+    public fun defaultIntensity(): Float = maxIntensity()
 
     /**
      * The intensity at which glass is solid: an opaque surface, no blur and no lens, which costs
@@ -195,8 +187,24 @@ public object PvotGlassDefaults {
      */
     public const val SolidIntensity: Float = 0f
 
-    /** The intensity of a frosted blur and a tint alone, with none of the edge lens. */
+    /** The intensity of a light frost: a soft blur under a surface-colored tint. */
     public const val FrostedIntensity: Float = 0.1f
+
+    /**
+     * The intensity of full glass: a deep blur under a dark, smoky tint of the ground, with the
+     * color behind lifted a little and a hairline rim, as the bars of the best Android apps draw it.
+     * There is no refraction at the edge; the lens is kept for a thumb lifted under the finger.
+     */
+    public const val GlassIntensity: Float = 1f
+
+    /** The blur of [GlassIntensity]: soft enough that shapes behind the glass still read, as X draws it. */
+    public val GlassBlur: Dp = 16.dp
+
+    /** How much of the ground's color tints the glass at [GlassIntensity]. */
+    public const val GlassTintAlpha: Float = 0.55f
+
+    /** How much more vivid the color behind the glass is at [GlassIntensity]. */
+    public const val GlassSaturation: Float = 1.35f
 
     /** The look of [PvotGlassMaterial.Clear]: [Style], a faint haze and a light blur. */
     public val ClearStyle: PvotGlassStyle = Style
@@ -249,6 +257,12 @@ public object PvotGlassDefaults {
             fillColor = base.fillColor.copy(alpha = base.fillColor.alpha * l),
         )
     }
+
+    /**
+     * How much of the content color fills the lens a held control lifts into: a plain, lighter
+     * capsule with a lit rim, never a refraction of what is under it.
+     */
+    public const val HeldLensAlpha: Float = 0.14f
 
     /** The look of [PvotGlassMaterial.Regular]: a blur behind the glass and a softer bend. */
     public val RegularStyle: PvotGlassStyle = Style.copy(blur = 10.dp, strength = 15.dp)
@@ -311,16 +325,17 @@ public object PvotGlassDefaults {
     public fun currentIntensity(): Float =
         LocalPvotGlassIntensity.current.coerceIn(0f, maxIntensity())
 
-    private const val BlurOnlyIntensity: Float = 0.33f
-
     /**
-     * [base] at [intensity], from 0 (a solid surface) through [FrostedIntensity] (a frosted blur
-     * and a tint, no lens) to 1 (as [base] is).
+     * [base] at [intensity]: an opaque surface at [SolidIntensity], a light frost at
+     * [FrostedIntensity], and the smoked glass of [GlassIntensity] at 1, with the stops between
+     * blended.
      *
-     * The edge effects fade as the intensity falls, and under [LensThreshold] they are removed so
-     * that the glass stops paying for the lens. The blur settles at [FrostBlur] and the tint turns
-     * into a surface-colored frost, so a bar still reads as glass with nothing else on it. At
-     * [SolidIntensity] there is no blur either: the glass is an opaque surface that costs nothing.
+     * No step draws the edge lens: refraction across a whole bar or card reads as a gimmick. The
+     * blur deepens from [FrostBlur] to [GlassBlur] and the tint turns from a surface-colored frost
+     * into the ground's own color, so the glass darkens what passes under it rather than milking
+     * it. A [base] with its own tint (a [PvotGlassMaterial.Regular] or [PvotGlassMaterial.Thick]
+     * glass carrying text) keeps that tint, so its text stays readable. At [SolidIntensity] there is
+     * no blur either: the glass is an opaque surface that costs nothing.
      *
      * @param intensity How much glass, 0 to 1
      * @param base The style at full intensity
@@ -328,36 +343,26 @@ public object PvotGlassDefaults {
     @Composable
     public fun style(intensity: Float, base: PvotGlassStyle = Style): PvotGlassStyle {
         val i = intensity.coerceIn(0f, maxIntensity())
-        val surface = MaterialTheme.colorScheme.surfaceVariant
-        if (i <= SolidIntensity) {
+        val scheme = MaterialTheme.colorScheme
+        val surface = scheme.surfaceVariant
+        if (i <= SolidIntensity || !isBlurSupported) {
             return solidStyle(base, surface)
         }
-        val light = MaterialTheme.colorScheme.background.luminance() > 0.5f
-        val lens = if (i < LensThreshold || !isLensSupported) 0f else i
         val frost = surface.copy(alpha = FrostFillAlpha)
-        val tint = if (light && base.fillColor == FillColor) LightThemeFillColor else base.fillColor
-        val glowGain = if (light) LightThemeGlowGain else 1f
-        return base.copy(
-            strength = base.strength * lens,
-            aberration = base.aberration * lens,
-            edgeBlur = base.edgeBlur * lens,
-            vividSpread = base.vividSpread * lens,
-            reflection = base.reflection * lens,
-            glow = (base.glow * glowGain * lens).coerceAtMost(1f),
-            darkGlow = base.darkGlow * lens,
-            vividMix = base.vividMix * lens,
-            dome = base.dome * lens,
-            // Without a blur there is nothing to frost, so the glass is a nearly opaque surface:
-            // anything less lets the content behind it show through, sharp.
-            fillColor =
-                if (isBlurSupported) {
-                    lerp(frost, tint, i)
-                } else {
-                    surface.copy(alpha = NoBlurFillAlpha)
-                },
-            frost = FrostBlur,
-            frostMix = 1f - i,
-        )
+        // How far from the frost to full glass, 0 at Frosted and 1 at Glass.
+        val toGlass =
+            ((i - FrostedIntensity) / (GlassIntensity - FrostedIntensity)).coerceIn(0f, 1f)
+        val glassTint =
+            if (base.fillColor == FillColor) scheme.background.copy(alpha = GlassTintAlpha)
+            else base.fillColor
+        val frostAt = (i / FrostedIntensity).coerceIn(0f, 1f)
+        return solidStyle(base, surface)
+            .copy(
+                fillColor = lerp(lerp(surface.copy(alpha = NoBlurFillAlpha), frost, frostAt), glassTint, toGlass),
+                frost = FrostBlur + (GlassBlur - FrostBlur) * toGlass,
+                frostMix = 1f,
+                saturation = 1f + (GlassSaturation - 1f) * toGlass,
+            )
     }
 
     /** [base] with no lens and no blur: an opaque surface of [surface]'s color. */
@@ -410,7 +415,7 @@ public object PvotGlassDefaults {
 
     private const val FrostFillAlpha: Float = 0.7f
 
-    private const val NoBlurFillAlpha: Float = 0.94f
+    private const val NoBlurFillAlpha: Float = 1f
 
     /** Width of the rim of light round the glass. */
     public val RimWidth: Dp = 1.dp
@@ -443,10 +448,10 @@ public object PvotGlassDefaults {
     public const val HighlightFadeMillis: Int = 220
 
     /** How a glass control swells under the finger: firm, settles quickly. */
-    public val PressSpring: SpringSpec<Float> = spring(dampingRatio = 0.6f, stiffness = 515f)
+    public val PressSpring: SpringSpec<Float> = spring(dampingRatio = 1f, stiffness = 515f)
 
-    /** How a glass control springs back when let go: loose enough to overshoot its size. */
-    public val ReleaseSpring: SpringSpec<Float> = spring(dampingRatio = 0.37f, stiffness = 250f)
+    /** How a glass control eases back when let go: critically damped, so it settles without overshooting. */
+    public val ReleaseSpring: SpringSpec<Float> = spring(dampingRatio = 1f, stiffness = 320f)
 
     /** Elevation of the shadow that lifts glass controls off the content behind them. */
     public val ShadowElevation: Dp = 12.dp

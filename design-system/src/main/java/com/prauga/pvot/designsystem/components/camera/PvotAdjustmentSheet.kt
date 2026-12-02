@@ -53,6 +53,7 @@ import com.prauga.pvot.designsystem.components.pvotGlassSurface
 import com.prauga.pvot.designsystem.effects.LocalPvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassStyle
+import com.prauga.pvot.designsystem.theme.PvotCorners
 import kotlin.math.roundToInt
 
 /**
@@ -77,7 +78,7 @@ public object PvotAdjustmentSheetDefaults {
     public val Height: Dp = 191.dp
 
     /** The sheet's corner radius. */
-    public val CornerRadius: Dp = 48.dp
+    public val CornerRadius: Dp = PvotCorners.ExtraLarge
 
     /** A choice's height. */
     public val ChoiceHeight: Dp = 44.dp
@@ -90,8 +91,8 @@ public object PvotAdjustmentSheetDefaults {
     public fun colors(
         accentColor: Color = MaterialTheme.colorScheme.primary,
         contentColor: Color = MaterialTheme.colorScheme.onSurface,
-        choiceColor: Color = contentColor.copy(alpha = 0.08f),
-        selectedChoiceColor: Color = contentColor.copy(alpha = 0.2f),
+        choiceColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        selectedChoiceColor: Color = MaterialTheme.colorScheme.primaryContainer,
     ): PvotAdjustmentColors =
         PvotAdjustmentColors(accentColor, contentColor, choiceColor, selectedChoiceColor)
 }

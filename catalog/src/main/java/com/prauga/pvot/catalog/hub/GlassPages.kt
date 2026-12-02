@@ -47,8 +47,9 @@ internal fun BackgroundsPage(onBack: () -> Unit) {
     DetailPage(
         title = "Backgrounds",
         summary =
-            "What glass refracts: the screen's background with a slow drift of color, a still " +
-                "gradient, or a photo blurred once and dimmed.",
+            "What sits behind the glass: by default the accent's soft glow at the top of the " +
+                "screen (PvotGlowBackground); for a demo, a slow drift of color or a still " +
+                "gradient; for a screen about a photo, the photo blurred once and dimmed.",
         onBack = onBack,
         code =
             "PvotScreenScaffold(\n    background = { PvotLiveBackground(Modifier.fillMaxSize()) },\n" +

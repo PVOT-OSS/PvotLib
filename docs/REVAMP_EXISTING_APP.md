@@ -126,17 +126,19 @@ Per screen, also apply:
 
 ## 5. Icons
 
-Swap the app's icons for Tabler outline icons.
+Swap the app's icons for Phosphor icons: the Regular weight everywhere, and its Fill twin for a
+selected or active state (each tab's `expandedIconRes`).
 
-1. Find each icon on tabler.io/icons; prefer the closest meaning, not the closest shape.
-2. Convert the SVG to a vector drawable: 24dp viewport, `strokeColor` white, `strokeWidth` 2, round cap
-   and join, `fillColor` none. Tabler's outline SVGs are plain `<path>` elements, so `pathData` copies
-   across as is.
+1. Find each icon on phosphoricons.com, or `phosphor.py search <term>`; prefer the closest meaning,
+   not the closest shape.
+2. Convert with the design-assets skill's script, which writes tinted 24dp vector drawables:
+   `python3 -I ~/.claude/skills/design-assets/scripts/phosphor.py get <names> --pair --out
+   app/src/main/res/drawable --prefix ic_`. `--pair` adds the `_fill` twin.
 3. Tint through `LocalContentColor` (plain `Icon` with no `tint`) or a theme role. Never a hex.
-4. Keep the license comment in each file and add Tabler to the app's third-party notices.
+4. Keep the license comment in each file and add Phosphor (MIT) to the app's third-party notices.
 
-Domain-specific glyphs with no Tabler equivalent (for example a ruler overlay marker) may stay as
-custom drawables; keep them stroke-based at 2dp so they sit with the rest.
+Domain-specific glyphs with no Phosphor equivalent (for example a ruler overlay marker) may stay as
+custom drawables; draw them filled on the same 256 grid so they sit with the rest.
 
 ## 6. Handling what the library cannot do
 

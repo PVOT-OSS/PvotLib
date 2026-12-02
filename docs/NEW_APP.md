@@ -52,7 +52,7 @@ dependencies {
 Components added after 1.0.0 need a release
 that contains them or a source include (`include(":design-system")`). Check CHANGELOG.
 
-- App-level notices: add `THIRD_PARTY_NOTICES.md` crediting Tabler Icons (MIT) once icons are used,
+- App-level notices: add `THIRD_PARTY_NOTICES.md` crediting Phosphor Icons (MIT) once icons are used,
   and keep the SPDX header convention (copyright line plus the `Apache-2.0` identifier) on every
   source file.
 
@@ -204,10 +204,11 @@ Run through this for every screen before calling it done:
 
 ## 7. Icons and resources
 
-- Tabler outline icons as vector drawables (see REVAMP_EXISTING_APP.md section 5 for the conversion
-  rules). Name them `ic_<name>`. Tint through `LocalContentColor`.
+- Phosphor icons as vector drawables, Regular weight with the Fill twin for selected states (see
+  REVAMP_EXISTING_APP.md section 5 for the script). Name them `ic_<name>`. Tint through
+  `LocalContentColor`.
 - Every user-visible string is a string resource. Icon-only controls have content descriptions.
-- Keep drawables stroke-based at 2dp so custom glyphs sit with Tabler's.
+- Draw custom glyphs on Phosphor's 256 grid, filled, so they sit with the rest.
 
 ## 8. Accessibility
 

@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.prauga.pvot.designsystem.components.PvotCard
 import com.prauga.pvot.designsystem.components.PvotCardDefaults
 import com.prauga.pvot.designsystem.components.list.PvotAvatarStack
+import com.prauga.pvot.designsystem.theme.PvotCorners
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
 /** Defaults for [PvotEventCard]. */
@@ -82,7 +83,7 @@ public fun PvotEventCard(
             Box(
                 Modifier.width(PvotEventCardDefaults.AccentWidth)
                     .fillMaxHeight()
-                    .background(accent, RoundedCornerShape(topStart = 16.dp, bottomStart = 16.dp))
+                    .background(accent, RoundedCornerShape(topStart = PvotCorners.Large, bottomStart = PvotCorners.Large))
             )
             Column(
                 Modifier.weight(1f)

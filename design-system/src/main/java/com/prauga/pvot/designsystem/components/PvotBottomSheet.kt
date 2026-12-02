@@ -44,13 +44,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.designsystem.effects.pvotPressScale
+import com.prauga.pvot.designsystem.theme.PvotCorners
+import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
 /** Defaults for [PvotBottomSheet]. */
 public object PvotBottomSheetDefaults {
 
     /** Corner shape of the sheet, rounded at the top only. */
-    public val Shape: Shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+    public val Shape: Shape = RoundedCornerShape(topStart = PvotCorners.ExtraLarge, topEnd = PvotCorners.ExtraLarge)
 
     /** Width of the drag handle. */
     public val HandleWidth: Dp = 36.dp
@@ -66,7 +68,7 @@ public object PvotBottomSheetDefaults {
 
     /** Fill of the sheet. */
     public val containerColor: Color
-        @Composable get() = MaterialTheme.colorScheme.surfaceVariant
+        @Composable get() = MaterialTheme.colorScheme.surfaceContainerHigh
 }
 
 /**
@@ -117,7 +119,7 @@ public fun PvotBottomSheet(
         containerColor = PvotBottomSheetDefaults.containerColor,
         contentColor = MaterialTheme.colorScheme.onSurface,
         tonalElevation = 0.dp,
-        scrimColor = Color.Black.copy(alpha = PvotBottomSheetDefaults.ScrimAlpha),
+        scrimColor = MaterialTheme.colorScheme.scrim.copy(alpha = PvotBottomSheetDefaults.ScrimAlpha),
         dragHandle = { PvotSheetHandle() },
     ) {
         Column(
@@ -188,14 +190,15 @@ public fun PvotSheetItem(
     enabled: Boolean = true,
 ) {
     val colors = MaterialTheme.colorScheme
-    val accent = if (destructive) colors.error else colors.primary
+    // Only a destructive item carries colour; the rest stay neutral, as list rows do.
+    val accent = if (destructive) colors.error else colors.onSurface
     val interactionSource = remember { MutableInteractionSource() }
     Row(
         modifier =
             modifier
                 .fillMaxWidth()
                 .pvotPressScale(interactionSource)
-                .clip(RoundedCornerShape(16.dp))
+                .clip(PvotShapes.Card)
                 .clickable(
                     interactionSource = interactionSource,
                     indication = null,
@@ -209,7 +212,12 @@ public fun PvotSheetItem(
     ) {
         if (icon != null) {
             Box(
-                modifier = Modifier.size(44.dp).background(accent.copy(alpha = 0.14f), CircleShape),
+                modifier = Modifier.size(44.dp)
+                        .background(
+                            if (destructive) accent.copy(alpha = 0.16f)
+                            else colors.surfaceContainerHighest,
+                            CircleShape,
+                        ),
                 contentAlignment = Alignment.Center,
             ) {
                 CompositionLocalProvider(LocalContentColor provides accent, content = { icon() })

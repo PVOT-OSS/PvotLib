@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import com.prauga.pvot.designsystem.effects.pvotPressScale
 import com.prauga.pvot.designsystem.theme.PvotShapes
 
@@ -40,6 +41,17 @@ public object PvotCardDefaults {
 
     /** The card's default elevation. */
     @Composable public fun elevation(): CardElevation = CardDefaults.cardElevation()
+
+    /** How strong the rim light along a card's edge is. */
+    public const val RimAlpha: Float = 0.07f
+
+    /**
+     * A hairline of light along the card's edge, the lit rim of frosted glass. It is light, not an
+     * outline: at this strength it reads as an edge catching the glow, never as a box.
+     */
+    @Composable
+    public fun border(): BorderStroke =
+        BorderStroke(Dp.Hairline, MaterialTheme.colorScheme.onSurface.copy(alpha = RimAlpha))
 }
 
 /**
@@ -53,7 +65,7 @@ public object PvotCardDefaults {
  * @param shape The card's shape
  * @param colors The card's colors
  * @param elevation The card's elevation
- * @param border An optional border drawn around the card
+ * @param border The rim light along the card's edge; null for none
  * @param interactionSource The source driving the press animation, hoist it to react to presses
  *   elsewhere
  */
@@ -65,7 +77,7 @@ public fun PvotCard(
     shape: Shape = PvotCardDefaults.shape,
     colors: CardColors = PvotCardDefaults.colors(),
     elevation: CardElevation = PvotCardDefaults.elevation(),
-    border: BorderStroke? = null,
+    border: BorderStroke? = PvotCardDefaults.border(),
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     content: @Composable ColumnScope.() -> Unit,
 ) {

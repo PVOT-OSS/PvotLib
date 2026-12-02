@@ -34,6 +34,8 @@ import com.prauga.pvot.designsystem.components.pvotGlassSurface
 import com.prauga.pvot.designsystem.effects.LocalPvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassStyle
+import com.prauga.pvot.designsystem.theme.PvotCorners
+import com.prauga.pvot.designsystem.theme.PvotShapes
 
 /**
  * Color configuration for [PvotControlTile].
@@ -54,7 +56,7 @@ public data class PvotControlTileColors(
 /** Defaults for [PvotControlPanel] and [PvotControlTile]. */
 public object PvotControlPanelDefaults {
     /** The panel's corner radius. */
-    public val CornerRadius: Dp = 58.dp
+    public val CornerRadius: Dp = PvotCorners.ExtraLarge
 
     /** Tiles in each row of the panel. */
     public const val Columns: Int = 3
@@ -65,13 +67,16 @@ public object PvotControlPanelDefaults {
     /** A tile's height, its circle and its label. */
     public val TileHeight: Dp = 110.dp
 
-    /** Colors from [MaterialTheme]: the primary color for a tile that is on. */
+    /**
+     * Colors from [MaterialTheme]: opaque tiles, the accent's container for a tile that is on, so
+     * neither washes out over a live camera preview.
+     */
     @Composable
     public fun tileColors(
         contentColor: Color = MaterialTheme.colorScheme.onSurface,
-        activeContentColor: Color = MaterialTheme.colorScheme.primary,
-        containerColor: Color = contentColor.copy(alpha = 0.1f),
-        activeContainerColor: Color = contentColor.copy(alpha = 0.2f),
+        activeContentColor: Color = MaterialTheme.colorScheme.onPrimaryContainer,
+        containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        activeContainerColor: Color = MaterialTheme.colorScheme.primaryContainer,
     ): PvotControlTileColors =
         PvotControlTileColors(
             contentColor,
@@ -161,7 +166,7 @@ public fun PvotControlTile(
             modifier
                 .fillMaxWidth()
                 .height(PvotControlPanelDefaults.TileHeight)
-                .clip(RoundedCornerShape(24.dp))
+                .clip(PvotShapes.Card)
                 .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

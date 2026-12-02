@@ -13,6 +13,7 @@ import com.prauga.pvot.catalog.R
 import com.prauga.pvot.designsystem.effects.PvotGlassBackdrop
 import com.prauga.pvot.designsystem.navigation.PvotNavBar
 import com.prauga.pvot.designsystem.navigation.PvotTabItem
+import com.prauga.pvot.designsystem.theme.PvotAccent
 import com.prauga.pvot.designsystem.theme.PvotThemeDefaults
 
 /**
@@ -21,7 +22,10 @@ import com.prauga.pvot.designsystem.theme.PvotThemeDefaults
  */
 internal val LocalNewUi = staticCompositionLocalOf { true }
 
-/** The catalog's icons; the new UI uses Tabler Icons, the old one the Material set. */
+/**
+ * The catalog's icons; the new UI uses Phosphor Icons (each tab with its filled twin for the
+ * selected state), the old one the Material set.
+ */
 internal class AppIcons(
     @DrawableRes val home: Int,
     @DrawableRes val apps: Int,
@@ -30,6 +34,10 @@ internal class AppIcons(
     @DrawableRes val github: Int,
     @DrawableRes val link: Int,
     @DrawableRes val star: Int,
+    @DrawableRes val homeSelected: Int = home,
+    @DrawableRes val appsSelected: Int = apps,
+    @DrawableRes val catalogSelected: Int = catalog,
+    @DrawableRes val aboutSelected: Int = about,
 )
 
 internal val NewIcons =
@@ -41,6 +49,10 @@ internal val NewIcons =
         github = R.drawable.ic_github,
         link = R.drawable.ic_link,
         star = R.drawable.ic_star,
+        homeSelected = R.drawable.ic_home_fill,
+        appsSelected = R.drawable.ic_apps_fill,
+        catalogSelected = R.drawable.ic_catalog_fill,
+        aboutSelected = R.drawable.ic_about_fill,
     )
 
 internal val LegacyIcons =
@@ -56,17 +68,14 @@ internal val LegacyIcons =
 
 internal val LocalAppIcons = staticCompositionLocalOf { NewIcons }
 
-/** The color scheme for the chosen UI: the library palette, or the old one. */
+/** The color scheme for the chosen UI: the library palette for [accent], or the old one. */
 @Composable
-internal fun catalogColorScheme(newUi: Boolean, dynamicColor: Boolean): ColorScheme {
-    val darkTheme = isSystemInDarkTheme()
-    return when {
-        newUi || PvotThemeDefaults.usingDynamicColor(dynamicColor) ->
-            PvotThemeDefaults.colorScheme(darkTheme, dynamicColor)
-        darkTheme -> LegacyDarkColorScheme
+internal fun catalogColorScheme(newUi: Boolean, accent: PvotAccent): ColorScheme =
+    when {
+        newUi -> PvotThemeDefaults.colorScheme(accent)
+        isSystemInDarkTheme() -> LegacyDarkColorScheme
         else -> LegacyLightColorScheme
     }
-}
 
 /** The library's nav bar with the new UI on, the pre-redesign one otherwise. */
 @Composable

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,6 +31,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.BuildConfig
 import com.prauga.pvot.catalog.R
+import com.prauga.pvot.catalog.components.AccentPicker
 import com.prauga.pvot.catalog.components.DeveloperCard
 import com.prauga.pvot.catalog.components.DeveloperCardSkeleton
 import com.prauga.pvot.catalog.components.GlassPanel
@@ -42,10 +42,12 @@ import com.prauga.pvot.catalog.utils.Constants
 import com.prauga.pvot.catalog.utils.PreferencesManager
 import com.prauga.pvot.coreui.PvotSectionHeader
 import com.prauga.pvot.designsystem.components.PvotScreen
+import com.prauga.pvot.designsystem.components.PvotSwitch
 import com.prauga.pvot.designsystem.components.slider.PvotSlider
 import com.prauga.pvot.designsystem.effects.PvotGlassDefaults
 import com.prauga.pvot.designsystem.effects.PvotGlassIntensity
 import com.prauga.pvot.designsystem.motion.pvotReveal
+import kotlin.math.roundToInt
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -204,6 +206,27 @@ fun AboutScreen(label: String, modifier: Modifier = Modifier) {
         }
 
         item {
+            val accent by PreferencesManager.accent.collectAsState()
+
+            GlassPanel(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+                    Text(
+                        text = stringResource(R.string.about_accent_title),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Text(
+                        text = stringResource(R.string.about_accent_subtitle),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),
+                    )
+                    AccentPicker(selected = accent, onSelect = PreferencesManager::setAccent)
+                }
+            }
+        }
+
+        item {
             val newUiEnabled by PreferencesManager.newUiEnabled.collectAsState()
 
             GlassPanel(modifier = Modifier.fillMaxWidth()) {
@@ -225,7 +248,7 @@ fun AboutScreen(label: String, modifier: Modifier = Modifier) {
                             modifier = Modifier.padding(top = 4.dp),
                         )
                     }
-                    Switch(
+                    PvotSwitch(
                         checked = newUiEnabled,
                         onCheckedChange = { PreferencesManager.setNewUiEnabled(it) },
                     )
@@ -248,12 +271,10 @@ fun AboutScreen(label: String, modifier: Modifier = Modifier) {
                             Text(
                                 text =
                                     stringResource(
-                                        when {
-                                            PvotGlassDefaults.isLensSupported ->
-                                                R.string.about_glass_subtitle
-                                            PvotGlassDefaults.isBlurSupported ->
-                                                R.string.about_glass_subtitle_blur
-                                            else -> R.string.about_glass_subtitle_flat
+                                        if (PvotGlassDefaults.isBlurSupported) {
+                                            R.string.about_glass_subtitle
+                                        } else {
+                                            R.string.about_glass_subtitle_flat
                                         }
                                     ),
                                 style = MaterialTheme.typography.bodySmall,
@@ -270,12 +291,15 @@ fun AboutScreen(label: String, modifier: Modifier = Modifier) {
                             color = MaterialTheme.colorScheme.primary,
                         )
                     }
-                    val max = PvotGlassDefaults.maxIntensity()
-                    if (max > 0f) {
+                    if (PvotGlassDefaults.maxIntensity() > 0f) {
+                        // Three stops, snapping: Solid, Frosted, Glass.
                         PvotSlider(
-                            value = intensity.coerceAtMost(max),
-                            onValueChange = { PreferencesManager.setGlassIntensity(it) },
-                            valueRange = 0f..max,
+                            value = glassStop(intensity).toFloat(),
+                            onValueChange = {
+                                PreferencesManager.setGlassIntensity(GlassStops[it.roundToInt()])
+                            },
+                            valueRange = 0f..(GlassStops.size - 1).toFloat(),
+                            steps = GlassStops.size - 2,
                             modifier = Modifier.padding(top = 8.dp),
                         )
                     }
@@ -290,46 +314,24 @@ fun AboutScreen(label: String, modifier: Modifier = Modifier) {
                 }
             }
         }
-
-        item {
-            val dynamicColorEnabled by PreferencesManager.dynamicColorEnabled.collectAsState()
-
-            GlassPanel(modifier = Modifier.fillMaxWidth()) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.about_dynamic_colors_title),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Text(
-                            text = stringResource(R.string.about_dynamic_colors_subtitle),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(top = 4.dp),
-                        )
-                    }
-                    Switch(
-                        checked = dynamicColorEnabled,
-                        onCheckedChange = { PreferencesManager.setDynamicColorEnabled(it) },
-                    )
-                }
-            }
-        }
     }
 }
 
-/** The name of each stop of the glass slider, from the cheapest to the full effect. */
+/** The glass slider's stops, in order: Solid, Frosted, Glass. */
+private val GlassStops =
+    listOf(
+        PvotGlassDefaults.SolidIntensity,
+        PvotGlassDefaults.FrostedIntensity,
+        PvotGlassDefaults.GlassIntensity,
+    )
+
+/** The stop at or below [intensity], so an older in-between setting lands on a stop. */
+private fun glassStop(intensity: Float): Int =
+    GlassStops.indexOfLast { it <= intensity + 0.001f }.coerceAtLeast(0)
+
 private fun glassLabel(intensity: Float): String =
-    when {
-        intensity <= PvotGlassDefaults.SolidIntensity -> "Solid"
-        intensity <= PvotGlassDefaults.FrostedIntensity + 0.02f -> "Frosted"
-        intensity <= 0.34f -> "Light"
-        intensity <= 0.67f -> "Medium"
-        intensity < 1f -> "Rich"
-        else -> "Full"
+    when (glassStop(intensity)) {
+        0 -> "Solid"
+        1 -> "Frosted"
+        else -> "Glass"
     }

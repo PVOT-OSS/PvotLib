@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -76,11 +77,11 @@ public object PvotIconButtonDefaults {
     /** Opacity of a disabled button. */
     public const val DisabledAlpha: Float = 0.38f
 
-    /** A filled circle in the strongest neutral fill; on, it turns primary. */
+    /** A filled circle in the strongest neutral fill; on, it takes the accent's container. */
     @Composable
     public fun tonalColors(
-        checkedContainerColor: Color = MaterialTheme.colorScheme.primary,
-        checkedContentColor: Color = MaterialTheme.colorScheme.onPrimary,
+        checkedContainerColor: Color = MaterialTheme.colorScheme.primaryContainer,
+        checkedContentColor: Color = MaterialTheme.colorScheme.onPrimaryContainer,
     ): PvotIconButtonColors =
         PvotIconButtonColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
@@ -95,8 +96,8 @@ public object PvotIconButtonDefaults {
         PvotIconButtonColors(
             containerColor = MaterialTheme.colorScheme.primary,
             contentColor = MaterialTheme.colorScheme.onPrimary,
-            checkedContainerColor = MaterialTheme.colorScheme.primary,
-            checkedContentColor = MaterialTheme.colorScheme.onPrimary,
+            checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         )
 
     /** No circle: just the icon, for an action at the end of a list row. */
@@ -107,8 +108,8 @@ public object PvotIconButtonDefaults {
         PvotIconButtonColors(
             containerColor = Color.Transparent,
             contentColor = contentColor,
-            checkedContainerColor = MaterialTheme.colorScheme.primary,
-            checkedContentColor = MaterialTheme.colorScheme.onPrimary,
+            checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         )
 }
 
@@ -167,6 +168,8 @@ public fun PvotIconButton(
     Box(
         modifier =
             modifier
+                // A smaller circle still gets a 48dp touch area.
+                .minimumInteractiveComponentSize()
                 .size(size)
                 .alpha(if (enabled) 1f else PvotIconButtonDefaults.DisabledAlpha)
                 .pvotPressScale(source)

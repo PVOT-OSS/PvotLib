@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -96,9 +97,9 @@ public object PvotSegmentedControlDefaults {
     /** Control colors derived from [colorScheme], each overridable. */
     public fun colors(
         colorScheme: ColorScheme,
-        trackColor: Color = colorScheme.onSurface.copy(alpha = 0.07f),
-        indicatorColor: Color = colorScheme.primary,
-        selectedContentColor: Color = colorScheme.onPrimary,
+        trackColor: Color = colorScheme.surfaceContainerHigh,
+        indicatorColor: Color = colorScheme.primaryContainer,
+        selectedContentColor: Color = colorScheme.onPrimaryContainer,
         contentColor: Color = colorScheme.onSurfaceVariant,
     ): PvotSegmentedControlColors =
         PvotSegmentedControlColors(
@@ -156,6 +157,8 @@ public fun PvotSegmentedControl(
             animationSpec = if (dragging) PvotMotion.followSpring() else PvotMotion.slideSpring(),
             label = "pvotSegmentIndicator",
         )
+    val heldLens =
+        MaterialTheme.colorScheme.onSurface.copy(alpha = PvotGlassDefaults.HeldLensAlpha)
     val lift by
         animateFloatAsState(
             targetValue = if (lifted) 1f else 0f,
@@ -278,11 +281,8 @@ public fun PvotSegmentedControl(
                         }
                         .size(lensWidth, lensHeight)
                         .graphicsLayer { alpha = lift }
-                        .pvotGlass(
-                            backdrop,
-                            PvotGlassDefaults.CapsuleRadius,
-                            PvotGlassDefaults.lensStyle(lift, PvotGlassDefaults.LabelLensStyle),
-                        )
+                        // Held, the pill lifts into a plain, lighter lens with a lit rim.
+                        .background(heldLens, PvotSegmentedControlDefaults.Shape)
                         .pvotGlassRim(alpha = lift)
             )
         }

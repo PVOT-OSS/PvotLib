@@ -8,6 +8,7 @@ import androidx.annotation.StringRes
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,7 +24,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -33,6 +36,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
@@ -57,15 +61,17 @@ import com.prauga.pvot.designsystem.theme.PvotSpacing
 import kotlin.math.roundToInt
 
 /**
- * A floating bottom navigation bar with an item that opens into a pill when selected.
+ * A floating glass capsule of icons, as wide as its tabs, with a soft accent pill that glides to
+ * the selected tab. Labels are not drawn; they remain the tabs' accessible names.
  *
- * Dragging a finger along the bar lifts a lens that follows it and previews each item it passes
- * over, and lifting the finger selects the item it ended on.
+ * **Hold and scrub.** Press anywhere on the bar and either rest a moment or start sliding: the
+ * pill lifts into a larger, lighter lens that follows the finger, each icon lighting as it passes
+ * under, with a tick at every tab. Let go and it settles on the nearest tab and selects it. A plain
+ * tap selects directly. Every movement is critically damped: it glides and rests, never wobbles.
  *
- * When a tab is expanded, its content resolves as:
- * - icon: [expandedIconRes], else [PvotTabItem.expandedIconRes], else [PvotTabItem.iconRes]
- * - label: [PvotTabItem.expandedLabelRes], else [PvotTabItem.labelRes]
- * - content description: [expandedContentDescriptionRes], else [PvotTabItem.contentDescriptionRes]
+ * The tab the pill rests on cross-fades to its filled icon in the accent: [expandedIconRes], else
+ * [PvotTabItem.expandedIconRes], else [PvotTabItem.iconRes]. Its description is
+ * [expandedContentDescriptionRes], else [PvotTabItem.contentDescriptionRes].
  *
  * @param selectedTab Index into [tabs] of the currently selected tab
  * @param onTabClick Called with the index of the tab the user tapped
@@ -78,8 +84,9 @@ import kotlin.math.roundToInt
  *   glass over it; null for a plain bar. The scaffold's backdrop by default
  * @param sizes Size configuration for the bar and its items
  * @param colors Color configuration for the bar and its items
- * @param compact Whether to shrink the bar into its compact form: shorter, with smaller items and
- *   no labels. The change animates, so drive it from scroll direction to get out of the way
+ * @param compact Whether the bar is in its compact form: slimmer and lower, with tighter tabs and
+ *   icons at 90%. It eases in place inside the full bar's slot, so content never shifts; drive it
+ *   with [rememberPvotCompactNavState]
  */
 @Composable
 public fun PvotNavBar(
@@ -96,27 +103,18 @@ public fun PvotNavBar(
         else PvotNavBarDefaults.themeColors(),
     compact: Boolean = false,
 ) {
-    PvotNavBar(
+    TabNavBar(
+        selectedTab = selectedTab,
+        onTabClick = onTabClick,
+        tabs = tabs,
+        selectedIconRes = { expandedIconRes ?: it.expandedIconRes ?: it.iconRes },
+        selectedDescriptionRes = { expandedContentDescriptionRes ?: it.contentDescriptionRes },
         modifier = modifier,
         backdrop = backdrop,
         sizes = sizes,
         colors = colors,
         compact = compact,
-    ) {
-        tabs.forEachIndexed { index, tab ->
-            PillNavItem(
-                tab = tab,
-                selected = index == selectedTab,
-                onClick = { onTabClick(index) },
-                expandedIconRes = expandedIconRes ?: tab.expandedIconRes ?: tab.iconRes,
-                expandedLabelRes = tab.expandedLabelRes ?: tab.labelRes,
-                expandedContentDescriptionRes =
-                    expandedContentDescriptionRes ?: tab.contentDescriptionRes,
-                sizes = sizes,
-                colors = colors,
-            )
-        }
-    }
+    )
 }
 
 /**
@@ -235,8 +233,7 @@ public fun PvotNavBar(
                         modifier =
                             Modifier.barWidthModifier(sizes)
                                 .fillMaxHeight()
-                                .selectableGroup()
-                                .pvotGlassBackdrop(state.lensBackdrop),
+                                .selectableGroup(),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement =
                             Arrangement.spacedBy(sizes.itemSpacing, Alignment.CenterHorizontally),
@@ -296,10 +293,10 @@ private fun NavLens(state: NavBarState) {
                 }
                 .size(lensWidth, lensHeight)
                 .graphicsLayer { alpha = lift }
-                .pvotGlass(
-                    state.lensBackdrop,
-                    PvotGlassDefaults.CapsuleRadius,
-                    PvotGlassDefaults.lensStyle(lift, PvotGlassDefaults.LabelLensStyle),
+                // A plain, lighter lens with a lit rim, as every held control lifts.
+                .clip(CircleShape)
+                .background(
+                    MaterialTheme.colorScheme.onSurface.copy(alpha = PvotGlassDefaults.HeldLensAlpha)
                 )
                 .pvotGlassRim(alpha = lift)
     )

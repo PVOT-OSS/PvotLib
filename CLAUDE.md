@@ -31,16 +31,20 @@ live demos and a usage snippet.
 
 ## The design in one screen
 
-- **Look:** minimal and clean, vivid color, generous space, soft filled surfaces, no heavy outlines or
-  shadows. Dark theme is the primary view; check light too.
+- **Look:** minimal and clean. Near-neutral dark ground, colour only where it matters (selected tab,
+  control fills, containers) and a soft accent glow at the top of the screen that the glass frosts.
+  Generous space, soft filled surfaces with a faint rim light, no heavy outlines or shadows. **Dark
+  only**: there is no light mode (see `docs/LIGHT_MODE.md`). Check a change under a few accents.
 - **Motion:** short, eased, a little springy, never sluggish and never bouncing a layout. Use
   `PvotMotion` and `PvotDurations`. Press feedback on anything tappable, `pvotReveal` for list
   entrances, ease state changes with the settle curve.
 - **Interaction:** think about the finger. Large touch targets (48dp minimum), the whole surface of a
   field or row is the target, haptics on meaningful ticks, drag where drag is natural (nav bar,
   sliders, sheets), undo instead of confirm where an action is reversible.
-- **Icons:** Tabler Icons (MIT), outline, 24dp, 2dp stroke, round caps, as vector drawables tinted
-  through `LocalContentColor`. Credit lives in `THIRD_PARTY_NOTICES.md`; keep the per-file comment.
+- **Icons:** Phosphor Icons (MIT), Regular weight at 24dp for everyday UI, the Fill twin for a selected
+  or active state (a selected tab), as vector drawables tinted through `LocalContentColor`. Pick and
+  convert them with the design-assets skill (`scripts/phosphor.py`, `references/icons.md`). Credit lives
+  in `THIRD_PARTY_NOTICES.md`; keep the per-file comment.
 
 ## Component rules
 
@@ -88,11 +92,14 @@ rather than hand-styling it in the app.
 
 ## Tokens, not literals
 
-- Color: `MaterialTheme.colorScheme.*`. Never a hex in app or component code. Component-specific
-  colors go in that component's `*Colors` and `*Defaults`.
+- Color: `MaterialTheme.colorScheme.*`, derived from the app's `PvotAccent`. Never a hex in app or
+  component code. Component-specific colors go in that component's `*Colors` and `*Defaults`.
 - Space: `PvotSpacing` (XS 4, S 8, M 12, L 16). Screens pad L; items sit M apart; sections about 28dp.
-- Shape: `PvotShapes` (Small 8, Card 16, Selection 20, Pill). Dialogs and sheets use 28dp corners.
-- Type: `MaterialTheme.typography`. Do not set raw font sizes except inside a component.
+- Shape: corners are 12, 14, 16 or 18dp and never rounder (`PvotCorners`; `PvotShapes` Small 12,
+  Selection 14, Card 16, Overlay 18 for dialogs, sheets and menus), plus the circle or capsule (`Pill`).
+  The bottom nav bar is the exception: it keeps its capsule radii.
+- Type: `MaterialTheme.typography` (Plus Jakarta Sans). Do not set raw font sizes except inside a
+  component.
 - Motion: `PvotMotion`, `PvotDurations`. Do not invent durations.
 
 ## Library code rules (summary of GUIDE.md section 7)
