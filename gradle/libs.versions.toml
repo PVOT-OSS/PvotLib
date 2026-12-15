@@ -18,6 +18,8 @@ binaryCompatibilityValidator = "0.18.1"
 material = "1.14.0"
 window = "1.5.0"
 spotless = "8.11.0"
+detekt = "2.0.0-alpha.6"
+detektCompose = "0.6.8"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -47,6 +49,8 @@ kotlin-metadata-jvm = { group = "org.jetbrains.kotlin", name = "kotlin-metadata-
 compose-gradlePlugin = { group = "org.jetbrains.kotlin", name = "compose-compiler-gradle-plugin", version.ref = "kotlin" }
 google-material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+detekt-gradlePlugin = { group = "dev.detekt", name = "detekt-gradle-plugin", version.ref = "detekt" }
+detekt-compose = { group = "io.nlopez.compose.rules", name = "detekt", version.ref = "detektCompose" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -59,3 +63,4 @@ pvot-android-library = { id = "pvot.android.library" }
 pvot-android-compose = { id = "pvot.android.compose" }
 pvot-android-api = { id = "pvot.android.api" }
 pvot-android-tokens = { id = "pvot.android.tokens" }
+pvot-detekt = { id = "pvot.detekt" }

@@ -1,0 +1,206 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CompositionLocalAllowlist:CatalogBlocks.kt:/** Where pages show their "copied" and other brief messages. */ internal val LocalCatalogSnackbar = staticCompositionLocalOf { SnackbarHostState() }</ID>
+    <ID>CompositionLocalAllowlist:LiveBackground.kt:val LocalBackgroundBackdrop = staticCompositionLocalOf&lt;PvotGlassBackdrop?&gt; { null }</ID>
+    <ID>CompositionLocalAllowlist:NewUi.kt:/** * Whether the redesigned UI is on ("Enable New UI" in Settings). Every redesign change in the * catalog hangs off this, so turning it off shows the UI as it was before. */ internal val LocalNewUi = staticCompositionLocalOf { true }</ID>
+    <ID>CompositionLocalAllowlist:NewUi.kt:internal val LocalAppIcons = staticCompositionLocalOf { NewIcons }</ID>
+    <ID>CyclomaticComplexMethod:FeedRepository.kt:FeedRepository$suspend fun getFeedEntries: Result&lt;List&lt;FeedEntry&gt;&gt;</ID>
+    <ID>LongMethod:AboutScreen.kt:@Composable fun AboutScreen</ID>
+    <ID>LongMethod:AdaptivePages.kt:@Composable internal fun AdaptivePage</ID>
+    <ID>LongMethod:AppsScreen.kt:@Composable fun AppsScreen</ID>
+    <ID>LongMethod:CalendarPages.kt:@Composable internal fun CalendarPage</ID>
+    <ID>LongMethod:CallPages.kt:@Composable internal fun CallControlsPage</ID>
+    <ID>LongMethod:CallPages.kt:@Composable internal fun SlideToActPage</ID>
+    <ID>LongMethod:CameraPages.kt:@Composable internal fun CameraPage</ID>
+    <ID>LongMethod:CatalogEntries.kt:internal fun catalogEntries: List&lt;CatalogEntry&gt;</ID>
+    <ID>LongMethod:CatalogHub.kt:@Composable private fun CatalogIndex</ID>
+    <ID>LongMethod:CatalogScreen.kt:@Composable fun CatalogScreen</ID>
+    <ID>LongMethod:ComponentPages.kt:@Composable internal fun CardsPage</ID>
+    <ID>LongMethod:ComponentPages.kt:@Composable internal fun InputsPage</ID>
+    <ID>LongMethod:ComponentPages.kt:@Composable internal fun OverlaysPage</ID>
+    <ID>LongMethod:ComponentPages.kt:@Composable internal fun SkeletonPage</ID>
+    <ID>LongMethod:ComponentPages.kt:@Composable internal fun SliderPage</ID>
+    <ID>LongMethod:ComponentPages.kt:@Composable internal fun StatesPage</ID>
+    <ID>LongMethod:DockPages.kt:@Composable internal fun CapsulePage</ID>
+    <ID>LongMethod:DockPages.kt:@Composable internal fun PvotProgressPage</ID>
+    <ID>LongMethod:FeedRepository.kt:FeedRepository$suspend fun getFeedEntries: Result&lt;List&lt;FeedEntry&gt;&gt;</ID>
+    <ID>LongMethod:FoundationPages.kt:@Composable internal fun IconsPage</ID>
+    <ID>LongMethod:FoundationPages.kt:@Composable internal fun MotionPage</ID>
+    <ID>LongMethod:FoundationPages.kt:@Composable internal fun ShapeSpacingPage</ID>
+    <ID>LongMethod:FoundationPages.kt:@Composable internal fun TypographyPage</ID>
+    <ID>LongMethod:LegacyNavBar.kt:@Composable private fun LegacyPillNavItem</ID>
+    <ID>LongMethod:MainActivity.kt:@Composable fun DesignSystemShowcase</ID>
+    <ID>LongMethod:MaterialPages.kt:@Composable internal fun ButtonsPage</ID>
+    <ID>LongMethod:MaterialPages.kt:@Composable internal fun ChipsPage</ID>
+    <ID>LongMethod:MaterialPages.kt:@Composable internal fun ListsPage</ID>
+    <ID>LongMethod:MaterialPages.kt:@Composable internal fun SelectionPage</ID>
+    <ID>LongMethod:PlaygroundPages.kt:@Composable internal fun GlassPlaygroundPage</ID>
+    <ID>LongMethod:RowAndControlPages.kt:@Composable internal fun ListRowPage</ID>
+    <ID>LongMethod:RowAndControlPages.kt:@Composable internal fun SettingsRowsPage</ID>
+    <ID>LongMethod:RowAndControlPages.kt:@Composable internal fun SwipeRowPage</ID>
+    <ID>LongMethod:RowAndControlPages.kt:@Composable internal fun TopBarPage</ID>
+    <ID>MagicNumber:AboutScreen.kt:0.02f</ID>
+    <ID>MagicNumber:AboutScreen.kt:0.34f</ID>
+    <ID>MagicNumber:AboutScreen.kt:0.67f</ID>
+    <ID>MagicNumber:CallPages.kt:0xFF3D5A80</ID>
+    <ID>MagicNumber:CallPages.kt:0xFFE07A5F</ID>
+    <ID>MagicNumber:CallPages.kt:0xFFF2CC8F</ID>
+    <ID>MagicNumber:CallPages.kt:28f</ID>
+    <ID>MagicNumber:CallPages.kt:30f</ID>
+    <ID>MagicNumber:CallPages.kt:40f</ID>
+    <ID>MagicNumber:CallPages.kt:48f</ID>
+    <ID>MagicNumber:CallPages.kt:70f</ID>
+    <ID>MagicNumber:CallPages.kt:76f</ID>
+    <ID>MagicNumber:CameraPages.kt:0.5f</ID>
+    <ID>MagicNumber:CameraPages.kt:0xFF2F5D3A</ID>
+    <ID>MagicNumber:CameraPages.kt:0xFF8DB255</ID>
+    <ID>MagicNumber:CameraPages.kt:0xFFE2C35A</ID>
+    <ID>MagicNumber:CameraPages.kt:0xFFFF3B30</ID>
+    <ID>MagicNumber:CameraPages.kt:25f</ID>
+    <ID>MagicNumber:CameraPages.kt:5f</ID>
+    <ID>MagicNumber:CardSkeletons.kt:0.25f</ID>
+    <ID>MagicNumber:CardSkeletons.kt:0.2f</ID>
+    <ID>MagicNumber:CardSkeletons.kt:0.35f</ID>
+    <ID>MagicNumber:CardSkeletons.kt:0.3f</ID>
+    <ID>MagicNumber:CardSkeletons.kt:0.45f</ID>
+    <ID>MagicNumber:CardSkeletons.kt:0.5f</ID>
+    <ID>MagicNumber:CardSkeletons.kt:0.7f</ID>
+    <ID>MagicNumber:CardSkeletons.kt:0.8f</ID>
+    <ID>MagicNumber:CardSkeletons.kt:0.9f</ID>
+    <ID>MagicNumber:CatalogHub.kt:4</ID>
+    <ID>MagicNumber:CatalogHub.kt:8</ID>
+    <ID>MagicNumber:CatalogScreen.kt:0.6f</ID>
+    <ID>MagicNumber:CatalogScreen.kt:0.8f</ID>
+    <ID>MagicNumber:ComponentPages.kt:0.6f</ID>
+    <ID>MagicNumber:ComponentPages.kt:0.8f</ID>
+    <ID>MagicNumber:ComponentPages.kt:25</ID>
+    <ID>MagicNumber:ComponentPages.kt:3</ID>
+    <ID>MagicNumber:ComponentPages.kt:5</ID>
+    <ID>MagicNumber:ComponentPages.kt:60</ID>
+    <ID>MagicNumber:DockPages.kt:100</ID>
+    <ID>MagicNumber:DockPages.kt:20_000_000_000f</ID>
+    <ID>MagicNumber:DockPages.kt:3</ID>
+    <ID>MagicNumber:FeedRepository.kt:FeedRepository$10000</ID>
+    <ID>MagicNumber:FoundationPages.kt:0xFFFFFF</ID>
+    <ID>MagicNumber:FoundationPages.kt:5</ID>
+    <ID>MagicNumber:FoundationPages.kt:6</ID>
+    <ID>MagicNumber:FoundationPages.kt:900</ID>
+    <ID>MagicNumber:GlassPages.kt:0.7f</ID>
+    <ID>MagicNumber:LegacyNavBar.kt:LegacyNavColors$0x1AFFFFFF</ID>
+    <ID>MagicNumber:LegacyNavBar.kt:LegacyNavColors$0xFF4D4D4F</ID>
+    <ID>MagicNumber:LegacyNavBar.kt:LegacyNavColors$0xFF6B66FF</ID>
+    <ID>MagicNumber:LegacyNavBar.kt:LegacyNavColors$0xFF9B84FF</ID>
+    <ID>MagicNumber:LegacyNavBar.kt:LegacyNavColors$0xFFECECEC</ID>
+    <ID>MagicNumber:MainActivity.kt:3</ID>
+    <ID>MagicNumber:MaterialPages.kt:1600</ID>
+    <ID>MagicNumber:PlaygroundPages.kt:0.6f</ID>
+    <ID>MagicNumber:PlaygroundPages.kt:12f</ID>
+    <ID>MagicNumber:PlaygroundPages.kt:18f</ID>
+    <ID>MagicNumber:PlaygroundPages.kt:24f</ID>
+    <ID>MagicNumber:PlaygroundPages.kt:3</ID>
+    <ID>MagicNumber:PlaygroundPages.kt:4</ID>
+    <ID>MagicNumber:PlaygroundPages.kt:8f</ID>
+    <ID>MagicNumber:RowAndControlPages.kt:20</ID>
+    <ID>MagicNumber:RowAndControlPages.kt:3</ID>
+    <ID>MaxLineLength:AdaptivePages.kt:" layout.tabletop -&gt; PvotTabletopSplit(top = { Player() }, bottom = { Controls() })\n"</ID>
+    <ID>MaxLineLength:CalendarPages.kt:"PvotDayStrip(week, selected, today, onSelect = { selected = it }, marked = { it in busy })\n"</ID>
+    <ID>MaxLineLength:CalendarPages.kt:"PvotEventCard(\"Design sync\", onClick = { open() }, accent = color, supportingText = \"15:00 - 16:00\")"</ID>
+    <ID>MaxLineLength:CalendarPages.kt:"cards with the event's color and its guests, and an avatar stack for any group of people."</ID>
+    <ID>MaxLineLength:CallPages.kt:" down = PvotSlideTarget(\"Decline\", ::decline, 56.dp, hint = \"Swipe down to decline\",\n"</ID>
+    <ID>MaxLineLength:CallPages.kt:" up = PvotSlideTarget(\"Answer\", ::answer, 120.dp, hint = \"Swipe up to answer\"),\n"</ID>
+    <ID>MaxLineLength:CallPages.kt:"PvotCallActionButton(PvotCallAction.End, endIcon, \"End call\", onClick = ::hangUp)"</ID>
+    <ID>MaxLineLength:CallPages.kt:"PvotCallButton(\n icon = painterResource(R.drawable.ic_mic_off),\n label = \"Mute\",\n"</ID>
+    <ID>MaxLineLength:CallPages.kt:"PvotKeypad(onKeyPress = { key, pressed -&gt; if (pressed) { tone(key); digits += key.digit } })"</ID>
+    <ID>MaxLineLength:CallPages.kt:"PvotSlideToAct(\n icon = painterResource(R.drawable.ic_phone),\n contentDescription = \"Answer\",\n"</ID>
+    <ID>MaxLineLength:CallPages.kt:"enough or flung, it acts; let go early, it springs back. TalkBack gets each end as an action."</ID>
+    <ID>MaxLineLength:CameraPages.kt:"PvotModeSelector(listOf(\"VIDEO\", \"PHOTO\"), selected, onSelect = { setMode(it) })"</ID>
+    <ID>MaxLineLength:CameraPages.kt:"PvotZoomSelector(listOf(\".5\", \"1\", \"2\"), selected, \"1x\", onSelect = { pick(it) })\n"</ID>
+    <ID>MaxLineLength:CatalogEntries.kt:"In-call toggles with labels on one glass card, and the solid answer, decline and end buttons."</ID>
+    <ID>MaxLineLength:CatalogEntries.kt:"PvotZoomDial PvotModeSelector PvotControlPanel PvotControlTile PvotAdjustmentSheet "</ID>
+    <ID>MaxLineLength:CatalogEntries.kt:"Round icon buttons, grouped on a glass capsule, and the end pill with its label inside."</ID>
+    <ID>MaxLineLength:CatalogEntries.kt:"camera shutter zoom lens dial mode exposure timer PvotShutterButton PvotZoomSelector "</ID>
+    <ID>MaxLineLength:CatalogEntries.kt:"date day week agenda event guests PvotDateHeader PvotDayStrip PvotEventCard PvotAvatarStack"</ID>
+    <ID>MaxLineLength:CatalogEntries.kt:"dialog sheet modal persistent snackbar toast alert choice PvotDialog PvotBottomSheet PvotPersistentSheet PvotChoiceSheet"</ID>
+    <ID>MaxLineLength:CatalogEntries.kt:"list item row contact avatar photo ring letter tile PvotListRow PvotLetterTile PvotAvatar"</ID>
+    <ID>MaxLineLength:CatalogEntries.kt:"progress bar ring circle seek proportion share legend PvotLinearProgress PvotProgressRing PvotProportionBar"</ID>
+    <ID>MaxLineLength:CatalogEntries.kt:"time clock duration wheel dialog PvotClockPicker PvotDurationPicker PvotTimePickerDialog"</ID>
+    <ID>MaxLineLength:ComponentPages.kt:" PvotDialogAction(\"Delete\", onClick = ::delete, style = PvotDialogActionStyle.Destructive)\n"</ID>
+    <ID>MaxLineLength:ComponentPages.kt:" is UiState.Error -&gt; PvotErrorContent(title, s.message, onRetry)\n is UiState.Success -&gt; Content(s.data)\n}"</ID>
+    <ID>MaxLineLength:ComponentPages.kt:" isError = invalid,\n supportingText = if (invalid) \"Enter a valid email\" else null\n)"</ID>
+    <ID>MaxLineLength:ComponentPages.kt:" title = \"Delete this item?\",\n message = \"You can't undo this.\",\n destructive = true,\n"</ID>
+    <ID>MaxLineLength:ComponentPages.kt:"Cards can grow to show more. Keep the motion short and let the neighbours "</ID>
+    <ID>MaxLineLength:ComponentPages.kt:"Modifier.pvotGlassSurface is the recipe every glass control uses: press, shadow, edge, glass, rim, click"</ID>
+    <ID>MaxLineLength:ComponentPages.kt:"One sheet steps through a setup flow; the second step can't be dismissed or screenshotted"</ID>
+    <ID>MaxLineLength:ComponentPages.kt:"Pick by what sits on the glass: text only on Regular or Thick, whose surface tint keeps it readable"</ID>
+    <ID>MaxLineLength:ComponentPages.kt:"PvotBottomSheet(visible = open, onDismissRequest = { open = false }, title = \"Share\") {\n"</ID>
+    <ID>MaxLineLength:ComponentPages.kt:"PvotCard(onClick = { open() }) {\n Text(\"Tap me\", Modifier.padding(PvotSpacing.L))\n}"</ID>
+    <ID>MaxLineLength:ComponentPages.kt:"PvotNavBar(\n selectedTab = selectedTab,\n onTabClick = { selectedTab = it },\n"</ID>
+    <ID>MaxLineLength:ComponentPages.kt:"PvotPersistentSheet(state = rememberPvotPersistentSheetState(), peekHeight = 72.dp) {\n"</ID>
+    <ID>MaxLineLength:ComponentPages.kt:"PvotTextField(\n value = email,\n onValueChange = { email = it },\n label = \"Email\",\n"</ID>
+    <ID>MaxLineLength:ComponentPages.kt:"Write these 12 words down. They are the only way to open your backup on a new phone."</ID>
+    <ID>MaxLineLength:ComponentPages.kt:"Your photos, contacts and apps are saved to a drive you choose, encrypted with a key only you hold."</ID>
+    <ID>MaxLineLength:ComponentPages.kt:"if (loading) {\n PvotSkeleton(Modifier.fillMaxWidth().height(16.dp))\n} else {\n Text(title)\n}"</ID>
+    <ID>MaxLineLength:ComponentPages.kt:"in on focus, and a field that turns invalid shakes once. The whole surface is the tap target."</ID>
+    <ID>MaxLineLength:ComponentPages.kt:"val backdrop = rememberPvotGlassBackdrop()\n\nBox(Modifier.pvotGlassBackdrop(backdrop)) { Content() }\n"</ID>
+    <ID>MaxLineLength:DockPages.kt:" checked = muted, colors = PvotIconButtonDefaults.tonalColors(checkedContainerColor = error))\n}\n"</ID>
+    <ID>MaxLineLength:DockPages.kt:" icon = { Icon(palette, null) }, iconStyle = PvotRowIconStyle.Plain,\n"</ID>
+    <ID>MaxLineLength:DockPages.kt:"PvotCallActionButton(PvotCallAction.End, phoneOff, \"End\", ::hangUp, labelInside = true)"</ID>
+    <ID>MaxLineLength:DockPages.kt:"PvotCapsule {\n PvotIconButton(mic, \"Mute\", ::toggleMute, size = PvotIconButtonDefaults.LargeSize,\n"</ID>
+    <ID>MaxLineLength:DockPages.kt:"PvotListGroup(title = \"General\") {\n item {\n PvotPreferenceRow(\"Appearance\", onClick = ::open,\n"</ID>
+    <ID>MaxLineLength:FoundationPages.kt:"$name · ${style.fontSize.value.toInt()}/${style.lineHeight.value.toInt()}sp"</ID>
+    <ID>MaxLineLength:FoundationPages.kt:"Box(\n Modifier\n .padding(PvotSpacing.L)\n .clip(PvotShapes.Card)\n)"</ID>
+    <ID>MaxLineLength:FoundationPages.kt:"Icon(\n painter = painterResource(R.drawable.ic_home),\n contentDescription = null,\n"</ID>
+    <ID>MaxLineLength:FoundationPages.kt:"the Material default. Type your own text to preview, tap a style to copy its name."</ID>
+    <ID>MaxLineLength:GlassPages.kt:"PvotScreenScaffold(\n background = { PvotLiveBackground(Modifier.fillMaxSize()) },\n"</ID>
+    <ID>MaxLineLength:MaterialPages.kt:"Button(onClick = { save() }) { Text(\"Save\") }\nOutlinedButton(onClick = { cancel() }) { Text(\"Cancel\") }"</ID>
+    <ID>MaxLineLength:MaterialPages.kt:"FilterChip(\n selected = selected,\n onClick = { selected = !selected },\n label = { Text(\"Design\") }\n)"</ID>
+    <ID>MaxLineLength:MaterialPages.kt:"ListItem(\n headlineContent = { Text(\"Title\") },\n supportingContent = { Text(\"Detail\") },\n trailingContent = { Switch(...) }\n)"</ID>
+    <ID>MaxLineLength:MaterialPages.kt:"PrimaryTabRow(selectedTabIndex = tab) {\n tabs.forEachIndexed { i, t -&gt;\n Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t) })\n }\n}"</ID>
+    <ID>MaxLineLength:MaterialPages.kt:"Switch(checked = on, onCheckedChange = { on = it })\nCheckbox(checked = ok, onCheckedChange = { ok = it })"</ID>
+    <ID>MaxLineLength:PlaygroundPages.kt:" PvotMenuItem(\"Copy\", onClick = { copy() }, icon = R.drawable.ic_t_copy),\n"</ID>
+    <ID>MaxLineLength:PlaygroundPages.kt:"split, how frosted it is, how bright its rim is, how much the middle swells, and "</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:" PvotSwipeRowDefaults.destructiveAction(\"Delete\", trash, { remove(entry) }),\n )\n) { ... }"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:" PvotTopBarAction(searchIcon, \"Search\", onClick = { search() })\n }\n)\n\n"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:" endAction = PvotSwipeRowDefaults.destructiveAction(\"Delete\", trash, {\n"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:" remove(entry); showUndo(entry)\n })\n ) { PvotListRow(entry.name, ...) }\n}\n\n"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:" state = listState,\n sections = sections, // PvotFastScrollSection(\"A\", index)\n"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:" text = \"Dialpad\",\n expanded = !listState.isScrollInProgress,\n onClick = { openDialpad() }\n)"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:" trailing = { Text(\"10:42\") },\n onClick = { call(contact) },\n onLongClick = { select(contact) }\n)"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"A brief message at the bottom, with an optional action and close button. The catalog "</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"A photo or the letter tile, from list row size to the call screen's, with an optional ring and badge"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"A pill button in four styles: one Filled for the main action, Tonal and Text for the "</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"PvotButton(\n text = \"Save\",\n onClick = { save() },\n style = PvotButtonStyle.Filled\n)"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"PvotFab(\n icon = painterResource(R.drawable.ic_dialpad),\n contentDescription = \"Dialpad\",\n"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"PvotListRow(\n title = contact.name,\n supportingText = \"Mobile · 2 min ago\",\n"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"PvotPreferenceRow(\n title = \"Ringtone\",\n value = tone,\n onClick = { openPicker() }\n)"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"PvotSegmentedControl(\n options = listOf(\"All\", \"Missed\"),\n selectedIndex = filter,\n"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"PvotSwipeRow(\n endButtons = listOf(\n PvotSwipeRowDefaults.action(\"Callback reminder\", clock, {}, menu = reminders),\n"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"PvotSwitchRow(\n title = \"Vibrate for calls\",\n checked = vibrate,\n onCheckedChange = { vibrate = it }\n)\n"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"Swipe toward the end to call, toward the start to delete. Past the threshold the icon "</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"Swipe toward the start to stand a row open on a callback reminder and Delete; swipe all the way to delete"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"key(entry.id) {\n PvotSwipeRow(\n startAction = PvotSwipeRowDefaults.action(\"Call\", phone, { call(entry) }),\n"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"rest, Destructive for what destroys. At least 48dp tall, squashes under the finger."</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"scope.launch {\n if (host.showSnackbar(\"Deleted\", actionLabel = \"Undo\") ==\n"</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"section under the finger and the phone ticks on each new one. It hides when the list fits."</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"swells and the phone ticks. Delete slides the row away and offers Undo; Call springs back. "</ID>
+    <ID>MaxLineLength:RowAndControlPages.kt:"val listState = rememberLazyListState()\nPvotTopBar(\n title = \"Settings\",\n onBack = ::finish,\n"</ID>
+    <ID>ModifierMissing:MainActivity.kt:@Composable fun DesignSystemShowcase</ID>
+    <ID>ModifierWithoutDefault:LegacyNavBar.kt:modifier: Modifier</ID>
+    <ID>MultipleEmitters:LiveBackground.kt:@Composable fun GlassPanel</ID>
+    <ID>MutableStateAutoboxing:GlassPages.kt:mutableStateOf(0)</ID>
+    <ID>PreviewPublic:MainActivity.kt:@Preview(showBackground = true) @Composable fun DesignSystemShowcasePreview</ID>
+    <ID>ReturnCount:GithubRepository.kt:GithubRepository$private fun readCache: CachedResponse?</ID>
+    <ID>SwallowedException:GithubRepository.kt:GithubRepository$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GithubRepository.kt:GithubRepository$e: Exception</ID>
+    <ID>TooManyFunctions:ComponentPages.kt:com.prauga.pvot.catalog.hub.ComponentPages.kt</ID>
+    <ID>TopLevelPropertyNaming:AppsScreen.kt:private const val SkeletonCount = 3</ID>
+    <ID>TopLevelPropertyNaming:CatalogScreen.kt:private const val RevealSampleCount = 4</ID>
+    <ID>TopLevelPropertyNaming:HomeScreen.kt:private const val SkeletonCount = 4</ID>
+    <ID>TopLevelPropertyNaming:LiveBackground.kt:private const val BackgroundLoopMillis = 30_000</ID>
+    <ID>TopLevelPropertyNaming:MainActivity.kt:/** Pixels of scroll in one event before the nav bar reacts, so a jitter doesn't flip it. */ private const val ScrollThreshold = 4f</ID>
+    <ID>TopLevelPropertyNaming:MaterialPages.kt:private const val MaterialNote = "Material 3, styled by PvotAppTheme. A Pvot version is on the roadmap."</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt:import org.junit.Assert.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

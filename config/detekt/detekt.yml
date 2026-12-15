@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Saalim Quadri <danascape@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+
+style:
+  MaxLineLength:
+    maxLineLength: 100
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreAnnotation: true
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ["Composable", "Test"]
+
+Compose:
+  ModifierMissing:
+    active: true

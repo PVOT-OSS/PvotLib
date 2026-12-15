@@ -11,6 +11,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) =
         with(target) {
             pluginManager.apply("com.android.application")
+            pluginManager.apply("pvot.detekt")
             extensions.configure<ApplicationExtension> {
                 compileSdk { version = release(Sdk.COMPILE) { minorApiLevel = Sdk.COMPILE_MINOR } }
                 defaultConfig {

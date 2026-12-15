@@ -1,0 +1,165 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:PvotGlassRim.kt:GlassRimNode$alpha &lt;= 0f || stroke &lt;= 0f || size.width &lt;= 0f || size.height &lt;= 0f</ID>
+    <ID>ComplexCondition:PvotPersistentSheet.kt:collapsed.isNaN() || medium.isNaN() || collapsed &lt;= medium || offset.isNaN()</ID>
+    <ID>ComposableParamOrder:PvotAdjustmentSheet.kt:@Composable public fun PvotAdjustmentSheet</ID>
+    <ID>ComposableParamOrder:PvotGlassCard.kt:@Composable public fun PvotGlassCard</ID>
+    <ID>ComposableParamOrder:PvotGlassIconButton.kt:@Composable public fun PvotGlassIconButton</ID>
+    <ID>ComposableParamOrder:PvotGlassSurface.kt:@Composable public fun PvotGlassSurface</ID>
+    <ID>ComposableParamOrder:PvotGlassSurface.kt:@OptIn(ExperimentalFoundationApi::class) @Composable internal fun Modifier.glassSurface: Modifier</ID>
+    <ID>ComposableParamOrder:PvotKeypadDisplay.kt:@Composable public fun PvotKeypadDisplay</ID>
+    <ID>CompositionLocalAllowlist:ExtendedColors.kt:internal val LocalPvotExtendedColors = staticCompositionLocalOf { PvotDarkExtendedColors }</ID>
+    <ID>CompositionLocalAllowlist:NavIndicator.kt:internal val LocalNavBarState = staticCompositionLocalOf&lt;NavBarState?&gt; { null }</ID>
+    <ID>CompositionLocalAllowlist:PvotGlass.kt:/** * How much liquid glass the app asks for, from 0 to 1, read by every glass in the tree. * * 1 is the full effect, 0 the cheapest: a frosted blur and a tint, with none of the edge bend, rim * or light, as a frosted header or bar would be. Provide it near the root and let the user set it; * see [PvotGlassDefaults.style]. */ public val LocalPvotGlassIntensity: ProvidableCompositionLocal&lt;Float&gt; = staticCompositionLocalOf { 1f }</ID>
+    <ID>CompositionLocalAllowlist:PvotGlassBackdrop.kt:/** * The backdrop the glass components draw over by default, or null for the tint alone. * * [PvotScreenScaffold][com.prauga.pvot.designsystem.components.PvotScreenScaffold] provides its * backdrop to its bars, floating action and overlays, and null to its content, since glass inside * its own backdrop shows only its fill. */ public val LocalPvotGlassBackdrop: ProvidableCompositionLocal&lt;PvotGlassBackdrop?&gt; = staticCompositionLocalOf { null }</ID>
+    <ID>CompositionLocalAllowlist:PvotGlassIntensity.kt:/** * Whether the device asks for less glass than the app would draw, or null to ask the device. * * Provided by tests to force one answer; apps leave it alone. */ public val LocalPvotGlassReduced: ProvidableCompositionLocal&lt;Boolean?&gt; = staticCompositionLocalOf { null }</ID>
+    <ID>CompositionLocalAllowlist:PvotNavBarSizes.kt:/** The [PvotNavBarSizes] in scope, read by PvotNavBar and PvotScreen for their defaults. */ public val LocalPvotNavBarSizes: ProvidableCompositionLocal&lt;PvotNavBarSizes&gt; = staticCompositionLocalOf { PvotNavBarSizes() }</ID>
+    <ID>CompositionLocalAllowlist:PvotTopBar.kt:/** The fold the enclosing scaffold listens to, or null outside one. */ internal val LocalPvotTopBarFold: ProvidableCompositionLocal&lt;PvotTopBarFold?&gt; = compositionLocalOf { null }</ID>
+    <ID>CompositionLocalAllowlist:Theme.kt:internal val LocalPvotDynamicColor = staticCompositionLocalOf { false }</ID>
+    <ID>ContentSlotReused:PvotScreenScaffold.kt:background: @Composable BoxScope.() -&gt; Unit = {}</ID>
+    <ID>CyclomaticComplexMethod:PvotFastScroller.kt:@Composable private fun FastScroller</ID>
+    <ID>CyclomaticComplexMethod:PvotGlassPress.kt:@Composable public fun Modifier.pvotGlassPress: Modifier</ID>
+    <ID>CyclomaticComplexMethod:PvotMenu.kt:@Composable private fun MenuCard</ID>
+    <ID>CyclomaticComplexMethod:PvotMenu.kt:@Composable public fun PvotMenu</ID>
+    <ID>CyclomaticComplexMethod:PvotSegmentedControl.kt:@Composable public fun PvotSegmentedControl</ID>
+    <ID>CyclomaticComplexMethod:PvotShutterButton.kt:@Composable public fun PvotShutterButton</ID>
+    <ID>CyclomaticComplexMethod:PvotSlideToAct.kt:@Composable public fun PvotSlideToAct</ID>
+    <ID>CyclomaticComplexMethod:PvotSlider.kt:@Composable public fun PvotRangeSlider</ID>
+    <ID>CyclomaticComplexMethod:PvotSwipeRow.kt:@Composable public fun PvotSwipeRow</ID>
+    <ID>CyclomaticComplexMethod:PvotSwitch.kt:@Composable public fun PvotSwitch</ID>
+    <ID>CyclomaticComplexMethod:PvotTextField.kt:@Composable public fun PvotTextField</ID>
+    <ID>CyclomaticComplexMethod:PvotZoomSelector.kt:@Composable public fun PvotZoomSelector</ID>
+    <ID>EmptyFunctionBlock:TiltLight.kt:TiltLight.&lt;no name provided&gt;${}</ID>
+    <ID>LongMethod:PvotAdjustmentSheet.kt:@Composable public fun PvotRuler</ID>
+    <ID>LongMethod:PvotCallActionButton.kt:@Composable public fun PvotCallActionButton</ID>
+    <ID>LongMethod:PvotCallButton.kt:@OptIn(ExperimentalFoundationApi::class) @Composable public fun PvotCallButton</ID>
+    <ID>LongMethod:PvotDayStrip.kt:@Composable public fun PvotDayStrip</ID>
+    <ID>LongMethod:PvotDialog.kt:@Composable public fun PvotDialog</ID>
+    <ID>LongMethod:PvotDialog.kt:@Composable public fun PvotDialogContent</ID>
+    <ID>LongMethod:PvotFastScroller.kt:@Composable private fun FastScroller</ID>
+    <ID>LongMethod:PvotGlassPress.kt:@Composable public fun Modifier.pvotGlassPress: Modifier</ID>
+    <ID>LongMethod:PvotKeypad.kt:@Composable private fun KeypadKey</ID>
+    <ID>LongMethod:PvotMenu.kt:@Composable private fun MenuCard</ID>
+    <ID>LongMethod:PvotMenu.kt:@Composable public fun PvotMenu</ID>
+    <ID>LongMethod:PvotModeSelector.kt:@Composable public fun PvotModeSelector</ID>
+    <ID>LongMethod:PvotNavBar.kt:@Composable public fun PvotNavBar</ID>
+    <ID>LongMethod:PvotNavBarItem.kt:@Composable public fun RowScope.PvotNavBarItem</ID>
+    <ID>LongMethod:PvotOnboardingSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable public fun PvotOnboardingSheet</ID>
+    <ID>LongMethod:PvotPersistentSheet.kt:@Composable public fun PvotPersistentSheet</ID>
+    <ID>LongMethod:PvotScreenScaffold.kt:@Composable public fun PvotScreenScaffold</ID>
+    <ID>LongMethod:PvotSegmentedControl.kt:@Composable public fun PvotSegmentedControl</ID>
+    <ID>LongMethod:PvotShutterButton.kt:@Composable public fun PvotShutterButton</ID>
+    <ID>LongMethod:PvotSlideToAct.kt:@Composable public fun PvotSlideToAct</ID>
+    <ID>LongMethod:PvotSlider.kt:@Composable public fun PvotRangeSlider</ID>
+    <ID>LongMethod:PvotSlider.kt:@Composable public fun PvotSlider</ID>
+    <ID>LongMethod:PvotSwipeRow.kt:@Composable public fun PvotSwipeRow</ID>
+    <ID>LongMethod:PvotSwitch.kt:@Composable public fun PvotSwitch</ID>
+    <ID>LongMethod:PvotTabRow.kt:@Composable public fun PvotTabRow</ID>
+    <ID>LongMethod:PvotTextField.kt:@Composable public fun PvotTextField</ID>
+    <ID>LongMethod:PvotTopBar.kt:@Composable private fun TopBarColumn</ID>
+    <ID>LongMethod:PvotZoomSelector.kt:@Composable public fun PvotZoomSelector</ID>
+    <ID>LongMethod:WheelEngine.kt:@Composable internal fun WheelEngine</ID>
+    <ID>LoopWithTooManyJumpStatements:PvotGlassPress.kt:while</ID>
+    <ID>LoopWithTooManyJumpStatements:PvotMenu.kt:while</ID>
+    <ID>LoopWithTooManyJumpStatements:PvotZoomSelector.kt:while</ID>
+    <ID>MagicNumber:PhotoBlur.kt:0xFF</ID>
+    <ID>MagicNumber:PhotoBlur.kt:16</ID>
+    <ID>MagicNumber:PhotoBlur.kt:24</ID>
+    <ID>MagicNumber:PhotoBlur.kt:8</ID>
+    <ID>MagicNumber:PvotBackgrounds.kt:PvotBackgroundDefaults$1_000_000L</ID>
+    <ID>MagicNumber:PvotDialog.kt:1.5f</ID>
+    <ID>MagicNumber:PvotGlass.kt:PvotGlassDefaults$0.5f</ID>
+    <ID>MagicNumber:PvotGlassPress.kt:0.5f</ID>
+    <ID>MagicNumber:PvotGlassPress.kt:1e-3f</ID>
+    <ID>MagicNumber:PvotGlassRim.kt:GlassRimNode$24</ID>
+    <ID>MagicNumber:PvotGlassRim.kt:GlassRimNode$255</ID>
+    <ID>MagicNumber:PvotKeypad.kt:PvotKeypadDefaults$10</ID>
+    <ID>MagicNumber:PvotKeypad.kt:PvotKeypadDefaults$9</ID>
+    <ID>MagicNumber:PvotMenu.kt:0.5f</ID>
+    <ID>MagicNumber:PvotMenu.kt:5f</ID>
+    <ID>MagicNumber:PvotNavBarItem.kt:0.25f</ID>
+    <ID>MagicNumber:PvotNavBarItem.kt:0.75f</ID>
+    <ID>MagicNumber:PvotSegmentedControl.kt:0.38f</ID>
+    <ID>MagicNumber:PvotShutterButton.kt:0.9f</ID>
+    <ID>MagicNumber:PvotShutterButton.kt:PvotShutterButtonDefaults$0xFFFF3B30</ID>
+    <ID>MagicNumber:PvotSkeleton.kt:0.5f</ID>
+    <ID>MagicNumber:PvotSwipeRow.kt:0.4f</ID>
+    <ID>MagicNumber:PvotSwipeRow.kt:0.6f</ID>
+    <ID>MagicNumber:PvotTextField.kt:110</ID>
+    <ID>MagicNumber:PvotTextField.kt:170</ID>
+    <ID>MagicNumber:PvotTextField.kt:220</ID>
+    <ID>MagicNumber:PvotTextField.kt:50</ID>
+    <ID>MagicNumber:PvotTextField.kt:5f</ID>
+    <ID>MagicNumber:PvotTextField.kt:8f</ID>
+    <ID>MagicNumber:PvotZoomSelector.kt:0.5f</ID>
+    <ID>MagicNumber:PvotZoomSelector.kt:100f</ID>
+    <ID>MagicNumber:PvotZoomSelector.kt:10f</ID>
+    <ID>MagicNumber:PvotZoomSelector.kt:15f</ID>
+    <ID>MagicNumber:PvotZoomSelector.kt:25f</ID>
+    <ID>MagicNumber:PvotZoomSelector.kt:3f</ID>
+    <ID>MagicNumber:PvotZoomSelector.kt:50f</ID>
+    <ID>MagicNumber:PvotZoomSelector.kt:5f</ID>
+    <ID>MagicNumber:TiltLight.kt:TiltLight$0.5f</ID>
+    <ID>MagicNumber:WheelAdapters.kt:10</ID>
+    <ID>MagicNumber:WheelAdapters.kt:3</ID>
+    <ID>MagicNumber:WheelEngine.kt:12f</ID>
+    <ID>MatchingDeclarationName:ExtendedColors.kt:PvotExtendedColors</ID>
+    <ID>MatchingDeclarationName:PvotAvatar.kt:PvotAvatarDefaults</ID>
+    <ID>MatchingDeclarationName:PvotAvatarStack.kt:PvotAvatarStackDefaults</ID>
+    <ID>MatchingDeclarationName:PvotBottomSheet.kt:PvotBottomSheetDefaults</ID>
+    <ID>MatchingDeclarationName:PvotCapsule.kt:PvotCapsuleDefaults</ID>
+    <ID>MatchingDeclarationName:PvotCard.kt:PvotCardDefaults</ID>
+    <ID>MatchingDeclarationName:PvotChoiceSheet.kt:PvotChoiceSheetDefaults</ID>
+    <ID>MatchingDeclarationName:PvotDateHeader.kt:PvotDateHeaderDefaults</ID>
+    <ID>MatchingDeclarationName:PvotEventCard.kt:PvotEventCardDefaults</ID>
+    <ID>MatchingDeclarationName:PvotGlassCard.kt:PvotGlassCardDefaults</ID>
+    <ID>MatchingDeclarationName:PvotGlassIconButton.kt:PvotGlassIconButtonDefaults</ID>
+    <ID>MatchingDeclarationName:PvotKeypadDisplay.kt:PvotKeypadDisplayDefaults</ID>
+    <ID>MatchingDeclarationName:PvotOnboardingSheet.kt:PvotOnboardingSheetDefaults</ID>
+    <ID>MatchingDeclarationName:PvotProgressRing.kt:PvotProgressRingDefaults</ID>
+    <ID>MatchingDeclarationName:PvotScreen.kt:PvotScreenDefaults</ID>
+    <ID>MatchingDeclarationName:PvotScreenScaffold.kt:PvotScreenScaffoldDefaults</ID>
+    <ID>MatchingDeclarationName:PvotSettingsRows.kt:PvotSettingsRowDefaults</ID>
+    <ID>MatchingDeclarationName:PvotSkeleton.kt:PvotSkeletonDefaults</ID>
+    <ID>MatchingDeclarationName:Shape.kt:PvotShapes</ID>
+    <ID>MatchingDeclarationName:Spacing.kt:PvotSpacing</ID>
+    <ID>MaxLineLength:PvotScreenScaffold.kt:*</ID>
+    <ID>MayBeConstant:PvotTopBar.kt:PvotTopBarDefaults$internal val HairlineAlpha: Float = 0.3f</ID>
+    <ID>MayBeConstant:WheelEngine.kt:private val DefaultVisibleItems = 5</ID>
+    <ID>ModifierNotUsedAtRoot:PvotDialog.kt:modifier = modifier .graphicsLayer { scaleX = scale.value scaleY = scale.value this.alpha = alpha.value } // Taps on the dialog itself must not reach the scrim behind it. .pointerInput(Unit) { detectTapGestures {} }</ID>
+    <ID>ModifierWithoutDefault:PvotFastScroller.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:PvotKeypad.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:PvotKeypadDisplay.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:PvotListRow.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:PvotSkeleton.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:PvotTileGrid.kt:modifier: Modifier</ID>
+    <ID>MutableStateAutoboxing:NavIndicator.kt:NavBarState$mutableStateOf(0f)</ID>
+    <ID>ParameterNaming:WheelEngine.kt:onValueSelected: (Int) -&gt; Unit</ID>
+    <ID>ParameterNaming:WheelEngine.kt:onValuesSelected: (List&lt;Int&gt;) -&gt; Unit</ID>
+    <ID>ReturnCount:PvotGlass.kt:GlassNode$private fun ContentDrawScope.drawBackdrop</ID>
+    <ID>ReturnCount:PvotGlassIntensity.kt:PvotGlassIntensity$@Composable public fun isReduced: Boolean</ID>
+    <ID>ReturnCount:PvotNavBar.kt:@Composable private fun NavLens</ID>
+    <ID>ReturnCount:TiltLight.kt:TiltLight$private fun goIdle</ID>
+    <ID>ReturnCount:TiltLight.kt:TiltLight$private fun wake</ID>
+    <ID>ReturnCount:TiltLight.kt:TiltLight.&lt;no name provided&gt;$override fun doFrame</ID>
+    <ID>StateParam:PvotTopBar.kt:progress: State&lt;Float&gt;</ID>
+    <ID>TooManyFunctions:PvotGlass.kt:PvotGlassDefaults</ID>
+    <ID>TopLevelPropertyNaming:PhotoBlur.kt:private const val BlurPasses = 3</ID>
+    <ID>TopLevelPropertyNaming:PillNavItem.kt:private const val MaxBadgeCount = 999</ID>
+    <ID>TopLevelPropertyNaming:PvotDialog.kt:private const val EnterScale: Float = 0.88f</ID>
+    <ID>TopLevelPropertyNaming:PvotKeypad.kt:/** Opacity of the onSurface fill under a held key. */ private const val PressedFillAlpha = 0.08f</ID>
+    <ID>TopLevelPropertyNaming:PvotLetterTile.kt:/** The letter fills a little under half the tile, whatever its size. */ private const val LetterFraction: Float = 0.45f</ID>
+    <ID>TopLevelPropertyNaming:PvotProgressRing.kt:private const val FullCircle = 360f</ID>
+    <ID>TopLevelPropertyNaming:PvotProgressRing.kt:private const val StartAngle = -90f</ID>
+    <ID>TopLevelPropertyNaming:PvotSlideToAct.kt:/** How far the idle puck rises, in dp. */ private const val NudgeRise = 14f</ID>
+    <ID>TopLevelPropertyNaming:PvotSlideToAct.kt:/** One nudge cycle: still, then a short rise and fall at its end. */ private const val NudgeCycleMillis = 2400</ID>
+    <ID>TopLevelPropertyNaming:PvotSlideToAct.kt:private const val NudgeStartMillis = 1600</ID>
+    <ID>TopLevelPropertyNaming:PvotSlider.kt:private const val DisabledAlpha = 0.38f</ID>
+    <ID>TopLevelPropertyNaming:PvotTextField.kt:private const val DisabledAlpha: Float = 0.5f</ID>
+    <ID>TopLevelPropertyNaming:PvotTextField.kt:private const val FloatedLabelScale: Float = 0.75f</ID>
+    <ID>TopLevelPropertyNaming:PvotTextField.kt:private const val ShakeMillis: Int = 300</ID>
+    <ID>UnusedParameter:PvotSlider.kt:steps: Int</ID>
+  </CurrentIssues>
+</SmellBaseline>

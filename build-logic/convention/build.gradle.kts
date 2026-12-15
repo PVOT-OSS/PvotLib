@@ -10,6 +10,7 @@ dependencies {
     compileOnly(libs.compose.gradlePlugin)
     compileOnly(libs.kotlin.gradlePlugin)
     implementation(libs.binaryCompatibilityValidator.gradlePlugin)
+    implementation(libs.detekt.gradlePlugin)
 }
 
 gradlePlugin {
@@ -33,6 +34,10 @@ gradlePlugin {
         register("androidTokens") {
             id = "pvot.android.tokens"
             implementationClass = "AndroidTokensConventionPlugin"
+        }
+        register("detekt") {
+            id = "pvot.detekt"
+            implementationClass = "DetektConventionPlugin"
         }
     }
 }
