@@ -376,7 +376,9 @@ internal fun MotionPage(onBack: () -> Unit) {
         onBack = onBack,
         code =
             "Modifier.pvotReveal(index)\nModifier.pvotPressScale(interactionSource)\n" +
-                "tween(PvotDurations.Medium, easing = PvotMotion.Settle)",
+                "tween(PvotDurations.Medium, easing = PvotMotion.Settle)\n" +
+                "AnimatedContent(page, transitionSpec = { PvotPageTransitions.push() }) {\n" +
+                "    Page(it)\n}",
     ) {
         DemoSection(title = "Durations", caption = "PvotDurations") {
             val items =
@@ -424,6 +426,14 @@ internal fun MotionPage(onBack: () -> Unit) {
                     modifier = Modifier.padding(PvotSpacing.L),
                 )
             }
+        }
+        DemoSection(
+            title = "Page transitions",
+            caption =
+                "PvotPageTransitions: push and pop for a page in a stack, presentSheet and " +
+                    "dismissSheet for one that slides up",
+        ) {
+            PageTransitionsDemo()
         }
         DemoSection(
             title = "Staggered reveal",

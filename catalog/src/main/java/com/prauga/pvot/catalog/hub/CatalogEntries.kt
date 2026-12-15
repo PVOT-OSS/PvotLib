@@ -42,7 +42,9 @@ internal fun catalogEntries(): List<CatalogEntry> =
             group = CatalogGroup.Foundations,
             summary = "Durations, easing, springs, press and reveal, all replayable.",
             icon = R.drawable.ic_t_wave_sine,
-            keywords = "animation easing spring duration transition reveal press",
+            keywords =
+                "animation easing spring duration transition reveal press page push pop sheet " +
+                    "PvotPageTransitions",
             page = { MotionPage(it) },
         ),
         CatalogEntry(

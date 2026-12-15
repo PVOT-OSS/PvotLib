@@ -37,8 +37,10 @@ versions add to it, and patch versions only fix things. `design-system`, `core-u
   Shown on the catalog's Top bar page.
 - `design-system`: `PvotPageTransitions.presentSheet()` and `dismissSheet()` for a page that slides
   up over the current one, like a compose sheet.
+  Shown on the catalog's Motion page.
 - `design-system`: `PvotPageTransitions.push()` and `pop()` in `motion`: a pushed page slides in
   over the current one, which shifts a quarter aside; `pop()` reverses it and suits predictive back.
+  Shown on the catalog's Motion page.
 - `design-system`: `PvotScreenScaffold` takes `fullBleedContent`, letting content such as a photo
   grid run under a side camera cutout or navigation bar while it keeps its own text clear of them.
 - `design-system`: `PvotTopBar` takes `inlineTitle`: the large title sits in the bar beside the
