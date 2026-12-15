@@ -14,8 +14,8 @@ Categories:
 AntiFeatures:
   NonFreeNet:
     en-US: Shows PVOT-OSS projects from the GitHub API.
-CurrentVersion: "1.0.0"
-CurrentVersionCode: 10000
+CurrentVersion: "1.2.0"
+CurrentVersionCode: 10200
 Description: |
   What's in Pvot is the showcase for Pvot, the open source design system
   behind PVOT-OSS's Android apps: every color, type style, motion and
@@ -29,6 +29,13 @@ Builds:
   - versionName: 1.0.0
     versionCode: 10000
     commit: catalog-v1.0.0
+    subdir: catalog
+    gradle:
+      - yes
+
+  - versionName: 1.2.0
+    versionCode: 10200
+    commit: v1.2.0
     subdir: catalog
     gradle:
       - yes

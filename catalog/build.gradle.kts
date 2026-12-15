@@ -11,7 +11,7 @@ plugins {
 dependencyGuard { configuration("releaseRuntimeClasspath") }
 
 val versionMajor = 1
-val versionMinor = 0
+val versionMinor = 2
 val versionPatch = 0
 
 android {

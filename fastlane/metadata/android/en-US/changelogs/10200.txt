@@ -1,0 +1,3 @@
+- New components: onboarding sheet, tile grid, status dot, page sheet, pull to refresh, glass search field, page transitions
+- Adaptive layouts for tablets and foldables
+- A glass playground to try the glass settings live

@@ -22,8 +22,8 @@ repositories {
 }
 
 dependencies {
-    implementation("com.prauga.pvot:design-system:1.0.0")
-    implementation("com.prauga.pvot:core-ui:1.0.0")
+    implementation("com.prauga.pvot:design-system:1.2.0")
+    implementation("com.prauga.pvot:core-ui:1.2.0")
 }
 ```
 
