@@ -1,0 +1,172 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.prauga.pvot",
+    "module": "design-system",
+    "version": "1.2.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.activity",
+          "module": "activity-compose",
+          "version": {
+            "requires": "1.12.2"
+          }
+        },
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2026.02.01"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-graphics"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3"
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "design-system-1.2.0.aar",
+          "url": "design-system-1.2.0.aar",
+          "size": 1334433,
+          "sha512": "e22260223678aca9661ddf42241f899f571c46f72d67270e325c6bc8e201b9d01728f812b4af830d2dbba5fb90b15997e19da5c9294d7fb343dd8fde03c7b67f",
+          "sha256": "bb2dfb90bb2a29d0852d87a5e6315a809c404cdfc7bb7b4a89abf6be86360cf9",
+          "sha1": "5acab8f4653806cdac57ffb70f6ec5e015a1b329",
+          "md5": "125f1d0c99bdc15e5a9beb94f9849245"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2026.02.01"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-tooling-preview"
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.17.0"
+          }
+        },
+        {
+          "group": "androidx.window",
+          "module": "window",
+          "version": {
+            "requires": "1.5.0"
+          }
+        },
+        {
+          "group": "androidx.activity",
+          "module": "activity-compose",
+          "version": {
+            "requires": "1.12.2"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-graphics"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3"
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "design-system-1.2.0.aar",
+          "url": "design-system-1.2.0.aar",
+          "size": 1334433,
+          "sha512": "e22260223678aca9661ddf42241f899f571c46f72d67270e325c6bc8e201b9d01728f812b4af830d2dbba5fb90b15997e19da5c9294d7fb343dd8fde03c7b67f",
+          "sha256": "bb2dfb90bb2a29d0852d87a5e6315a809c404cdfc7bb7b4a89abf6be86360cf9",
+          "sha1": "5acab8f4653806cdac57ffb70f6ec5e015a1b329",
+          "md5": "125f1d0c99bdc15e5a9beb94f9849245"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "design-system-1.2.0-sources.jar",
+          "url": "design-system-1.2.0-sources.jar",
+          "size": 209388,
+          "sha512": "5d44e8671e818d4e0e05aec254d34502f51fde48c5ac3b92aa7e617c1b65000afe56beb38d065654f71d72848891af018db9574231e9ca3a8d381632187506d5",
+          "sha256": "854d5d32b4f085c4dfc841c41ce47f4a972c5adf459a4256b982f77e19618948",
+          "sha1": "4d46b539af28e2d4794cb193a2d2274c89858cf4",
+          "md5": "8a4eb64a4d121500b009ed8ec88b9a4d"
+        }
+      ]
+    }
+  ]
+}
