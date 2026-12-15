@@ -5,7 +5,10 @@ plugins {
     alias(libs.plugins.pvot.android.application)
     alias(libs.plugins.pvot.android.compose)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.dependency.guard)
 }
+
+dependencyGuard { configuration("releaseRuntimeClasspath") }
 
 val versionMajor = 1
 val versionMinor = 0

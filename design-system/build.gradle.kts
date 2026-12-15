@@ -6,7 +6,10 @@ plugins {
     alias(libs.plugins.pvot.android.compose)
     alias(libs.plugins.pvot.android.api)
     `maven-publish`
+    alias(libs.plugins.dependency.guard)
 }
+
+dependencyGuard { configuration("releaseRuntimeClasspath") }
 
 android {
     namespace = "com.prauga.pvot.designsystem"
