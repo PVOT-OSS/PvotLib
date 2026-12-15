@@ -391,7 +391,7 @@ public fun PvotMenu(
                                     hovered = under
                                     if (under >= 0) {
                                         haptics.performHapticFeedback(
-                                            HapticFeedbackType.TextHandleMove
+                                            HapticFeedbackType.TextHandleMove,
                                         )
                                     }
                                 }
@@ -496,7 +496,7 @@ private fun MenuCard(
                         with(PvotGlassDefaults) { Modifier.edge(glassIntensity, shape) }
                     } else {
                         Modifier
-                    }
+                    },
                 )
                 .layout { measurable, constraints ->
                     val placeable = measurable.measure(constraints)
@@ -507,7 +507,7 @@ private fun MenuCard(
                     layout(width, height) {
                         placeable.place(if (trailing) width - placeable.width else 0, 0)
                     }
-                }
+                },
     ) {
         Column(
             modifier =
@@ -531,7 +531,7 @@ private fun MenuCard(
                             renderEffect = null
                         }
                         alpha = focus
-                    }
+                    },
         ) {
             if (title != null) {
                 Text(
@@ -554,7 +554,7 @@ private fun MenuCard(
                                 Modifier.fillMaxWidth()
                                     .padding(vertical = PvotSpacing.XS)
                                     .height(1.dp)
-                                    .background(colors.separatorColor)
+                                    .background(colors.separatorColor),
                         )
                     is PvotMenuItem -> {
                         val tint =
@@ -566,7 +566,7 @@ private fun MenuCard(
                                     .onGloballyPositioned { onBounds(index, it.boundsInWindow()) }
                                     .background(
                                         if (hovered == index) colors.highlightColor
-                                        else Color.Transparent
+                                        else Color.Transparent,
                                     )
                                     .clickable(enabled = entry.enabled, role = Role.Button) {
                                         onPick(index)

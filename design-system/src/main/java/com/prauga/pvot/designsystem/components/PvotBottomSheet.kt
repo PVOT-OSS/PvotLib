@@ -161,7 +161,7 @@ internal fun PvotSheetHandle(
                 .background(
                     MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
                     CircleShape,
-                )
+                ),
     )
 }
 

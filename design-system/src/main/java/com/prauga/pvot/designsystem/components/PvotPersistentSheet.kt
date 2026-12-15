@@ -149,7 +149,7 @@ public class PvotPersistentSheetState internal constructor(initialDetent: PvotSh
  */
 @Composable
 public fun rememberPvotPersistentSheetState(
-    initialDetent: PvotSheetDetent = PvotSheetDetent.Collapsed
+    initialDetent: PvotSheetDetent = PvotSheetDetent.Collapsed,
 ): PvotPersistentSheetState =
     rememberSaveable(saver = PvotPersistentSheetState.Saver) {
         PvotPersistentSheetState(initialDetent)
@@ -220,7 +220,7 @@ public fun PvotPersistentSheet(
                         PvotSheetDetent.Collapsed at (height - peek).coerceAtLeast(top)
                         PvotSheetDetent.Medium at height * (1f - mediumFraction)
                         PvotSheetDetent.Expanded at top
-                    }
+                    },
                 )
             },
         contentAlignment = Alignment.TopCenter,
@@ -291,7 +291,7 @@ public fun PvotPersistentSheet(
                 PvotSheetHandle()
             }
             CompositionLocalProvider(
-                LocalContentColor provides MaterialTheme.colorScheme.onSurface
+                LocalContentColor provides MaterialTheme.colorScheme.onSurface,
             ) {
                 Column(modifier = Modifier.fillMaxWidth(), content = content)
             }

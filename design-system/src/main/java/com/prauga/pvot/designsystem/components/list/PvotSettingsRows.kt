@@ -151,7 +151,8 @@ public fun PvotPreferenceRow(
                             color = colors.valueColor,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.widthIn(max = PvotSettingsRowDefaults.ValueMaxWidth),
+                            modifier =
+                                Modifier.widthIn(max = PvotSettingsRowDefaults.ValueMaxWidth),
                         )
                     }
                     if (showChevron) {
@@ -161,7 +162,7 @@ public fun PvotPreferenceRow(
                                     when (chevron) {
                                         PvotRowChevron.Chevron -> R.drawable.pvot_ic_chevron_right
                                         PvotRowChevron.Arrow -> R.drawable.pvot_ic_arrow_right
-                                    }
+                                    },
                                 ),
                             contentDescription = null,
                             modifier = Modifier.size(PvotSettingsRowDefaults.ChevronSize),

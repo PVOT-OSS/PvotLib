@@ -51,7 +51,7 @@ class PvotGlassSurfaceTest {
             Box(
                 Modifier.size(48.dp)
                     .testTag("glass")
-                    .pvotGlassSurface(backdrop = null, onClick = { clicks++ })
+                    .pvotGlassSurface(backdrop = null, onClick = { clicks++ }),
             )
         }
         composeTestRule
@@ -73,7 +73,7 @@ class PvotGlassSurfaceTest {
                         backdrop = null,
                         onClick = { clicked = true },
                         enabled = false,
-                    )
+                    ),
             )
         }
         composeTestRule.onNodeWithTag("glass").performClick()
@@ -87,7 +87,7 @@ class PvotGlassSurfaceTest {
             Box(
                 Modifier.size(48.dp)
                     .testTag("glass")
-                    .pvotGlassSurface(backdrop = null, onClick = {}, onLongClick = { held = true })
+                    .pvotGlassSurface(backdrop = null, onClick = {}, onLongClick = { held = true }),
             )
         }
         composeTestRule.onNodeWithTag("glass").performTouchInput { longClick() }

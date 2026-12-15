@@ -167,7 +167,7 @@ internal fun CallControlsPage(onBack: () -> Unit) {
 /** A frame over a blurred stand-in photo, the way the call screen draws a caller's photo. */
 @Composable
 private fun PhotoFrame(
-    content: @Composable (com.prauga.pvot.designsystem.effects.PvotGlassBackdrop) -> Unit
+    content: @Composable (com.prauga.pvot.designsystem.effects.PvotGlassBackdrop) -> Unit,
 ) {
     val density = LocalDensity.current
     val backdrop = rememberPvotGlassBackdrop()
@@ -244,7 +244,9 @@ internal fun KeypadPage(onBack: () -> Unit) {
                     action = PvotCallAction.Answer,
                     icon = painterResource(R.drawable.ic_t_phone),
                     label = "Call",
-                    onClick = { send(if (digits.isEmpty()) "Type a number" else "Calling $digits") },
+                    onClick = {
+                        send(if (digits.isEmpty()) "Type a number" else "Calling $digits")
+                    },
                 )
             }
         }
@@ -276,7 +278,8 @@ internal fun SlideToActPage(onBack: () -> Unit) {
             title = "Incoming call",
             caption =
                 "$result · progress ${"%.2f".format(progress)}" +
-                    if (touchExploration) " · TalkBack is on: an app shows two buttons here" else "",
+                    if (touchExploration) " · TalkBack is on: an app shows two buttons here"
+                    else "",
         ) {
             // A new key per round puts the puck back after it acts.
             androidx.compose.runtime.key(round) {

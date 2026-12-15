@@ -423,7 +423,7 @@ public fun PvotSwipeRow(
                     CustomAccessibilityAction(action.label) {
                         action.onSwipe()
                         true
-                    }
+                    },
                 )
             } else {
                 action.menu.filterIsInstance<PvotMenuItem>().map { item ->
@@ -490,7 +490,7 @@ public fun PvotSwipeRow(
                             }
                         }
                     },
-                )
+                ),
     ) {
         if (revealed != null) {
             // Fills only the gap the row leaves, never under the row: a fill under it would bleed
@@ -539,13 +539,12 @@ public fun PvotSwipeRow(
             ) {
                 endButtons.forEachIndexed { index, action ->
                     val isLast = index == endButtons.lastIndex
-                    val reveal =
-                        Modifier.graphicsLayer {
-                            val progress = openProgress()
-                            alpha = if (armed && !isLast) 0f else progress
-                            scaleX = (0.6f + 0.4f * progress) * if (isLast) iconScale else 1f
-                            scaleY = scaleX
-                        }
+                    val reveal = Modifier.graphicsLayer {
+                        val progress = openProgress()
+                        alpha = if (armed && !isLast) 0f else progress
+                        scaleX = (0.6f + 0.4f * progress) * if (isLast) iconScale else 1f
+                        scaleY = scaleX
+                    }
                     if (action.menu.isNotEmpty()) {
                         Box(modifier = reveal) {
                             PvotMenu(
@@ -556,7 +555,7 @@ public fun PvotSwipeRow(
                                                 onClick = {
                                                     entry.onClick()
                                                     scope.launch { shut(0f) }
-                                                }
+                                                },
                                             )
                                         } else {
                                             entry
@@ -608,7 +607,7 @@ public fun PvotSwipeRow(
                         } else {
                             drawRect(containerColor)
                         }
-                    }
+                    },
         ) {
             content()
             if (OpenSwipeRow.state != null) {
@@ -616,7 +615,7 @@ public fun PvotSwipeRow(
                     modifier =
                         Modifier.matchParentSize().pointerInput(Unit) {
                             detectTapGestures { OpenSwipeRow.state?.closeRequested = true }
-                        }
+                        },
                 )
             }
         }

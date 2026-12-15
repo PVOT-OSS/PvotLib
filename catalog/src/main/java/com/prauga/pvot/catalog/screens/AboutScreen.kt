@@ -83,12 +83,12 @@ fun AboutScreen(label: String, modifier: Modifier = Modifier) {
     LaunchedEffect(Unit) {
         teamUsers =
             coroutineScope {
-                    teamMembers
-                        .map { member ->
-                            async { member.username to GithubRepository.getUser(member.username) }
-                        }
-                        .awaitAll()
-                }
+                teamMembers
+                    .map { member ->
+                        async { member.username to GithubRepository.getUser(member.username) }
+                    }
+                    .awaitAll()
+            }
                 .mapNotNull { (username, result) -> result.getOrNull()?.let { username to it } }
                 .toMap()
         isLoading = false
@@ -254,7 +254,7 @@ fun AboutScreen(label: String, modifier: Modifier = Modifier) {
                                             PvotGlassDefaults.isBlurSupported ->
                                                 R.string.about_glass_subtitle_blur
                                             else -> R.string.about_glass_subtitle_flat
-                                        }
+                                        },
                                     ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -264,7 +264,7 @@ fun AboutScreen(label: String, modifier: Modifier = Modifier) {
                         Text(
                             text =
                                 glassLabel(
-                                    intensity.coerceAtMost(PvotGlassDefaults.maxIntensity())
+                                    intensity.coerceAtMost(PvotGlassDefaults.maxIntensity()),
                                 ),
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary,

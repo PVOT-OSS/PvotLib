@@ -11,7 +11,7 @@ class AndroidTokensConventionPlugin : Plugin<Project> {
         with(target) {
             val designSystem =
                 isolated.rootProject.projectDirectory.dir(
-                    "design-system/src/main/java/com/prauga/pvot/designsystem"
+                    "design-system/src/main/java/com/prauga/pvot/designsystem",
                 )
             val themeDir = designSystem.dir("theme")
             val motionDir = designSystem.dir("motion")
@@ -39,7 +39,7 @@ class AndroidTokensConventionPlugin : Plugin<Project> {
                         val recorded = tokensFile.asFile.takeIf { it.exists() }?.readText()
                         if (recorded != generate()) {
                             throw GradleException(
-                                "pvot_tokens.xml is out of date with design-system. Run :${project.name}:tokensDump and commit the result."
+                                "pvot_tokens.xml is out of date with design-system. Run :${project.name}:tokensDump and commit the result.",
                             )
                         }
                     }

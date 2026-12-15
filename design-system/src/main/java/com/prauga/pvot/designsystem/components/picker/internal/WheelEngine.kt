@@ -116,7 +116,7 @@ internal fun WheelEngine(
     Box(
         modifier =
             modifier.height(itemHeight * visibleItemsCount).width(DefaultWheelWidth).semantics(
-                mergeDescendants = true
+                mergeDescendants = true,
             ) {
                 contentDescription = wheelName
                 stateDescription = selectedLabel
@@ -134,7 +134,7 @@ internal fun WheelEngine(
                             true
                         },
                     )
-            }
+            },
     ) {
         LazyColumn(
             state = listState,
@@ -164,7 +164,7 @@ internal fun WheelEngine(
                 Modifier.align(Alignment.Center)
                     .height(itemHeight)
                     .fillMaxWidth()
-                    .background(colors.selectionBackgroundColor, PvotShapes.Selection)
+                    .background(colors.selectionBackgroundColor, PvotShapes.Selection),
         )
     }
 }

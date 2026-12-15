@@ -286,7 +286,7 @@ fun CatalogScreen(label: String, modifier: Modifier = Modifier) {
                             repeat(RevealSampleCount) { index ->
                                 PvotSkeleton(
                                     modifier =
-                                        Modifier.pvotReveal(index).fillMaxWidth().height(16.dp)
+                                        Modifier.pvotReveal(index).fillMaxWidth().height(16.dp),
                                 )
                             }
                         }

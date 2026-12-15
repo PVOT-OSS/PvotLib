@@ -102,7 +102,7 @@ public object PvotIconButtonDefaults {
     /** No circle: just the icon, for an action at the end of a list row. */
     @Composable
     public fun plainColors(
-        contentColor: Color = MaterialTheme.colorScheme.onSurface
+        contentColor: Color = MaterialTheme.colorScheme.onSurface,
     ): PvotIconButtonColors =
         PvotIconButtonColors(
             containerColor = Color.Transparent,
@@ -181,7 +181,7 @@ public fun PvotIconButton(
                         if (checked != null) {
                             haptics.performHapticFeedback(
                                 if (checked) HapticFeedbackType.ToggleOff
-                                else HapticFeedbackType.ToggleOn
+                                else HapticFeedbackType.ToggleOn,
                             )
                         }
                         onClick()

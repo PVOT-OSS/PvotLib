@@ -331,7 +331,7 @@ public fun PvotDialogAction(
                 .pvotPressScale(interactionSource)
                 .clip(CircleShape)
                 .background(
-                    if (enabled) container else container.copy(alpha = container.alpha * 0.4f)
+                    if (enabled) container else container.copy(alpha = container.alpha * 0.4f),
                 )
                 .clickable(
                     interactionSource = interactionSource,

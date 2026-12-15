@@ -638,7 +638,7 @@ private class GlassNode(
                     max(
                         strength + aberration + edgeBlur * 2 + vividSpread,
                         band * style.mirrorScale,
-                    ) + blur * 2
+                    ) + blur * 2,
                 )
                 .toInt() + 2
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {

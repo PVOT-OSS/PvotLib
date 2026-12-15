@@ -92,7 +92,7 @@ public fun PvotAvatar(
                             Modifier.border(PvotAvatarDefaults.RingWidth, ring, CircleShape)
                         } else {
                             Modifier
-                        }
+                        },
                     )
                     .padding(ringPadding),
             contentAlignment = Alignment.Center,

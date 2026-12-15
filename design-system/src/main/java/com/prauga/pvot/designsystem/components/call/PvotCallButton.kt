@@ -191,7 +191,7 @@ public fun PvotCallButton(
                         if (checked != null) {
                             haptics.performHapticFeedback(
                                 if (checked) HapticFeedbackType.ToggleOff
-                                else HapticFeedbackType.ToggleOn
+                                else HapticFeedbackType.ToggleOn,
                             )
                         }
                         onClick()
@@ -233,7 +233,7 @@ public fun PvotCallButton(
                     Modifier.align(Alignment.BottomEnd)
                         .padding(PvotSpacing.S)
                         .size(PvotCallButtonDefaults.BadgeSize)
-                        .background(content, CircleShape)
+                        .background(content, CircleShape),
                 )
             }
         }

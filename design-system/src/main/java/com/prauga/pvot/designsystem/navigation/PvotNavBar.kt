@@ -195,7 +195,7 @@ public fun PvotNavBar(
                                 .pvotGlassRim(sizes.cornerRadius, alpha = glassIntensity)
                         } else {
                             Modifier
-                        }
+                        },
                     ),
             shape = barShape,
             color = if (backdrop != null) Color.Transparent else colors.containerColor,
@@ -229,7 +229,7 @@ public fun PvotNavBar(
                                     state.entryAt(change.position.x)?.let { state.hovered = it }
                                     change.consume()
                                 }
-                            }
+                            },
                 ) {
                     Row(
                         modifier =
@@ -301,7 +301,7 @@ private fun NavLens(state: NavBarState) {
                     PvotGlassDefaults.CapsuleRadius,
                     PvotGlassDefaults.lensStyle(lift, PvotGlassDefaults.LabelLensStyle),
                 )
-                .pvotGlassRim(alpha = lift)
+                .pvotGlassRim(alpha = lift),
     )
 }
 
@@ -311,5 +311,5 @@ private fun Modifier.barWidthModifier(sizes: PvotNavBarSizes): Modifier =
             sizes.barWidth != null -> Modifier.width(sizes.barWidth)
             sizes.fillWidth -> Modifier.fillMaxWidth()
             else -> Modifier.wrapContentWidth()
-        }
+        },
     )

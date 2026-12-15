@@ -190,7 +190,7 @@ public fun PvotCallActionButton(
                         // Answering confirms; declining and ending feel like a rejection.
                         haptics.performHapticFeedback(
                             if (action == PvotCallAction.Answer) HapticFeedbackType.Confirm
-                            else HapticFeedbackType.Reject
+                            else HapticFeedbackType.Reject,
                         )
                         onClick()
                     },
@@ -214,11 +214,11 @@ public fun PvotCallActionButton(
                                         Color.Black,
                                         PvotCallActionButtonDefaults.GradientDepth,
                                     ),
-                                )
-                            )
+                                ),
+                            ),
                         )
                         .padding(
-                            horizontal = PvotCallActionButtonDefaults.LabelledHorizontalPadding
+                            horizontal = PvotCallActionButtonDefaults.LabelledHorizontalPadding,
                         ),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center,

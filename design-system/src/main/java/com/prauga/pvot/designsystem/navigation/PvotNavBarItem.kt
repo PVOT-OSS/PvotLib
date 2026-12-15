@@ -166,7 +166,7 @@ public fun RowScope.PvotNavBarItem(
             Row(
                 modifier =
                     Modifier.padding(
-                        horizontal = PvotNavBarDefaults.ItemHorizontalPadding * reveal
+                        horizontal = PvotNavBarDefaults.ItemHorizontalPadding * reveal,
                     ),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center,
@@ -180,7 +180,7 @@ public fun RowScope.PvotNavBarItem(
                                 .graphicsLayer {
                                     alpha = ((reveal - 0.25f) / 0.75f).coerceIn(0f, 1f)
                                 }
-                                .padding(start = PvotNavBarDefaults.IconTextGap)
+                                .padding(start = PvotNavBarDefaults.IconTextGap),
                     ) {
                         label()
                     }

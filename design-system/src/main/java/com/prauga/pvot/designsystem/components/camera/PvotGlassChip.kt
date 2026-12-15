@@ -88,7 +88,7 @@ public fun PvotGlassChip(
             modifier
                 .height(PvotGlassChipDefaults.Height)
                 .defaultMinSize(
-                    minWidth = if (text != null) PvotGlassChipDefaults.MinWidth else 0.dp
+                    minWidth = if (text != null) PvotGlassChipDefaults.MinWidth else 0.dp,
                 )
                 .pvotGlassSurface(
                     backdrop = backdrop,

@@ -126,13 +126,13 @@ public fun PvotTabRow(
             Modifier.align(Alignment.BottomStart)
                 .fillMaxWidth()
                 .height(PvotTabRowDefaults.DividerHeight)
-                .background(colors.dividerColor)
+                .background(colors.dividerColor),
         )
         Box(
             Modifier.then(
                 if (scrollable) Modifier.horizontalScroll(rememberScrollState())
-                else Modifier.fillMaxWidth()
-            )
+                else Modifier.fillMaxWidth(),
+            ),
         ) {
             Row(
                 modifier =
@@ -161,7 +161,7 @@ public fun PvotTabRow(
                                     onClick = {
                                         if (!selected)
                                             haptics.performHapticFeedback(
-                                                HapticFeedbackType.SegmentTick
+                                                HapticFeedbackType.SegmentTick,
                                             )
                                         onSelect(index)
                                     },
@@ -202,8 +202,11 @@ public fun PvotTabRow(
                         .height(PvotTabRowDefaults.IndicatorHeight)
                         .background(
                             colors.indicatorColor,
-                            RoundedCornerShape(topStart = IndicatorCorner, topEnd = IndicatorCorner),
-                        )
+                            RoundedCornerShape(
+                                topStart = IndicatorCorner,
+                                topEnd = IndicatorCorner,
+                            ),
+                        ),
                 )
             }
         }

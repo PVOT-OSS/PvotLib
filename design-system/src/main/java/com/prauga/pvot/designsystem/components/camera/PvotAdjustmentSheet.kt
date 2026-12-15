@@ -231,7 +231,7 @@ public fun PvotRuler(
                     }
                     .pointerInput(steps) {
                         detectTapGestures { offset -> update(offset.x / size.width) }
-                    }
+                    },
         ) {
             Canvas(modifier = Modifier.fillMaxSize()) {
                 val ticks = PvotAdjustmentSheetDefaults.Ticks
@@ -301,7 +301,7 @@ public fun PvotChoiceRow(
                         .widthIn(min = 64.dp)
                         .clip(RoundedCornerShape(PvotAdjustmentSheetDefaults.ChoiceHeight / 2))
                         .background(
-                            if (selected) colors.selectedChoiceColor else colors.choiceColor
+                            if (selected) colors.selectedChoiceColor else colors.choiceColor,
                         )
                         .clickable(role = Role.RadioButton) { onSelect(index) }
                         .padding(horizontal = 14.dp),

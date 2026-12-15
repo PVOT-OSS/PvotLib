@@ -314,7 +314,7 @@ private fun FastScroller(
                             }
                             dragging = false
                         }
-                    }
+                    },
         ) {
             Box(
                 modifier =
@@ -325,7 +325,7 @@ private fun FastScroller(
                         .padding(end = PvotSpacing.XS)
                         .alpha(alpha)
                         .size(width = thumbWidth, height = PvotFastScrollerDefaults.ThumbHeight)
-                        .background(thumbColor, PvotShapes.Pill)
+                        .background(thumbColor, PvotShapes.Pill),
             )
         }
     }

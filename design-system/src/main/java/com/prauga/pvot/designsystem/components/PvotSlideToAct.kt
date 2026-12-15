@@ -301,7 +301,7 @@ public fun PvotSlideToAct(
                                         value >= downDistance
                                 if (crossedUp || crossedDown) {
                                     haptics.performHapticFeedback(
-                                        HapticFeedbackType.GestureThresholdActivate
+                                        HapticFeedbackType.GestureThresholdActivate,
                                     )
                                 }
                                 progress(
@@ -311,7 +311,7 @@ public fun PvotSlideToAct(
                                         value > 0 && downDistance != null ->
                                             (-value / downDistance).coerceAtLeast(-1f)
                                         else -> 0f
-                                    }
+                                    },
                                 )
                             },
                         orientation = Orientation.Vertical,

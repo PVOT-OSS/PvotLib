@@ -115,7 +115,7 @@ public object PvotTopBarDefaults {
         @Composable
         get() =
             WindowInsets.statusBars.union(
-                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal),
             )
 
     /** Bar colors derived from [colorScheme], each overridable. */
@@ -224,7 +224,7 @@ public fun rememberPvotTopBarCompact(
                     firstVisibleItemIndex = state.firstVisibleItemIndex,
                     firstVisibleItemScrollOffset = state.firstVisibleItemScrollOffset,
                     thresholdPx = thresholdPx,
-                )
+                ),
             )
         }
     LaunchedEffect(state, thresholdPx) {
@@ -314,7 +314,7 @@ public fun PvotTopBar(
                                     Offset(size.width, y),
                                     strokeWidth = 1.dp.toPx(),
                                 )
-                            }
+                            },
                     )
                 }
             }
@@ -349,10 +349,10 @@ private fun TopBarColumn(
             Modifier.fillMaxWidth()
                 .drawBehind {
                     drawRect(
-                        lerp(colors.containerColor, colors.compactContainerColor, progress.value)
+                        lerp(colors.containerColor, colors.compactContainerColor, progress.value),
                     )
                 }
-                .windowInsetsPadding(windowInsets)
+                .windowInsetsPadding(windowInsets),
     ) {
         Row(
             modifier =
@@ -371,7 +371,9 @@ private fun TopBarColumn(
             Box(
                 modifier =
                     Modifier.weight(1f)
-                        .padding(horizontal = if (onBack != null) PvotSpacing.XS else PvotSpacing.M)
+                        .padding(
+                            horizontal = if (onBack != null) PvotSpacing.XS else PvotSpacing.M,
+                        ),
             ) {
                 if (inlineTitle) {
                     Text(
@@ -395,7 +397,7 @@ private fun TopBarColumn(
                             // One title for TalkBack: this one only once the large one has gone.
                             .then(
                                 if (compact) Modifier.semantics { heading() }
-                                else Modifier.clearAndSetSemantics {}
+                                else Modifier.clearAndSetSemantics {},
                             ),
                 )
             }
@@ -422,7 +424,7 @@ private fun TopBarColumn(
                     .padding(start = PvotSpacing.L, end = PvotSpacing.L, bottom = PvotSpacing.M)
                     .then(
                         if (compact) Modifier.clearAndSetSemantics {}
-                        else Modifier.semantics { heading() }
+                        else Modifier.semantics { heading() },
                     ),
         )
     }

@@ -115,7 +115,7 @@ public fun PvotModeSelector(
                             backdrop = backdrop,
                             style = PvotModeSelectorDefaults.IndicatorStyle,
                             role = null,
-                        )
+                        ),
             )
         }
 

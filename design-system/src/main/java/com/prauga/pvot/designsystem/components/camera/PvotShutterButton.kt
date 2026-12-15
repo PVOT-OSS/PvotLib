@@ -192,7 +192,7 @@ public fun PvotShutterButton(
                     Modifier.offset(x = PvotShutterButtonDefaults.LockDistance)
                         .size(24.dp)
                         .clip(CircleShape)
-                        .background(colors.lockColor)
+                        .background(colors.lockColor),
             )
         }
 
@@ -285,7 +285,7 @@ public fun PvotShutterButton(
                                         if (!locked && dragOffset >= lockDistance * 0.9f) {
                                             locked = true
                                             haptics.performHapticFeedback(
-                                                HapticFeedbackType.TextHandleMove
+                                                HapticFeedbackType.TextHandleMove,
                                             )
                                             currentOnHoldLock()
                                         }
@@ -297,7 +297,7 @@ public fun PvotShutterButton(
                             pressed = false
                             dragOffset = 0f
                         }
-                    }
+                    },
         )
 
         Box(
@@ -306,7 +306,7 @@ public fun PvotShutterButton(
                     .scale(scale)
                     .size(coreSize)
                     .clip(RoundedCornerShape(coreRadius))
-                    .background(coreColor.copy(alpha = if (enabled) 1f else 0.5f))
+                    .background(coreColor.copy(alpha = if (enabled) 1f else 0.5f)),
         )
     }
 }

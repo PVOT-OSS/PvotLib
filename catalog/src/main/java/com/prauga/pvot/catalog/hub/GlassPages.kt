@@ -153,9 +153,10 @@ internal fun GlassMaterialsDemo(modifier: Modifier = Modifier) {
                             .copy(
                                 fillColor =
                                     com.prauga.pvot.designsystem.effects.PvotGlassDefaults
-                                        .materialFill(material, MaterialTheme.colorScheme)
+                                        .materialFill(material, MaterialTheme.colorScheme),
                             ),
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(PvotSpacing.S),
+                    contentPadding =
+                        androidx.compose.foundation.layout.PaddingValues(PvotSpacing.S),
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(

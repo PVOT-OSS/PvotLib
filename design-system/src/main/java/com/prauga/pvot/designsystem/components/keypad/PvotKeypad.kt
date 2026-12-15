@@ -263,7 +263,7 @@ private fun KeypadKey(
                             if (key.longPressLabel != null && longPress(key)) {
                                 if (haptics)
                                     hapticFeedback.performHapticFeedback(
-                                        HapticFeedbackType.LongPress
+                                        HapticFeedbackType.LongPress,
                                     )
                             }
                         }

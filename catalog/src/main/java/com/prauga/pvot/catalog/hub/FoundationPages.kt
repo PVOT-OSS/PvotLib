@@ -290,7 +290,7 @@ internal fun ShapeSpacingPage(onBack: () -> Unit) {
                             modifier =
                                 Modifier.size(64.dp)
                                     .clip(shape)
-                                    .background(MaterialTheme.colorScheme.primary)
+                                    .background(MaterialTheme.colorScheme.primary),
                         )
                         Text(
                             text = name,
@@ -312,7 +312,7 @@ internal fun ShapeSpacingPage(onBack: () -> Unit) {
                 modifier =
                     Modifier.size(120.dp)
                         .clip(RoundedCornerShape(radius.dp))
-                        .background(MaterialTheme.colorScheme.tertiary)
+                        .background(MaterialTheme.colorScheme.tertiary),
             )
             OptionSlider(
                 label = "Corner radius",
@@ -345,7 +345,7 @@ internal fun ShapeSpacingPage(onBack: () -> Unit) {
                                 Modifier.width(size * 6)
                                     .height(size.coerceAtLeast(8.dp))
                                     .clip(CircleShape)
-                                    .background(MaterialTheme.colorScheme.secondary)
+                                    .background(MaterialTheme.colorScheme.secondary),
                         )
                         Text(
                             text = "${size.value.toInt()}dp",
@@ -436,7 +436,7 @@ internal fun MotionPage(onBack: () -> Unit) {
                 ) {
                     repeat(5) { index ->
                         PvotSkeleton(
-                            modifier = Modifier.pvotReveal(index).fillMaxWidth().height(16.dp)
+                            modifier = Modifier.pvotReveal(index).fillMaxWidth().height(16.dp),
                         )
                     }
                 }
@@ -477,14 +477,14 @@ private fun DurationBar(name: String, millis: Int, run: Int) {
                     .fillMaxWidth()
                     .height(8.dp)
                     .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                    .background(MaterialTheme.colorScheme.surfaceVariant),
         ) {
             Box(
                 modifier =
                     Modifier.fillMaxWidth(progress.value)
                         .height(8.dp)
                         .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primary)
+                        .background(MaterialTheme.colorScheme.primary),
             )
         }
     }
@@ -536,7 +536,7 @@ private fun SpringTrack(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         androidx.compose.foundation.layout.BoxWithConstraints(
-            modifier = Modifier.padding(top = PvotSpacing.XS).fillMaxWidth()
+            modifier = Modifier.padding(top = PvotSpacing.XS).fillMaxWidth(),
         ) {
             val travel = maxWidth - 32.dp
             val x by
@@ -550,7 +550,7 @@ private fun SpringTrack(
                     Modifier.offset(x = x)
                         .size(32.dp)
                         .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primary)
+                        .background(MaterialTheme.colorScheme.primary),
             )
         }
     }
@@ -644,7 +644,7 @@ internal fun IconsPage(onBack: () -> Unit) {
                             Modifier.width(100.dp)
                                 .clip(RoundedCornerShape(16.dp))
                                 .background(
-                                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                                 )
                                 .clickable { copy(icon.name, "${icon.name} copied") }
                                 .padding(vertical = PvotSpacing.M, horizontal = PvotSpacing.XS),

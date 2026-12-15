@@ -497,7 +497,7 @@ internal fun StatesPage(onBack: () -> Unit) {
                 modifier = Modifier.fillMaxWidth().height(220.dp),
                 transitionSpec = {
                     fadeIn(
-                        tween(PvotDurations.Medium, delayMillis = PvotDurations.Short / 2)
+                        tween(PvotDurations.Medium, delayMillis = PvotDurations.Short / 2),
                     ) togetherWith fadeOut(tween(PvotDurations.Short))
                 },
                 label = "stateContent",
@@ -534,7 +534,7 @@ internal fun StatesPage(onBack: () -> Unit) {
                             ) {
                                 repeat(3) { index ->
                                     GlassPanel(
-                                        modifier = Modifier.fillMaxWidth().pvotReveal(index)
+                                        modifier = Modifier.fillMaxWidth().pvotReveal(index),
                                     ) {
                                         Text(
                                             text = "Item ${index + 1}",
@@ -728,7 +728,7 @@ internal fun OverlaysPage(onBack: () -> Unit) {
                 onClick = {
                     onboardingStep = 0
                     onboarding = true
-                }
+                },
             ) {
                 Text("Start setup")
             }
@@ -901,9 +901,9 @@ private fun PersistentSheetDemo() {
                         listOf(
                             MaterialTheme.colorScheme.primaryContainer,
                             MaterialTheme.colorScheme.tertiaryContainer,
-                        )
-                    )
-                )
+                        ),
+                    ),
+                ),
     ) {
         Text(
             text = "Showing: ${state.currentDetent}",
@@ -1001,7 +1001,7 @@ internal fun InputsPage(onBack: () -> Unit) {
                             painter =
                                 painterResource(
                                     if (showPassword) R.drawable.ic_t_eye_off
-                                    else R.drawable.ic_t_eye
+                                    else R.drawable.ic_t_eye,
                                 ),
                             contentDescription =
                                 if (showPassword) "Hide password" else "Show password",

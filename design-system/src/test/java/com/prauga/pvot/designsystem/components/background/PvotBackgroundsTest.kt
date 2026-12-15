@@ -23,7 +23,7 @@ class PvotBackgroundsTest {
                 startNanos = 0,
                 lastFrameNanos = 0,
                 frameMillis = 66,
-            )
+            ),
         )
     }
 

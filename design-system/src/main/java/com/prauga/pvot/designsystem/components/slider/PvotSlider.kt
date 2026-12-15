@@ -111,7 +111,7 @@ public fun PvotSlider(
                         )
                     setProgress { target ->
                         currentOnChange(
-                            valueRange.fromFraction(valueRange.toFraction(target, steps))
+                            valueRange.fromFraction(valueRange.toFraction(target, steps)),
                         )
                         true
                     }
@@ -156,7 +156,7 @@ public fun PvotSlider(
                         pressed = false
                         currentOnFinished?.invoke()
                     }
-                }
+                },
     ) {
         val alpha = if (enabled) 1f else DisabledAlpha
         Track(colors, alpha, steps, backdrop) { thumbPx, usable ->
@@ -270,8 +270,8 @@ public fun PvotRangeSlider(
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             currentOnChange(
                                 valueRange.fromFraction(next.first)..valueRange.fromFraction(
-                                        next.second
-                                    )
+                                        next.second,
+                                    ),
                             )
                         }
                     }
@@ -300,7 +300,7 @@ public fun PvotRangeSlider(
                         pressedThumb = -1
                         currentOnFinished?.invoke()
                     }
-                }
+                },
     ) {
         val alpha = if (enabled) 1f else DisabledAlpha
         Track(colors, alpha, steps, backdrop) { thumbPx, usable ->
@@ -340,7 +340,7 @@ private fun Track(
                     )
                     active(thumbPx, usable)
                 }
-            }
+            },
     )
 }
 
@@ -373,7 +373,7 @@ private fun BoxScope.Thumb(
                         )
                     } else {
                         Modifier
-                    }
+                    },
                 )
                 .drawBehind {
                     val radius = size.minDimension / 2f
@@ -384,7 +384,7 @@ private fun BoxScope.Thumb(
                     )
                     drawCircle(color.copy(alpha = color.alpha * face), radius)
                 }
-                .then(if (lift > 0f) Modifier.pvotGlassRim(alpha = lift) else Modifier)
+                .then(if (lift > 0f) Modifier.pvotGlassRim(alpha = lift) else Modifier),
     )
 }
 

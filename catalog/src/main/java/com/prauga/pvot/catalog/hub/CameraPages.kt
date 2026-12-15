@@ -245,9 +245,9 @@ private fun Scene(content: @Composable (PvotGlassBackdrop) -> Unit) {
                     .pvotGlassBackdrop(backdrop)
                     .background(
                         Brush.linearGradient(
-                            listOf(Color(0xFF2F5D3A), Color(0xFF8DB255), Color(0xFFE2C35A))
-                        )
-                    )
+                            listOf(Color(0xFF2F5D3A), Color(0xFF8DB255), Color(0xFFE2C35A)),
+                        ),
+                    ),
         )
         content(backdrop)
     }

@@ -113,8 +113,9 @@ public fun PvotControlPanel(
     ) { measurables, constraints ->
         val cellWidth = constraints.maxWidth / columns
         val gap = 3.dp.roundToPx()
-        val placeables =
-            measurables.map { it.measure(Constraints.fixedWidth(cellWidth).copy(minHeight = 0)) }
+        val placeables = measurables.map {
+            it.measure(Constraints.fixedWidth(cellWidth).copy(minHeight = 0))
+        }
         val rows = placeables.chunked(columns)
         val height =
             rows.sumOf { row -> row.maxOf { it.height } } + gap * (rows.size - 1).coerceAtLeast(0)

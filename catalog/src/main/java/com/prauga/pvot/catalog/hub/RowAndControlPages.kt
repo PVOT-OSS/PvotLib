@@ -105,7 +105,7 @@ internal fun ListRowPage(onBack: () -> Unit) {
                                     modifier =
                                         Modifier.clip(PvotShapes.Pill)
                                             .background(MaterialTheme.colorScheme.primary)
-                                            .padding(PvotSpacing.S)
+                                            .padding(PvotSpacing.S),
                                 ) {
                                     Icon(
                                         painter = painterResource(R.drawable.ic_t_check),
@@ -161,7 +161,7 @@ internal fun ListRowPage(onBack: () -> Unit) {
                             modifier =
                                 Modifier.clip(PvotShapes.Pill)
                                     .background(MaterialTheme.colorScheme.error)
-                                    .padding(PvotSpacing.XS)
+                                    .padding(PvotSpacing.XS),
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_t_phone),
@@ -550,7 +550,7 @@ internal fun TopBarPage(onBack: () -> Unit) {
                     Modifier.fillMaxWidth()
                         .height(360.dp)
                         .clip(PvotShapes.Card)
-                        .background(MaterialTheme.colorScheme.background)
+                        .background(MaterialTheme.colorScheme.background),
             ) {
                 PvotTopBar(
                     title = "Call settings",
@@ -714,7 +714,7 @@ internal fun FastScrollerPage(onBack: () -> Unit) {
                     Modifier.fillMaxWidth()
                         .height(360.dp)
                         .clip(PvotShapes.Card)
-                        .background(MaterialTheme.colorScheme.background)
+                        .background(MaterialTheme.colorScheme.background),
             ) {
                 LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
                     items(names) { name ->
@@ -775,7 +775,7 @@ internal fun FabPage(onBack: () -> Unit) {
                     Modifier.fillMaxWidth()
                         .height(320.dp)
                         .clip(PvotShapes.Card)
-                        .background(MaterialTheme.colorScheme.background)
+                        .background(MaterialTheme.colorScheme.background),
             ) {
                 LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
                     items(People + People + People) { name ->

@@ -513,7 +513,9 @@ internal fun ListsPage(onBack: () -> Unit) {
             }
             if (items.isEmpty()) {
                 TextButton(
-                    onClick = { items.addAll(listOf("Alarm", "Timer", "Stopwatch", "World clock")) }
+                    onClick = {
+                        items.addAll(listOf("Alarm", "Timer", "Stopwatch", "World clock"))
+                    },
                 ) {
                     Text("Restore all")
                 }

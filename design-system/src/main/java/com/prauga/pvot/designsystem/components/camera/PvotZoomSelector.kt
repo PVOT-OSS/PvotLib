@@ -289,7 +289,7 @@ public fun PvotZoomDial(
         )
 
         BoxWithConstraints(
-            modifier = Modifier.fillMaxWidth().padding(top = 64.dp, start = 19.dp, end = 19.dp)
+            modifier = Modifier.fillMaxWidth().padding(top = 64.dp, start = 19.dp, end = 19.dp),
         ) {
             val minLog = ln(range.start)
             val span = (ln(range.endInclusive) - minLog).takeIf { it > 0f } ?: 1f

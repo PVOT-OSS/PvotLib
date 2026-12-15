@@ -63,24 +63,23 @@ internal object PvotTokens {
                 |-->
                 |<!-- Generated from design-system by tokensDump. Do not edit. -->
                 |<resources>
-                |
-                """
-                    .trimMargin()
+                |"""
+                    .trimMargin(),
             )
             for ((name, value) in colors) appendLine(
-                """    <color name="pvot_$name">#$value</color>"""
+                """    <color name="pvot_$name">#$value</color>""",
             )
             appendLine()
             for ((name, value) in corners) appendLine(
-                """    <dimen name="pvot_corner_${snake(name)}">${value}dp</dimen>"""
+                """    <dimen name="pvot_corner_${snake(name)}">${value}dp</dimen>""",
             )
             appendLine()
             for ((name, value) in spacing) appendLine(
-                """    <dimen name="pvot_spacing_${snake(name)}">${value}dp</dimen>"""
+                """    <dimen name="pvot_spacing_${snake(name)}">${value}dp</dimen>""",
             )
             appendLine()
             for ((name, value) in durations) appendLine(
-                """    <integer name="pvot_duration_${snake(name)}">$value</integer>"""
+                """    <integer name="pvot_duration_${snake(name)}">$value</integer>""",
             )
             for ((style, parent, variant) in baseThemes) {
                 appendLine()

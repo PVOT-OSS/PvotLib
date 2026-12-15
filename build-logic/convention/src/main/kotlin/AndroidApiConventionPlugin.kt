@@ -21,7 +21,7 @@ class AndroidApiConventionPlugin : Plugin<Project> {
                     inputClassesDirs.from(
                         tasks.named<KotlinCompile>("compileReleaseKotlin").flatMap {
                             it.destinationDirectory
-                        }
+                        },
                     )
                     runtimeClasspath.from(configurations.named("bcv-rt-jvm-cp-resolver"))
                     outputApiFile.set(layout.buildDirectory.file("api/$apiFileName"))
@@ -37,7 +37,7 @@ class AndroidApiConventionPlugin : Plugin<Project> {
                                     ),
                                     "",
                                 )
-                                .trimEnd() + "\n"
+                                .trimEnd() + "\n",
                         )
                     }
                 }

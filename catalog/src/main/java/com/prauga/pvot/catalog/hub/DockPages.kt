@@ -184,7 +184,7 @@ internal fun PvotProgressPage(onBack: () -> Unit) {
                     icon =
                         painterResource(
                             if (playing) R.drawable.ic_t_player_pause
-                            else R.drawable.ic_t_player_play
+                            else R.drawable.ic_t_player_play,
                         ),
                     contentDescription = if (playing) "Pause" else "Play",
                     onClick = { playing = !playing },

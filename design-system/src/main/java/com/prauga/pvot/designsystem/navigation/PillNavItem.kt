@@ -60,11 +60,11 @@ internal fun RowScope.PillNavItem(
                                         )
                                     } else {
                                         tab.badgeCount.toString()
-                                    }
+                                    },
                             )
                         }
                     }
-                }
+                },
             ) {
                 Icon(
                     painter = painterResource(id = iconRes),
@@ -76,7 +76,7 @@ internal fun RowScope.PillNavItem(
                         },
                     modifier =
                         Modifier.size(
-                            if (selected) sizes.expandedIconSize else sizes.collapsedIconSize
+                            if (selected) sizes.expandedIconSize else sizes.collapsedIconSize,
                         ),
                 )
             }

@@ -139,7 +139,10 @@ public fun PvotOnboardingSheet(
                 Modifier.fillMaxWidth()
                     .windowInsetsPadding(WindowInsets.navigationBars)
                     .padding(horizontal = PvotSpacing.L)
-                    .padding(top = if (dismissible) 0.dp else PvotSpacing.L, bottom = PvotSpacing.L)
+                    .padding(
+                        top = if (dismissible) 0.dp else PvotSpacing.L,
+                        bottom = PvotSpacing.L,
+                    ),
         ) {
             Column(
                 modifier =

@@ -82,7 +82,7 @@ public fun PvotEventCard(
             Box(
                 Modifier.width(PvotEventCardDefaults.AccentWidth)
                     .fillMaxHeight()
-                    .background(accent, RoundedCornerShape(topStart = 16.dp, bottomStart = 16.dp))
+                    .background(accent, RoundedCornerShape(topStart = 16.dp, bottomStart = 16.dp)),
             )
             Column(
                 Modifier.weight(1f)

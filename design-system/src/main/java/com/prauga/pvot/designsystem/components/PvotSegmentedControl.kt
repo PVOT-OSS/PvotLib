@@ -208,7 +208,7 @@ public fun PvotSegmentedControl(
                             dragging = false
                         },
                     )
-                }
+                },
     ) {
         val segmentWidth = maxWidth / count
         val inset = PvotSegmentedControlDefaults.IndicatorInset
@@ -220,7 +220,7 @@ public fun PvotSegmentedControl(
                         // Offset, not absoluteOffset: the pill follows the layout direction.
                         .offset { IntOffset((segmentWidth.toPx() * position).roundToInt(), 0) }
                         .padding(inset)
-                        .background(colors.indicatorColor, PvotSegmentedControlDefaults.Shape)
+                        .background(colors.indicatorColor, PvotSegmentedControlDefaults.Shape),
             )
             Row(modifier = Modifier.fillMaxSize().selectableGroup()) {
                 options.forEachIndexed { index, label ->
@@ -283,7 +283,7 @@ public fun PvotSegmentedControl(
                             PvotGlassDefaults.CapsuleRadius,
                             PvotGlassDefaults.lensStyle(lift, PvotGlassDefaults.LabelLensStyle),
                         )
-                        .pvotGlassRim(alpha = lift)
+                        .pvotGlassRim(alpha = lift),
             )
         }
     }

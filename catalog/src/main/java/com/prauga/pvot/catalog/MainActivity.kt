@@ -126,7 +126,7 @@ fun DesignSystemShowcase() {
         background = {
             if (!newUi) {
                 LiveBackground(
-                    modifier = Modifier.fillMaxSize().pvotGlassBackdrop(backgroundBackdrop)
+                    modifier = Modifier.fillMaxSize().pvotGlassBackdrop(backgroundBackdrop),
                 )
             }
         },
@@ -145,7 +145,7 @@ fun DesignSystemShowcase() {
     ) { innerPadding ->
         run {
             CompositionLocalProvider(
-                LocalBackgroundBackdrop provides if (newUi) null else backgroundBackdrop
+                LocalBackgroundBackdrop provides if (newUi) null else backgroundBackdrop,
             ) {
                 val containerModifier =
                     Modifier.fillMaxSize()

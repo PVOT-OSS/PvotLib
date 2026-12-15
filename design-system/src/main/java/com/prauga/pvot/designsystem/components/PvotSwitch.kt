@@ -209,7 +209,7 @@ public fun PvotSwitch(
                                         if (nowOn != wasOn) {
                                             wasOn = nowOn
                                             haptics.performHapticFeedback(
-                                                HapticFeedbackType.ToggleOn
+                                                HapticFeedbackType.ToggleOn,
                                             )
                                         }
                                     },
@@ -222,7 +222,7 @@ public fun PvotSwitch(
                                             if (!moved) {
                                                 haptics.performHapticFeedback(
                                                     if (next) HapticFeedbackType.ToggleOn
-                                                    else HapticFeedbackType.ToggleOff
+                                                    else HapticFeedbackType.ToggleOff,
                                                 )
                                             }
                                             currentOnChange?.invoke(next)
@@ -236,7 +236,7 @@ public fun PvotSwitch(
                             }
                     } else {
                         Modifier
-                    }
+                    },
                 ),
         contentAlignment = Alignment.CenterStart,
     ) {
@@ -244,7 +244,7 @@ public fun PvotSwitch(
             modifier =
                 Modifier.matchParentSize()
                     .pvotGlassBackdrop(backdrop)
-                    .background(track, PvotShapes.Pill)
+                    .background(track, PvotShapes.Pill),
         )
         val thumb = PvotSwitchDefaults.ThumbSize
         val inset = PvotSwitchDefaults.ThumbInset
@@ -272,7 +272,7 @@ public fun PvotSwitch(
                             )
                         } else {
                             Modifier
-                        }
+                        },
                     )
                     .drawBehind {
                         val radius = size.minDimension / 2f
@@ -286,7 +286,7 @@ public fun PvotSwitch(
                             radius,
                         )
                     }
-                    .then(if (lift > 0f) Modifier.pvotGlassRim(alpha = lift) else Modifier)
+                    .then(if (lift > 0f) Modifier.pvotGlassRim(alpha = lift) else Modifier),
         )
     }
 }

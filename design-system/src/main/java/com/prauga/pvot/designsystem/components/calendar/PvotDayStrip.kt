@@ -174,7 +174,7 @@ public fun PvotDayStrip(
                 Box(
                     Modifier.padding(top = PvotSpacing.XS)
                         .size(4.dp)
-                        .background(if (marked(date)) content else Color.Transparent, CircleShape)
+                        .background(if (marked(date)) content else Color.Transparent, CircleShape),
                 )
             }
         }

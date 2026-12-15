@@ -99,8 +99,8 @@ public fun PvotSkeleton(
                                 1f to Color.Transparent,
                                 startX = startX,
                                 endX = startX + bandWidth,
-                            )
+                            ),
                     )
-                }
+                },
     )
 }

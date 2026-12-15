@@ -332,7 +332,7 @@ class PvotNavBarTest {
                         labelRes = R.string.test_tab_stopwatch,
                         contentDescriptionRes = R.string.test_cd_stopwatch,
                         expandedLabelRes = expandedLabel,
-                    )
+                    ),
                 )
 
             PvotAppTheme { PvotNavBar(selectedTab = 0, onTabClick = {}, tabs = dynamicTabs) }
@@ -506,8 +506,8 @@ class PvotNavBarTest {
                         R.drawable.ic_test_home,
                         R.string.test_tab_home,
                         R.string.test_cd_home,
-                    )
-                )
+                    ),
+                ),
             )
 
         composeTestRule.setContent {

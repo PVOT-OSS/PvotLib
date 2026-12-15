@@ -60,14 +60,12 @@ public fun PvotTwoPane(
                 w to w + gapPx
             }
         val secondWidth = (width - secondStart).coerceAtLeast(0)
-        val firstPlaceables =
-            firstMeasurables.map {
-                it.measure(Constraints(maxWidth = firstWidth, maxHeight = height))
-            }
-        val secondPlaceables =
-            secondMeasurables.map {
-                it.measure(Constraints(maxWidth = secondWidth, maxHeight = height))
-            }
+        val firstPlaceables = firstMeasurables.map {
+            it.measure(Constraints(maxWidth = firstWidth, maxHeight = height))
+        }
+        val secondPlaceables = secondMeasurables.map {
+            it.measure(Constraints(maxWidth = secondWidth, maxHeight = height))
+        }
         layout(width, height) {
             firstPlaceables.forEach { it.place(0, 0) }
             secondPlaceables.forEach { it.place(secondStart, 0) }
@@ -103,12 +101,12 @@ public fun PvotTabletopSplit(
         val hingeBottom =
             hinge?.let { (it.bounds.bottom - origin.y).roundToInt().coerceIn(hingeTop, height) }
                 ?: hingeTop
-        val topPlaceables =
-            topMeasurables.map { it.measure(Constraints(maxWidth = width, maxHeight = hingeTop)) }
-        val bottomPlaceables =
-            bottomMeasurables.map {
-                it.measure(Constraints(maxWidth = width, maxHeight = height - hingeBottom))
-            }
+        val topPlaceables = topMeasurables.map {
+            it.measure(Constraints(maxWidth = width, maxHeight = hingeTop))
+        }
+        val bottomPlaceables = bottomMeasurables.map {
+            it.measure(Constraints(maxWidth = width, maxHeight = height - hingeBottom))
+        }
         layout(width, height) {
             topPlaceables.forEach { it.place(0, 0) }
             bottomPlaceables.forEach { it.place(0, hingeBottom) }

@@ -59,8 +59,9 @@ public object PvotProportionBarDefaults {
         PvotProportionBarColors(segmentColors = tonalSteps(base, track), trackColor = track)
 
     /** The [TonalSteps] of [base] toward [track], with any transparency settled over the track. */
-    public fun tonalSteps(base: Color, track: Color): List<Color> =
-        TonalSteps.map { step -> lerp(base, track, step).compositeOver(track) }
+    public fun tonalSteps(base: Color, track: Color): List<Color> = TonalSteps.map { step ->
+        lerp(base, track, step).compositeOver(track)
+    }
 
     /** A dot in a segment's color, for a legend under the bar. */
     @Composable

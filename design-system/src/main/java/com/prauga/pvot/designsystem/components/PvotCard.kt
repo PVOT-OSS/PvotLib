@@ -35,7 +35,7 @@ public object PvotCardDefaults {
     @Composable
     public fun colors(
         containerColor: Color =
-            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = ContainerAlpha)
+            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = ContainerAlpha),
     ): CardColors = CardDefaults.cardColors(containerColor = containerColor)
 
     /** The card's default elevation. */

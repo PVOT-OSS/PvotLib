@@ -276,7 +276,7 @@ public fun PvotTextField(
                         transitionSpec = {
                             (fadeIn(tween(PvotDurations.Medium)) +
                                 slideInVertically(
-                                    tween(PvotDurations.Medium, easing = PvotMotion.Settle)
+                                    tween(PvotDurations.Medium, easing = PvotMotion.Settle),
                                 ) {
                                     -it / 2
                                 }) togetherWith
@@ -289,7 +289,8 @@ public fun PvotTextField(
                             Text(
                                 text = text,
                                 style = MaterialTheme.typography.bodySmall,
-                                color = if (error) colors.errorColor else colors.supportingTextColor,
+                                color =
+                                    if (error) colors.errorColor else colors.supportingTextColor,
                             )
                         }
                     }

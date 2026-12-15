@@ -126,7 +126,7 @@ public fun PvotListGroup(
                             Modifier.padding(horizontal = dividerInset)
                                 .fillMaxWidth()
                                 .height(PvotListGroupDefaults.DividerThickness)
-                                .background(colors.dividerColor)
+                                .background(colors.dividerColor),
                         )
                     }
                     item()

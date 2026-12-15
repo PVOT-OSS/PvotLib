@@ -176,7 +176,7 @@ private fun LegacyBarContainer(
                                 .pvotGlassRim(sizes.cornerRadius, alpha = glassIntensity)
                         } else {
                             Modifier
-                        }
+                        },
                     ),
             shape = barShape,
             color = if (backdrop != null) Color.Transparent else colors.containerColor,
@@ -256,7 +256,7 @@ private fun LegacyPillNavItem(
                 .height(sizes.collapsedItemSize)
                 .clip(if (selected) RoundedCornerShape(sizes.itemCornerRadius) else PvotShapes.Pill)
                 .background(
-                    if (selected) colors.gradient else SolidColor(colors.collapsedChipColor)
+                    if (selected) colors.gradient else SolidColor(colors.collapsedChipColor),
                 )
                 .selectable(
                     selected = selected,
@@ -285,7 +285,7 @@ private fun LegacyPillNavItem(
                 contentDescription = stringResource(id = displayedContentDescriptionRes),
                 modifier =
                     Modifier.size(
-                        if (selected) sizes.expandedIconSize else sizes.collapsedIconSize
+                        if (selected) sizes.expandedIconSize else sizes.collapsedIconSize,
                     ),
                 tint = iconTint,
             )

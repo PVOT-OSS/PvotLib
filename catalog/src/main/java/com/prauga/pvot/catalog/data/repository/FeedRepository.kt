@@ -90,7 +90,7 @@ object FeedRepository {
                                                     summary = entry["summary"] ?: "",
                                                     category = entry["category"],
                                                     author = entry["author"],
-                                                )
+                                                ),
                                             )
                                         }
                                         currentEntry = null

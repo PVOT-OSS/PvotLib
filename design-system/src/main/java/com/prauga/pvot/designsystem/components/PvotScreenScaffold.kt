@@ -110,7 +110,7 @@ public fun PvotScreenScaffold(
         with(density) {
             PaddingValues(
                 top =
-                    pvotScaffoldTopPadding(topBarHeight, topBarFold.foldedHeight, statusBar).toDp()
+                    pvotScaffoldTopPadding(topBarHeight, topBarFold.foldedHeight, statusBar).toDp(),
             )
         }
     val aboveBottomBar = with(density) { bottomBarHeight.toDp() }
@@ -123,7 +123,7 @@ public fun PvotScreenScaffold(
                     // and a backdrop without an opaque background lets the content show through
                     // sharp.
                     .pvotGlassBackdrop(backdrop)
-                    .background(MaterialTheme.colorScheme.background)
+                    .background(MaterialTheme.colorScheme.background),
         ) {
             background()
             CompositionLocalProvider(LocalPvotGlassBackdrop provides null) {
@@ -133,9 +133,9 @@ public fun PvotScreenScaffold(
                     } else {
                         Modifier.fillMaxSize()
                             .windowInsetsPadding(
-                                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
+                                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal),
                             )
-                    }
+                    },
                 ) {
                     content(contentPadding)
                 }
@@ -150,7 +150,7 @@ public fun PvotScreenScaffold(
                         .semantics {
                             isTraversalGroup = true
                             traversalIndex = -1f
-                        }
+                        },
             ) {
                 CompositionLocalProvider(LocalPvotTopBarFold provides topBarFold) { topBar() }
             }
@@ -158,7 +158,7 @@ public fun PvotScreenScaffold(
                 modifier =
                     Modifier.align(Alignment.BottomCenter)
                         .onSizeChanged { bottomBarHeight = it.height }
-                        .semantics { isTraversalGroup = true }
+                        .semantics { isTraversalGroup = true },
             ) {
                 bottomBar()
             }
@@ -167,9 +167,10 @@ public fun PvotScreenScaffold(
                     Modifier.align(Alignment.BottomEnd)
                         .padding(bottom = aboveBottomBar)
                         .then(
-                            if (bottomBarHeight == 0) Modifier.navigationBarsPadding() else Modifier
+                            if (bottomBarHeight == 0) Modifier.navigationBarsPadding()
+                            else Modifier,
                         )
-                        .padding(PvotScreenScaffoldDefaults.FloatingActionMargin)
+                        .padding(PvotScreenScaffoldDefaults.FloatingActionMargin),
             ) {
                 floatingAction()
             }
@@ -178,8 +179,9 @@ public fun PvotScreenScaffold(
                     Modifier.align(Alignment.BottomCenter)
                         .padding(bottom = aboveBottomBar)
                         .then(
-                            if (bottomBarHeight == 0) Modifier.navigationBarsPadding() else Modifier
-                        )
+                            if (bottomBarHeight == 0) Modifier.navigationBarsPadding()
+                            else Modifier,
+                        ),
             ) {
                 snackbarHost()
             }
