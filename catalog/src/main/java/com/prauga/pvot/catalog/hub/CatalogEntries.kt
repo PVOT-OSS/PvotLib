@@ -141,7 +141,7 @@ internal fun catalogEntries(): List<CatalogEntry> =
             group = CatalogGroup.Components,
             summary = "Floating label, focus ring, validation shake, counter and more.",
             icon = R.drawable.ic_t_forms,
-            keywords = "input form textfield password email PvotTextField search",
+            keywords = "input form textfield password email search PvotTextField PvotSearchField",
             page = { InputsPage(it) },
         ),
         CatalogEntry(

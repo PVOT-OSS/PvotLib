@@ -66,6 +66,7 @@ import com.prauga.pvot.designsystem.components.PvotDialogActionStyle
 import com.prauga.pvot.designsystem.components.PvotDialogContent
 import com.prauga.pvot.designsystem.components.PvotOnboardingSheet
 import com.prauga.pvot.designsystem.components.PvotPersistentSheet
+import com.prauga.pvot.designsystem.components.PvotSearchField
 import com.prauga.pvot.designsystem.components.PvotSheetDetent
 import com.prauga.pvot.designsystem.components.PvotSheetItem
 import com.prauga.pvot.designsystem.components.PvotSkeleton
@@ -939,6 +940,7 @@ internal fun InputsPage(onBack: () -> Unit) {
     var showPassword by remember { mutableStateOf(false) }
     var bio by remember { mutableStateOf("") }
     var query by remember { mutableStateOf("") }
+    var glassQuery by remember { mutableStateOf("") }
     var enabled by remember { mutableStateOf(true) }
     val emailInvalid = email.isNotEmpty() && !email.contains("@")
     DetailPage(
@@ -949,7 +951,10 @@ internal fun InputsPage(onBack: () -> Unit) {
         onBack = onBack,
         code =
             "PvotTextField(\n    value = email,\n    onValueChange = { email = it },\n    label = \"Email\",\n" +
-                "    isError = invalid,\n    supportingText = if (invalid) \"Enter a valid email\" else null\n)",
+                "    isError = invalid,\n" +
+                "    supportingText = if (invalid) \"Enter a valid email\" else null\n)\n\n" +
+                "PvotSearchField(\n    query = query,\n    onQueryChange = { query = it },\n" +
+                "    onSearch = ::search\n)",
     ) {
         DemoSection(title = "Basic", caption = "Tap anywhere on the field", framed = false) {
             PvotTextField(
@@ -1047,6 +1052,19 @@ internal fun InputsPage(onBack: () -> Unit) {
                     }
                 },
                 enabled = enabled,
+            )
+        }
+        DemoSection(
+            title = "Glass search field",
+            caption = "PvotSearchField: a glass capsule with a clear button and no focus ring",
+            framed = false,
+        ) {
+            val send = rememberSnackbarSender()
+            PvotSearchField(
+                query = glassQuery,
+                onQueryChange = { glassQuery = it },
+                modifier = Modifier.fillMaxWidth(),
+                onSearch = { send("Searching for \"$glassQuery\"") },
             )
         }
         DemoSection(title = "Read only", framed = false) {
