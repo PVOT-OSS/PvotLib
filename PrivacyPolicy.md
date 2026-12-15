@@ -8,7 +8,8 @@ SPDX-License-Identifier: Apache-2.0
 _Effective 30 October 2026_
 
 What's in Pvot (package `com.prauga.pvot`) is the showcase app for the Pvot design system,
-published by Saalim Quadri for PVOT-OSS. This policy explains what the app does with your data.
+published by Saalim Quadri for PVOT-OSS. This policy explains what the app does with your data. The
+[Terms of Service](TermsOfService.md) cover using the app.
 
 **In short: the app doesn't collect, store on a server, share or sell any personal data. It has
 no accounts, no ads, no analytics and no tracking.**
