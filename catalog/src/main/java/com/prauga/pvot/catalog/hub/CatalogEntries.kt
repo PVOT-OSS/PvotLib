@@ -264,6 +264,15 @@ internal fun catalogEntries(): List<CatalogEntry> =
             page = { FastScrollerPage(it) },
         ),
         CatalogEntry(
+            id = "pull-to-refresh",
+            title = "Pull to refresh",
+            group = CatalogGroup.Components,
+            summary = "Pull a list down to refresh it, with a themed spinner.",
+            icon = R.drawable.ic_t_refresh,
+            keywords = "pull refresh reload swipe down spinner inbox PvotPullToRefreshBox",
+            page = { PullToRefreshPage(it) },
+        ),
+        CatalogEntry(
             id = "settings-rows",
             title = "Settings rows",
             group = CatalogGroup.Components,

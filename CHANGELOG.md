@@ -29,6 +29,7 @@ versions add to it, and patch versions only fix things. `design-system`, `core-u
   Shown on the catalog's Dialogs & sheets page.
 - `design-system`: `PvotPullToRefreshBox`, pull-to-refresh with a themed spinner that can sit
   below a floating top bar.
+  Shown on the catalog's Pull to refresh page.
 - `design-system`: `PvotSearchField`, a search field on a glass capsule (search icon, query, clear
   button) without a focus ring, sized to sit beside a `PvotGlassIconButton`.
   Shown on the catalog's Text fields page.
