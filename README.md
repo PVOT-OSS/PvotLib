@@ -295,6 +295,17 @@ PvotDurationPicker(
 - Smooth wheel scrolling with snap behavior
 - Adapts to light/dark theme automatically
 
+## Checks
+
+Before sending a change, run the checks CI runs (`spotlessApply` fixes formatting):
+
+```sh
+./gradlew spotlessCheck detekt dependencyGuard :quality:konsist:test
+```
+
+A change to a module's release dependencies updates its list with
+`./gradlew :<module>:dependencyGuardBaseline`.
+
 ## Releasing
 
 1. Set `version` in `gradle.properties`, and turn the changelog's "unreleased" heading into that

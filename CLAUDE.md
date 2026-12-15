@@ -117,7 +117,11 @@ rather than hand-styling it in the app.
 ./gradlew :catalog:installDebug      # install on the connected device
 ./gradlew apiDump                    # record public API changes
 ./gradlew build                      # build, test, API check, lint
+./gradlew spotlessCheck detekt dependencyGuard :quality:konsist:test   # what the Quality workflow runs
 ```
+
+`spotlessApply` fixes formatting. A change to a module's release dependencies updates its list with
+`./gradlew :<module>:dependencyGuardBaseline`.
 
 If the wrapper's Gradle distribution cannot be downloaded, a compatible Gradle already in
 `~/.gradle/wrapper/dists` can run the same tasks. Do not edit the wrapper properties to work around it.
