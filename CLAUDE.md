@@ -101,7 +101,7 @@ rather than hand-styling it in the app.
 - The public API is recorded in `design-system/api/design-system.api` and `core-ui/api/core-ui.api`.
   After any public change run `./gradlew apiDump` and tell the user the `.api` diff is part of the
   change. CI fails without it.
-- Layers: `theme` → `effects` → `motion` → `components`, `navigation` → `platform`. A package imports
+- Layers: `theme` → `motion` → `effects` → `navigation` → `components` → `platform`. A package imports
   only from earlier layers. `core-ui` does not depend on `design-system`.
 - Library resources start with `pvot_`. All user-visible text in an app is a string resource.
 - Components take `colors`/`sizes` parameters whose defaults come from a `*Defaults` object; the

@@ -76,3 +76,5 @@ include(":design-system")
 include(":core-ui")
 
 include(":design-system-views")
+
+include(":quality:konsist")

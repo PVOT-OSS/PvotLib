@@ -31,6 +31,7 @@ PvotLib/
 │       │   └── picker/   # PvotClockPicker, PvotDurationPicker
 │       ├── navigation/   # PvotNavBar
 │       └── platform/     # PvotBaseActivity
+├── quality/konsist/  # Tests for PvotLib's code rules (package layers, core-ui independence)
 └── gradle/
     └── libs.versions.toml
 ```

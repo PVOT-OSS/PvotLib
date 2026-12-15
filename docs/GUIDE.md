@@ -43,7 +43,7 @@ core-ui/src/main/java/com/prauga/pvot/coreui/
 └── UiState, PvotLoadingContent, PvotErrorContent, PvotEmptyContent, PvotSectionHeader
 ```
 
-Packages are layered: `theme` → `effects` → `motion` → `components`, `navigation` → `platform`.
+Packages are layered: `theme` → `motion` → `effects` → `navigation` → `components` → `platform`.
 A package only imports from the layers before it; `theme` imports nothing from the library.
 `adaptive` imports nothing from the library either, so any layer may use it.
 `core-ui` doesn't depend on `design-system`.
