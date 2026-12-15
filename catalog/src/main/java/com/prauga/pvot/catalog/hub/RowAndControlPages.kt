@@ -69,8 +69,6 @@ import kotlinx.coroutines.launch
 private val People =
     listOf("Ada Lovelace", "Grace Hopper", "Alan Turing", "Katherine Johnson", "Linus Torvalds")
 
-// ───────────────────────────── List row ─────────────────────────────
-
 @Composable
 internal fun ListRowPage(onBack: () -> Unit) {
     val send = rememberSnackbarSender()
@@ -228,15 +226,12 @@ private fun toggle(list: MutableList<String>, item: String) {
     if (!list.remove(item)) list.add(item)
 }
 
-/** A glass panel holding rows edge to edge, with a little room around them. */
 @Composable
 private fun GlassPanelColumn(content: @Composable () -> Unit) {
     GlassPanel(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(PvotSpacing.XS)) { content() }
     }
 }
-
-// ───────────────────────────── Swipe row ─────────────────────────────
 
 @Composable
 internal fun SwipeRowPage(onBack: () -> Unit) {
@@ -381,8 +376,6 @@ internal fun SwipeRowPage(onBack: () -> Unit) {
     }
 }
 
-// ───────────────────────────── Settings rows ─────────────────────────────
-
 @Composable
 internal fun SettingsRowsPage(onBack: () -> Unit) {
     var vibrate by remember { mutableStateOf(true) }
@@ -456,8 +449,6 @@ internal fun SettingsRowsPage(onBack: () -> Unit) {
     }
 }
 
-// ───────────────────────────── Button ─────────────────────────────
-
 @Composable
 internal fun PvotButtonPage(onBack: () -> Unit) {
     var enabled by remember { mutableStateOf(true) }
@@ -501,8 +492,6 @@ internal fun PvotButtonPage(onBack: () -> Unit) {
         }
     }
 }
-
-// ───────────────────────────── Top bar ─────────────────────────────
 
 @Composable
 internal fun TopBarPage(onBack: () -> Unit) {
@@ -596,8 +585,6 @@ internal fun TopBarPage(onBack: () -> Unit) {
     }
 }
 
-// ───────────────────────────── Segmented control ─────────────────────────────
-
 @Composable
 internal fun SegmentedControlPage(onBack: () -> Unit) {
     var filter by remember { mutableIntStateOf(0) }
@@ -640,8 +627,6 @@ internal fun SegmentedControlPage(onBack: () -> Unit) {
         }
     }
 }
-
-// ───────────────────────────── Fast scroller ─────────────────────────────
 
 private val Directory =
     listOf(
@@ -743,8 +728,6 @@ internal fun FastScrollerPage(onBack: () -> Unit) {
     }
 }
 
-// ───────────────────────────── FAB ─────────────────────────────
-
 @Composable
 internal fun FabPage(onBack: () -> Unit) {
     val send = rememberSnackbarSender()
@@ -802,8 +785,6 @@ internal fun FabPage(onBack: () -> Unit) {
         }
     }
 }
-
-// ───────────────────────────── Snackbar ─────────────────────────────
 
 @Composable
 internal fun SnackbarPage(onBack: () -> Unit) {

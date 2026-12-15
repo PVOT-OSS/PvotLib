@@ -2,10 +2,10 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>CompositionLocalAllowlist:CatalogBlocks.kt:/** Where pages show their "copied" and other brief messages. */ internal val LocalCatalogSnackbar = staticCompositionLocalOf { SnackbarHostState() }</ID>
+    <ID>CompositionLocalAllowlist:CatalogBlocks.kt:internal val LocalCatalogSnackbar = staticCompositionLocalOf { SnackbarHostState() }</ID>
     <ID>CompositionLocalAllowlist:LiveBackground.kt:val LocalBackgroundBackdrop = staticCompositionLocalOf&lt;PvotGlassBackdrop?&gt; { null }</ID>
-    <ID>CompositionLocalAllowlist:NewUi.kt:/** * Whether the redesigned UI is on ("Enable New UI" in Settings). Every redesign change in the * catalog hangs off this, so turning it off shows the UI as it was before. */ internal val LocalNewUi = staticCompositionLocalOf { true }</ID>
     <ID>CompositionLocalAllowlist:NewUi.kt:internal val LocalAppIcons = staticCompositionLocalOf { NewIcons }</ID>
+    <ID>CompositionLocalAllowlist:NewUi.kt:internal val LocalNewUi = staticCompositionLocalOf { true }</ID>
     <ID>CyclomaticComplexMethod:FeedRepository.kt:FeedRepository$suspend fun getFeedEntries: Result&lt;List&lt;FeedEntry&gt;&gt;</ID>
     <ID>LongMethod:AboutScreen.kt:@Composable fun AboutScreen</ID>
     <ID>LongMethod:AdaptivePages.kt:@Composable internal fun AdaptivePage</ID>
@@ -122,13 +122,11 @@
     <ID>MaxLineLength:CatalogEntries.kt:"Round icon buttons, grouped on a glass capsule, and the end pill with its label inside."</ID>
     <ID>MaxLineLength:CatalogEntries.kt:"camera shutter zoom lens dial mode exposure timer PvotShutterButton PvotZoomSelector "</ID>
     <ID>MaxLineLength:CatalogEntries.kt:"date day week agenda event guests PvotDateHeader PvotDayStrip PvotEventCard PvotAvatarStack"</ID>
-    <ID>MaxLineLength:CatalogEntries.kt:"dialog sheet modal persistent snackbar toast alert choice PvotDialog PvotBottomSheet PvotPersistentSheet PvotChoiceSheet"</ID>
     <ID>MaxLineLength:CatalogEntries.kt:"list item row contact avatar photo ring letter tile PvotListRow PvotLetterTile PvotAvatar"</ID>
     <ID>MaxLineLength:CatalogEntries.kt:"progress bar ring circle seek proportion share legend PvotLinearProgress PvotProgressRing PvotProportionBar"</ID>
     <ID>MaxLineLength:CatalogEntries.kt:"time clock duration wheel dialog PvotClockPicker PvotDurationPicker PvotTimePickerDialog"</ID>
     <ID>MaxLineLength:ComponentPages.kt:" PvotDialogAction(\"Delete\", onClick = ::delete, style = PvotDialogActionStyle.Destructive)\n"</ID>
     <ID>MaxLineLength:ComponentPages.kt:" is UiState.Error -&gt; PvotErrorContent(title, s.message, onRetry)\n is UiState.Success -&gt; Content(s.data)\n}"</ID>
-    <ID>MaxLineLength:ComponentPages.kt:" isError = invalid,\n supportingText = if (invalid) \"Enter a valid email\" else null\n)"</ID>
     <ID>MaxLineLength:ComponentPages.kt:" title = \"Delete this item?\",\n message = \"You can't undo this.\",\n destructive = true,\n"</ID>
     <ID>MaxLineLength:ComponentPages.kt:"Cards can grow to show more. Keep the motion short and let the neighbours "</ID>
     <ID>MaxLineLength:ComponentPages.kt:"Modifier.pvotGlassSurface is the recipe every glass control uses: press, shadow, edge, glass, rim, click"</ID>
@@ -199,7 +197,7 @@
     <ID>TopLevelPropertyNaming:CatalogScreen.kt:private const val RevealSampleCount = 4</ID>
     <ID>TopLevelPropertyNaming:HomeScreen.kt:private const val SkeletonCount = 4</ID>
     <ID>TopLevelPropertyNaming:LiveBackground.kt:private const val BackgroundLoopMillis = 30_000</ID>
-    <ID>TopLevelPropertyNaming:MainActivity.kt:/** Pixels of scroll in one event before the nav bar reacts, so a jitter doesn't flip it. */ private const val ScrollThreshold = 4f</ID>
+    <ID>TopLevelPropertyNaming:MainActivity.kt:// Pixels of scroll in one event before the nav bar reacts, so a jitter doesn't flip it. private const val ScrollThreshold = 4f</ID>
     <ID>TopLevelPropertyNaming:MaterialPages.kt:private const val MaterialNote = "Material 3, styled by PvotAppTheme. A Pvot version is on the roadmap."</ID>
     <ID>WildcardImport:ExampleUnitTest.kt:import org.junit.Assert.*</ID>
   </CurrentIssues>

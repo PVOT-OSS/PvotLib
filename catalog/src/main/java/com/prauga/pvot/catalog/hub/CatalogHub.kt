@@ -63,7 +63,6 @@ import com.prauga.pvot.designsystem.motion.pvotReveal
 import com.prauga.pvot.designsystem.navigation.LocalPvotNavBarSizes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
-/** One page of the catalog: what it is called, where it is listed and how it draws itself. */
 internal class CatalogEntry(
     val id: String,
     val title: String,
@@ -80,11 +79,6 @@ internal enum class CatalogGroup(val title: String) {
     Material("Material elements"),
 }
 
-/**
- * The design catalog: a searchable index of every foundation and component, and a page for each.
- * Opening a page slides it in over the index, the index keeps its scroll position, and system back
- * returns to it.
- */
 @Composable
 internal fun CatalogHub(modifier: Modifier = Modifier) {
     val entries = remember { catalogEntries() }
@@ -132,7 +126,6 @@ internal fun CatalogHub(modifier: Modifier = Modifier) {
     }
 }
 
-/** Forward pushes the page in from the right while the index drifts left; back reverses it. */
 private fun pageTransition(forward: Boolean): ContentTransform {
     val slide = tween<IntOffset>(PvotDurations.Long, easing = PvotMotion.Settle)
     val fadeIn = fadeIn(tween(PvotDurations.Long, easing = PvotMotion.Settle))

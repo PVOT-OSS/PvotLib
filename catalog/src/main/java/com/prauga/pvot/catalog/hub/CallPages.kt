@@ -50,8 +50,6 @@ import com.prauga.pvot.designsystem.effects.rememberPvotGlassBackdrop
 import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
-// ───────────────────────────── Call controls ─────────────────────────────
-
 @Composable
 internal fun CallControlsPage(onBack: () -> Unit) {
     val send = rememberSnackbarSender()
@@ -164,7 +162,6 @@ internal fun CallControlsPage(onBack: () -> Unit) {
     }
 }
 
-/** A frame over a blurred stand-in photo, the way the call screen draws a caller's photo. */
 @Composable
 private fun PhotoFrame(
     content: @Composable (com.prauga.pvot.designsystem.effects.PvotGlassBackdrop) -> Unit,
@@ -180,7 +177,6 @@ private fun PhotoFrame(
     }
 }
 
-/** A warm stand-in for a caller's photo: a few soft discs of color. */
 private fun callerPhoto(): Bitmap {
     val size = 96
     val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
@@ -194,8 +190,6 @@ private fun callerPhoto(): Bitmap {
         }
     return bitmap
 }
-
-// ───────────────────────────── Keypad ─────────────────────────────
 
 @Composable
 internal fun KeypadPage(onBack: () -> Unit) {
@@ -252,8 +246,6 @@ internal fun KeypadPage(onBack: () -> Unit) {
         }
     }
 }
-
-// ───────────────────────────── Slide to act ─────────────────────────────
 
 @Composable
 internal fun SlideToActPage(onBack: () -> Unit) {

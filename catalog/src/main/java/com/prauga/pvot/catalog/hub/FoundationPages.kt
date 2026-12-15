@@ -63,8 +63,6 @@ import com.prauga.pvot.designsystem.theme.PvotLightColorScheme
 import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
-// ───────────────────────────── Colors ─────────────────────────────
-
 private enum class SchemeMode(val label: String) {
     System("Current"),
     Light("Light"),
@@ -189,8 +187,6 @@ private fun SwatchTile(swatch: Swatch, onClick: () -> Unit, modifier: Modifier =
     }
 }
 
-// ───────────────────────────── Typography ─────────────────────────────
-
 @Composable
 internal fun TypographyPage(onBack: () -> Unit) {
     var sample by remember { mutableStateOf("Pvot makes apps feel crafted") }
@@ -257,8 +253,6 @@ internal fun TypographyPage(onBack: () -> Unit) {
         }
     }
 }
-
-// ───────────────────────────── Shape & spacing ─────────────────────────────
 
 @Composable
 internal fun ShapeSpacingPage(onBack: () -> Unit) {
@@ -358,8 +352,6 @@ internal fun ShapeSpacingPage(onBack: () -> Unit) {
         }
     }
 }
-
-// ───────────────────────────── Motion ─────────────────────────────
 
 @Composable
 internal fun MotionPage(onBack: () -> Unit) {
@@ -565,8 +557,6 @@ private fun SpringTrack(
         }
     }
 }
-
-// ───────────────────────────── Icons ─────────────────────────────
 
 private class IconEntry(val name: String, @DrawableRes val res: Int)
 

@@ -92,9 +92,6 @@ internal fun BackgroundsPage(onBack: () -> Unit) {
     }
 }
 
-/**
- * A clipped frame with a glass card over [background], so each background is seen through glass.
- */
 @Composable
 private fun BackgroundFrame(background: @Composable (Modifier) -> Unit) {
     val backdrop = rememberPvotGlassBackdrop()
@@ -115,7 +112,6 @@ private fun BackgroundFrame(background: @Composable (Modifier) -> Unit) {
     }
 }
 
-/** A small stand-in photo: four blocks of color, so the blur and the scrim show. */
 private fun samplePhoto(): Bitmap {
     val size = 96
     val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
@@ -132,7 +128,6 @@ private fun samplePhoto(): Bitmap {
     return bitmap
 }
 
-/** The three materials side by side over a live background, each with body text on it. */
 @Composable
 internal fun GlassMaterialsDemo(modifier: Modifier = Modifier) {
     val backdrop = rememberPvotGlassBackdrop()
@@ -176,7 +171,6 @@ internal fun GlassMaterialsDemo(modifier: Modifier = Modifier) {
     }
 }
 
-/** A glass chip built from the public recipe alone. */
 @Composable
 internal fun BuildYourOwnGlassDemo(modifier: Modifier = Modifier) {
     val backdrop = rememberPvotGlassBackdrop()

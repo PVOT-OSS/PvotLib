@@ -44,8 +44,7 @@ fun GlassPanel(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     if (LocalBackgroundBackdrop.current == null) {
-        // Glass shows what is behind it; with a plain background there is nothing to show, so
-        // these are plain cards, as before the redesign.
+        // Glass shows what is behind it; over a plain background there is nothing to show.
         PvotCard(modifier = modifier.fillMaxWidth(), onClick = onClick, content = content)
         return
     }
@@ -68,7 +67,6 @@ fun GlassPanel(
 @Composable
 fun LiveBackground(modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
-    // The old UI keeps the old brand gradient; the new one the vivid one.
     val newUi = LocalNewUi.current
     val blobs =
         listOf(

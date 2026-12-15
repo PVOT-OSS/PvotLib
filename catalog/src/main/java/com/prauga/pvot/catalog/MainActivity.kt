@@ -72,14 +72,13 @@ class MainActivity : PvotBaseActivity() {
     }
 }
 
-/** Pixels of scroll in one event before the nav bar reacts, so a jitter doesn't flip it. */
+// Pixels of scroll in one event before the nav bar reacts, so a jitter doesn't flip it.
 private const val ScrollThreshold = 4f
 
 @Composable
 fun DesignSystemShowcase() {
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     var navCompact by rememberSaveable { mutableStateOf(false) }
-    // Swiping up through a list shrinks the nav bar out of the way; swiping back down restores it.
     val scrollConnection = remember {
         object : NestedScrollConnection {
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
@@ -89,9 +88,6 @@ fun DesignSystemShowcase() {
             }
         }
     }
-    // The old UI is the glass demo as it was: a live background behind glass cards and a glass
-    // bar. The new UI keeps the glass bar and cards over the plain background the app has always
-    // had.
     val newUi = LocalNewUi.current
     val backgroundBackdrop = rememberPvotGlassBackdrop()
 
@@ -120,7 +116,6 @@ fun DesignSystemShowcase() {
             ),
         )
 
-    // The scaffold holds the backdrop, the opaque background and the glass nav bar over it.
     PvotScreenScaffold(
         modifier = Modifier.fillMaxSize(),
         background = {

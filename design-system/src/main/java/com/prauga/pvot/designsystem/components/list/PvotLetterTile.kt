@@ -126,5 +126,4 @@ private fun initialOf(name: String): String? {
     return null
 }
 
-/** The letter fills a little under half the tile, whatever its size. */
 private const val LetterFraction: Float = 0.45f

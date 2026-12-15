@@ -313,5 +313,4 @@ private fun KeypadKey(
     }
 }
 
-/** Opacity of the onSurface fill under a held key. */
 private const val PressedFillAlpha = 0.08f

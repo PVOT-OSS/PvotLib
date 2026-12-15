@@ -47,14 +47,11 @@ import com.prauga.pvot.designsystem.components.slider.PvotSlider
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 import kotlinx.coroutines.launch
 
-/** Where pages show their "copied" and other brief messages. */
 internal val LocalCatalogSnackbar = staticCompositionLocalOf { SnackbarHostState() }
 
-/** The vertical rhythm of every page: sections sit [SectionGap] apart, items inside [ItemGap]. */
 internal val SectionGap = 28.dp
 internal val ItemGap = PvotSpacing.M
 
-/** Copies [text] to the clipboard, ticks the haptics and says [message] in a snackbar. */
 @Composable
 internal fun rememberCopier(): (text: String, message: String) -> Unit {
     val context = LocalContext.current
@@ -72,7 +69,6 @@ internal fun rememberCopier(): (text: String, message: String) -> Unit {
     }
 }
 
-/** A snackbar message without copying anything. */
 @Composable
 internal fun rememberSnackbarSender(): (String) -> Unit {
     val snackbar = LocalCatalogSnackbar.current
@@ -85,11 +81,6 @@ internal fun rememberSnackbarSender(): (String) -> Unit {
     }
 }
 
-/**
- * The frame of every detail page: a back button and title, a summary, the page's sections and an
- * optional code sample. The page scrolls inside [PvotScreen], so it clears the nav bar and drives
- * its compact mode.
- */
 @Composable
 internal fun DetailPage(
     title: String,
@@ -142,10 +133,6 @@ internal fun DetailPage(
     }
 }
 
-/**
- * A titled group on a page. With [framed] the content sits in a card, centered, which is what a
- * live demo wants; without it the content lays out in the page's width.
- */
 @Composable
 internal fun DemoSection(
     title: String,
@@ -190,7 +177,6 @@ internal fun DemoSection(
     }
 }
 
-/** A code sample the user can select or copy in one tap. */
 @Composable
 internal fun CodeBlock(code: String, modifier: Modifier = Modifier) {
     val copy = rememberCopier()
@@ -223,7 +209,6 @@ internal fun CodeBlock(code: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** A labelled switch row that toggles the whole row. */
 @Composable
 internal fun OptionSwitch(
     label: String,
@@ -243,7 +228,6 @@ internal fun OptionSwitch(
     }
 }
 
-/** A labelled slider with its current value on the right. */
 @Composable
 internal fun OptionSlider(
     label: String,
@@ -271,7 +255,6 @@ internal fun OptionSlider(
     }
 }
 
-/** A row of mutually exclusive choices, scrolling sideways when they don't fit. */
 @Composable
 internal fun <T> ChoiceChips(
     options: List<T>,
@@ -295,7 +278,6 @@ internal fun <T> ChoiceChips(
     }
 }
 
-/** A tinted circle holding an icon, the catalog's leading visual. */
 @Composable
 internal fun IconBadge(@DrawableRes icon: Int, modifier: Modifier = Modifier, size: Int = 44) {
     androidx.compose.foundation.layout.Box(

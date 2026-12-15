@@ -13,7 +13,7 @@ SPDX-FileCopyrightText = "2026 Saalim Quadri <danascape@gmail.com>"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
-path = ["assets/*.png", "catalog/src/main/res/mipmap-*/*.webp", "core-ui/api/core-ui.api", "design-system/api/design-system.api", "gradle/gradle-daemon-jvm.properties"]
+path = ["catalog/src/main/res/mipmap-*/*.webp", "core-ui/api/core-ui.api", "design-system/api/design-system.api", "gradle/gradle-daemon-jvm.properties"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Saalim Quadri <danascape@gmail.com>"
 SPDX-License-Identifier = "Apache-2.0"

@@ -95,7 +95,6 @@ private class LegacyNavColors(
 private val LegacySizes = LegacyNavSizes()
 private val LegacyColors = LegacyNavColors()
 
-/** The pre-redesign nav bar, with the same tab-list API as `PvotNavBar`. */
 @Composable
 internal fun LegacyNavBar(
     selectedTab: Int,
@@ -105,7 +104,6 @@ internal fun LegacyNavBar(
     backdrop: PvotGlassBackdrop? = null,
 ) {
     val onSurface = MaterialTheme.colorScheme.onSurface
-    // As a glass bar: no fill of its own, no chips behind unselected items.
     val colors =
         if (backdrop != null) {
             LegacyNavColors(

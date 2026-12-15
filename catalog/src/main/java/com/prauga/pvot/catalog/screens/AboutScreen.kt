@@ -104,7 +104,6 @@ fun AboutScreen(label: String, modifier: Modifier = Modifier) {
             )
         }
 
-        // App Info Section
         item {
             GlassPanel(modifier = Modifier.fillMaxWidth()) {
                 Column(
@@ -133,7 +132,6 @@ fun AboutScreen(label: String, modifier: Modifier = Modifier) {
             }
         }
 
-        // Team Section
         item {
             PvotSectionHeader(
                 modifier = Modifier.fillMaxWidth(),
@@ -159,7 +157,6 @@ fun AboutScreen(label: String, modifier: Modifier = Modifier) {
             }
         }
 
-        // Project Links Section
         item {
             PvotSectionHeader(
                 modifier = Modifier.fillMaxWidth(),
@@ -195,7 +192,6 @@ fun AboutScreen(label: String, modifier: Modifier = Modifier) {
             }
         }
 
-        // Settings Section
         item {
             PvotSectionHeader(
                 modifier = Modifier.fillMaxWidth(),
@@ -323,7 +319,6 @@ fun AboutScreen(label: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** The name of each stop of the glass slider, from the cheapest to the full effect. */
 private fun glassLabel(intensity: Float): String =
     when {
         intensity <= PvotGlassDefaults.SolidIntensity -> "Solid"

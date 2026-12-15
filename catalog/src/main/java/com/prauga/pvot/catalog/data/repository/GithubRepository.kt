@@ -22,16 +22,10 @@ import java.util.Date
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
 
-/** A GitHub request that failed, with a message that is fit to show the user. */
 class GithubException(message: String) : Exception(message)
 
-/**
- * Reads GitHub's public API, which allows only 60 requests an hour per IP address without a token.
- * To stay well under that, every response is cached on the device: a cached answer is reused for
- * [CacheTtlMillis] without asking GitHub, then revalidated with its ETag (a 304 does not count
- * against the limit), and an expired answer is still served when GitHub can't be reached or has run
- * out of requests.
- */
+// Unauthenticated GitHub allows 60 requests an hour per IP, so responses are cached on the device,
+// revalidated with their ETag (a 304 is free) and served stale when GitHub can't be reached.
 object GithubRepository {
     private const val PREFS_NAME = "github_cache"
     private const val CacheTtlMillis = 10 * 60 * 1000L

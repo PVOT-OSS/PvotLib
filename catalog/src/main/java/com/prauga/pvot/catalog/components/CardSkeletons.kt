@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.designsystem.components.PvotSkeleton
 
-/** Stands in for a [FeedCard] while the feed loads. */
 @Composable
 fun FeedCardSkeleton(modifier: Modifier = Modifier) {
     GlassPanel(modifier = modifier.fillMaxWidth()) {
@@ -42,7 +41,6 @@ fun FeedCardSkeleton(modifier: Modifier = Modifier) {
     }
 }
 
-/** Stands in for an [AppCard] while the repository list loads. */
 @Composable
 fun AppCardSkeleton(modifier: Modifier = Modifier) {
     GlassPanel(modifier = modifier.fillMaxWidth()) {
@@ -69,7 +67,6 @@ fun AppCardSkeleton(modifier: Modifier = Modifier) {
     }
 }
 
-/** Stands in for a [DeveloperCard] while the team profiles load. */
 @Composable
 fun DeveloperCardSkeleton(modifier: Modifier = Modifier) {
     GlassPanel(modifier = modifier.fillMaxWidth()) {

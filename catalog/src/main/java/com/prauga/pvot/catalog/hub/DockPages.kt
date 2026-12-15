@@ -50,8 +50,6 @@ import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 import com.prauga.pvot.designsystem.theme.PvotTheme
 
-// ───────────────────────────── Tab row ─────────────────────────────
-
 @Composable
 internal fun TabRowPage(onBack: () -> Unit) {
     var filter by remember { mutableIntStateOf(0) }
@@ -79,8 +77,6 @@ internal fun TabRowPage(onBack: () -> Unit) {
         }
     }
 }
-
-// ───────────────────────────── List group ─────────────────────────────
 
 @Composable
 internal fun ListGroupPage(onBack: () -> Unit) {
@@ -142,8 +138,6 @@ private fun GroupRow(title: String, icon: Int, onClick: () -> Unit) {
         chevron = PvotRowChevron.Arrow,
     )
 }
-
-// ───────────────────────────── Progress ─────────────────────────────
 
 @Composable
 internal fun PvotProgressPage(onBack: () -> Unit) {
@@ -231,8 +225,6 @@ internal fun PvotProgressPage(onBack: () -> Unit) {
         }
     }
 }
-
-// ───────────────────────────── Icon buttons and capsule ─────────────────────────────
 
 @Composable
 internal fun CapsulePage(onBack: () -> Unit) {

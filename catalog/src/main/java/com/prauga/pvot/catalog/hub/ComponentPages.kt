@@ -97,8 +97,6 @@ import java.util.Locale
 import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.launch
 
-// ───────────────────────────── Navigation bar ─────────────────────────────
-
 private val NavTabs =
     listOf(
         PvotTabItem(R.drawable.ic_home, R.string.tab_home, R.string.cd_home),
@@ -157,8 +155,6 @@ internal fun NavBarPage(onBack: () -> Unit) {
 }
 
 private fun stringTab(index: Int) = listOf("Home", "Apps", "Catalog", "About")[index]
-
-// ───────────────────────────── Cards ─────────────────────────────
 
 @Composable
 internal fun CardsPage(onBack: () -> Unit) {
@@ -351,8 +347,6 @@ private fun OnboardingDemo(
     }
 }
 
-// ───────────────────────────── Skeleton ─────────────────────────────
-
 @Composable
 internal fun SkeletonPage(onBack: () -> Unit) {
     var loading by remember { mutableStateOf(true) }
@@ -418,8 +412,6 @@ internal fun SkeletonPage(onBack: () -> Unit) {
     }
 }
 
-// ───────────────────────────── Pickers ─────────────────────────────
-
 @Composable
 internal fun PickersPage(onBack: () -> Unit) {
     var time by remember { mutableStateOf(LocalTime.of(7, 30)) }
@@ -473,8 +465,6 @@ internal fun PickersPage(onBack: () -> Unit) {
         },
     )
 }
-
-// ───────────────────────────── State content ─────────────────────────────
 
 private enum class DemoState(val label: String) {
     Loading("Loading"),
@@ -565,8 +555,6 @@ internal fun StatesPage(onBack: () -> Unit) {
     }
 }
 
-// ───────────────────────────── Slider ─────────────────────────────
-
 @Composable
 internal fun SliderPage(onBack: () -> Unit) {
     var volume by remember { mutableFloatStateOf(0.4f) }
@@ -641,8 +629,6 @@ internal fun SliderPage(onBack: () -> Unit) {
         }
     }
 }
-
-// ───────────────────────────── Dialogs & sheets ─────────────────────────────
 
 @Composable
 internal fun OverlaysPage(onBack: () -> Unit) {
@@ -1021,8 +1007,6 @@ private fun PersistentSheetDemo() {
     }
 }
 
-// ───────────────────────────── Text fields ─────────────────────────────
-
 @Composable
 internal fun InputsPage(onBack: () -> Unit) {
     var name by remember { mutableStateOf("") }
@@ -1171,8 +1155,6 @@ internal fun InputsPage(onBack: () -> Unit) {
         }
     }
 }
-
-// ───────────────────────────── Glass ─────────────────────────────
 
 @Composable
 internal fun GlassPage(onBack: () -> Unit) {

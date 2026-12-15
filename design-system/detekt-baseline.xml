@@ -129,8 +129,8 @@
     <ID>TopLevelPropertyNaming:PhotoBlur.kt:private const val BlurPasses = 3</ID>
     <ID>TopLevelPropertyNaming:PillNavItem.kt:private const val MaxBadgeCount = 999</ID>
     <ID>TopLevelPropertyNaming:PvotDialog.kt:private const val EnterScale: Float = 0.88f</ID>
-    <ID>TopLevelPropertyNaming:PvotKeypad.kt:/** Opacity of the onSurface fill under a held key. */ private const val PressedFillAlpha = 0.08f</ID>
-    <ID>TopLevelPropertyNaming:PvotLetterTile.kt:/** The letter fills a little under half the tile, whatever its size. */ private const val LetterFraction: Float = 0.45f</ID>
+    <ID>TopLevelPropertyNaming:PvotKeypad.kt:private const val PressedFillAlpha = 0.08f</ID>
+    <ID>TopLevelPropertyNaming:PvotLetterTile.kt:private const val LetterFraction: Float = 0.45f</ID>
     <ID>TopLevelPropertyNaming:PvotProgressRing.kt:private const val FullCircle = 360f</ID>
     <ID>TopLevelPropertyNaming:PvotProgressRing.kt:private const val StartAngle = -90f</ID>
     <ID>TopLevelPropertyNaming:PvotSlideToAct.kt:/** How far the idle puck rises, in dp. */ private const val NudgeRise = 14f</ID>

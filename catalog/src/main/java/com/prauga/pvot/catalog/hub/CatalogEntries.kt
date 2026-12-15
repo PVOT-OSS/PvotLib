@@ -5,10 +5,8 @@ package com.prauga.pvot.catalog.hub
 
 import com.prauga.pvot.catalog.R
 
-/** Every page of the catalog, in the order the index lists them. */
 internal fun catalogEntries(): List<CatalogEntry> =
     listOf(
-        // Foundations
         CatalogEntry(
             id = "color",
             title = "Color",
@@ -77,7 +75,6 @@ internal fun catalogEntries(): List<CatalogEntry> =
             keywords = "tabler glyph symbol",
             page = { IconsPage(it) },
         ),
-        // Pvot components
         CatalogEntry(
             id = "nav-bar",
             title = "Navigation bar",
@@ -373,7 +370,6 @@ internal fun catalogEntries(): List<CatalogEntry> =
             keywords = "uistate loading empty error retry header coreui",
             page = { StatesPage(it) },
         ),
-        // Material elements
         CatalogEntry(
             id = "buttons",
             title = "Buttons",

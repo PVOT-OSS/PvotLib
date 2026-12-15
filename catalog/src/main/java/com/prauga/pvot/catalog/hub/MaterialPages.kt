@@ -92,8 +92,6 @@ import kotlinx.coroutines.launch
 private const val MaterialNote =
     "Material 3, styled by PvotAppTheme. A Pvot version is on the roadmap."
 
-// ───────────────────────────── Buttons ─────────────────────────────
-
 @Composable
 internal fun ButtonsPage(onBack: () -> Unit) {
     var enabled by remember { mutableStateOf(true) }
@@ -187,8 +185,6 @@ internal fun ButtonsPage(onBack: () -> Unit) {
     }
 }
 
-// ───────────────────────────── Selection controls ─────────────────────────────
-
 @Composable
 internal fun SelectionPage(onBack: () -> Unit) {
     var wifi by remember { mutableStateOf(true) }
@@ -261,8 +257,6 @@ internal fun SelectionPage(onBack: () -> Unit) {
         }
     }
 }
-
-// ───────────────────────────── Chips ─────────────────────────────
 
 @Composable
 internal fun ChipsPage(onBack: () -> Unit) {
@@ -359,8 +353,6 @@ internal fun ChipsPage(onBack: () -> Unit) {
     }
 }
 
-// ───────────────────────────── Progress ─────────────────────────────
-
 @Composable
 internal fun ProgressPage(onBack: () -> Unit) {
     var progress by remember { mutableFloatStateOf(0.35f) }
@@ -405,8 +397,6 @@ internal fun ProgressPage(onBack: () -> Unit) {
         }
     }
 }
-
-// ───────────────────────────── Lists ─────────────────────────────
 
 @Composable
 internal fun ListsPage(onBack: () -> Unit) {
@@ -472,7 +462,6 @@ internal fun ListsPage(onBack: () -> Unit) {
                         state = state,
                         modifier = Modifier.animateContentSize(),
                         backgroundContent = {
-                            // Only while swiping: the card in front is translucent.
                             if (state.dismissDirection != SwipeToDismissBoxValue.Settled)
                                 Box(
                                     modifier =
@@ -523,8 +512,6 @@ internal fun ListsPage(onBack: () -> Unit) {
         }
     }
 }
-
-// ───────────────────────────── Tabs & segmented ─────────────────────────────
 
 @Composable
 internal fun TabsPage(onBack: () -> Unit) {

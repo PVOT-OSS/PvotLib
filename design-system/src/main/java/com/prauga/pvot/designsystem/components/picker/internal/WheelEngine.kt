@@ -55,12 +55,10 @@ private val DefaultItemHeight = 40.dp
 private val DefaultVisibleItems = 5
 private val DefaultWheelWidth = 110.dp
 
-// wheel effect constants
 private const val MAX_ROTATION_DEGREES = 60f
 private const val MIN_SCALE = 0.7f
 private const val MIN_ALPHA = 0.3f
 
-/** Wheel engine that handles scrolling, snapping, and rendering with 3D cylindrical effect. */
 @Composable
 internal fun WheelEngine(
     config: WheelConfig,
@@ -158,7 +156,6 @@ internal fun WheelEngine(
             }
         }
 
-        // Selection indicator
         Box(
             modifier =
                 Modifier.align(Alignment.Center)
@@ -170,8 +167,6 @@ internal fun WheelEngine(
 }
 
 /**
- * A single wheel row.
- *
  * [normalizedDistance] is read in the draw phase, so scrolling re-runs the layer block rather than
  * recomposing every visible row.
  */
@@ -207,7 +202,6 @@ private fun WheelItem(
     }
 }
 
-/** Composable that renders multiple wheels in a row. */
 @Composable
 internal fun MultiWheelEngine(
     configs: List<WheelConfig>,

@@ -305,7 +305,6 @@ internal fun PvotRowLayout(
     }
 }
 
-/** The tinted circle that holds the icon of a settings row. */
 @Composable
 internal fun PvotRowIcon(
     colors: PvotListRowColors,

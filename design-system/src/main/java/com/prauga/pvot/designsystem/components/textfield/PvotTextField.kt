@@ -148,7 +148,6 @@ public fun PvotTextField(
             label = "pvotFieldLabelColor",
         )
 
-    // A short sideways shake the moment the value turns invalid.
     val shake = remember { Animatable(0f) }
     LaunchedEffect(isError) {
         if (isError) {

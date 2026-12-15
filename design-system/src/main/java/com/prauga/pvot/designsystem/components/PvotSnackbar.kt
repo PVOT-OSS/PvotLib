@@ -160,7 +160,6 @@ public fun PvotSnackbar(
     }
 }
 
-/** A 48dp tall, pill-clipped tap target with press feedback, for the snackbar's controls. */
 @Composable
 private fun SnackbarButton(onClick: () -> Unit, content: @Composable () -> Unit) {
     val interactionSource = remember { MutableInteractionSource() }

@@ -14,10 +14,8 @@ object Constants {
     fun githubSocialPreviewUrl(owner: String, repo: String) =
         "$GITHUB_OPENGRAPH_BASE_URL/$owner/$repo"
 
-    // Project Links
     const val GITHUB_REPO_URL = "https://github.com/PVOT-OSS/PvotLib"
     const val GITHUB_ORG_URL = "https://github.com/PVOT-OSS"
     const val WEBSITE_URL = "https://squadri.me"
-    // Feed
     const val FEED_URL = "$WEBSITE_URL/feed.xml"
 }

@@ -15,13 +15,8 @@ import com.prauga.pvot.designsystem.navigation.PvotNavBar
 import com.prauga.pvot.designsystem.navigation.PvotTabItem
 import com.prauga.pvot.designsystem.theme.PvotThemeDefaults
 
-/**
- * Whether the redesigned UI is on ("Enable New UI" in Settings). Every redesign change in the
- * catalog hangs off this, so turning it off shows the UI as it was before.
- */
 internal val LocalNewUi = staticCompositionLocalOf { true }
 
-/** The catalog's icons; the new UI uses Tabler Icons, the old one the Material set. */
 internal class AppIcons(
     @DrawableRes val home: Int,
     @DrawableRes val apps: Int,
@@ -56,7 +51,6 @@ internal val LegacyIcons =
 
 internal val LocalAppIcons = staticCompositionLocalOf { NewIcons }
 
-/** The color scheme for the chosen UI: the library palette, or the old one. */
 @Composable
 internal fun catalogColorScheme(newUi: Boolean, dynamicColor: Boolean): ColorScheme {
     val darkTheme = isSystemInDarkTheme()
@@ -68,7 +62,6 @@ internal fun catalogColorScheme(newUi: Boolean, dynamicColor: Boolean): ColorSch
     }
 }
 
-/** The library's nav bar with the new UI on, the pre-redesign one otherwise. */
 @Composable
 internal fun CatalogNavBar(
     selectedTab: Int,
