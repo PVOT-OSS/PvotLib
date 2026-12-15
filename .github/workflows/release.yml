@@ -82,10 +82,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=${{ steps.version.outputs.version }}
-          awk -v v="$version" '
-            /^## / { if (found) exit; if (index($0, "## " v) == 1) { found = 1; next } }
-            found { print }
-          ' CHANGELOG.md > notes.md
           assets=()
           for lib in design-system core-ui design-system-views; do
             cp "$lib/build/outputs/aar/$lib-release.aar" "$lib-$version.aar"
@@ -95,5 +91,6 @@ jobs:
           cp catalog/build/outputs/apk/release/catalog-release.apk "pvot-catalog-$version.apk"
           gh release create "$GITHUB_REF_NAME" \
             --title "PvotLib $version" \
-            --notes-file notes.md \
+            --generate-notes \
+            --notes "Release notes: https://pvot-oss.github.io/developer/documentation/pvotlib/release-notes/" \
             "${assets[@]}" "pvot-catalog-$version.apk"
