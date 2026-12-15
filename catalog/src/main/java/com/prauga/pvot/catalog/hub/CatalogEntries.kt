@@ -160,7 +160,8 @@ internal fun catalogEntries(): List<CatalogEntry> =
             summary = "Animated dialogs and bottom sheets with actions and controls.",
             icon = R.drawable.ic_t_message_circle,
             keywords =
-                "dialog sheet modal persistent snackbar toast alert choice PvotDialog PvotBottomSheet PvotPersistentSheet PvotChoiceSheet",
+                "dialog sheet modal persistent page compose snackbar toast alert choice " +
+                    "PvotDialog PvotBottomSheet PvotPersistentSheet PvotChoiceSheet PvotPageSheet",
             page = { OverlaysPage(it) },
         ),
         CatalogEntry(

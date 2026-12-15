@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -49,6 +50,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.R
 import com.prauga.pvot.catalog.components.GlassDemo
@@ -65,6 +67,7 @@ import com.prauga.pvot.designsystem.components.PvotDialogAction
 import com.prauga.pvot.designsystem.components.PvotDialogActionStyle
 import com.prauga.pvot.designsystem.components.PvotDialogContent
 import com.prauga.pvot.designsystem.components.PvotOnboardingSheet
+import com.prauga.pvot.designsystem.components.PvotPageSheet
 import com.prauga.pvot.designsystem.components.PvotPersistentSheet
 import com.prauga.pvot.designsystem.components.PvotSearchField
 import com.prauga.pvot.designsystem.components.PvotSheetDetent
@@ -72,9 +75,12 @@ import com.prauga.pvot.designsystem.components.PvotSheetItem
 import com.prauga.pvot.designsystem.components.PvotSkeleton
 import com.prauga.pvot.designsystem.components.PvotStatus
 import com.prauga.pvot.designsystem.components.PvotTileGrid
+import com.prauga.pvot.designsystem.components.button.PvotButton
+import com.prauga.pvot.designsystem.components.button.PvotButtonStyle
 import com.prauga.pvot.designsystem.components.picker.PvotClockPicker
 import com.prauga.pvot.designsystem.components.picker.PvotDurationPicker
 import com.prauga.pvot.designsystem.components.picker.PvotTimePickerDialog
+import com.prauga.pvot.designsystem.components.rememberPvotPageSheetState
 import com.prauga.pvot.designsystem.components.rememberPvotPersistentSheetState
 import com.prauga.pvot.designsystem.components.slider.PvotRangeSlider
 import com.prauga.pvot.designsystem.components.slider.PvotSlider
@@ -648,6 +654,7 @@ internal fun OverlaysPage(onBack: () -> Unit) {
     var actions by remember { mutableStateOf(false) }
     var filters by remember { mutableStateOf(false) }
     var choosing by remember { mutableStateOf(false) }
+    var pageSheet by remember { mutableStateOf(false) }
     var choice by remember { mutableIntStateOf(1) }
     var name by remember { mutableStateOf("Morning routine") }
     var draft by remember { mutableStateOf(name) }
@@ -671,7 +678,10 @@ internal fun OverlaysPage(onBack: () -> Unit) {
                 "PvotBottomSheet(visible = open, onDismissRequest = { open = false }, title = \"Share\") {\n" +
                 "    PvotSheetItem(title = \"Copy link\", onClick = ::copy)\n}\n\n" +
                 "PvotPersistentSheet(state = rememberPvotPersistentSheetState(), peekHeight = 72.dp) {\n" +
-                "    SearchField()\n}",
+                "    SearchField()\n}\n\n" +
+                "val sheet = rememberPvotPageSheetState()\n" +
+                "PvotPageSheet(onDismissRequest = { composing = false }, state = sheet) {\n" +
+                "    Composer(onSend = { scope.launch { sheet.hide(); composing = false } })\n}",
     ) {
         DemoSection(title = "Dialogs", caption = "Tap outside or go back to dismiss") {
             Button(onClick = { alert = true }, modifier = Modifier.fillMaxWidth()) {
@@ -738,6 +748,17 @@ internal fun OverlaysPage(onBack: () -> Unit) {
                 step = onboardingStep,
                 onStep = { onboardingStep = it },
                 onClose = { onboarding = false },
+            )
+        }
+        DemoSection(
+            title = "Page sheet",
+            caption = "Nearly full height, like a compose sheet; Send slides it away with hide()",
+        ) {
+            PvotButton(
+                text = "New message",
+                onClick = { pageSheet = true },
+                modifier = Modifier.fillMaxWidth(),
+                style = PvotButtonStyle.Tonal,
             )
         }
         DemoSection(
@@ -858,6 +879,15 @@ internal fun OverlaysPage(onBack: () -> Unit) {
             },
         )
     }
+    if (pageSheet) {
+        PageSheetDemo(
+            onClose = { pageSheet = false },
+            onSend = {
+                pageSheet = false
+                send("Message sent")
+            },
+        )
+    }
     PvotBottomSheet(visible = filters, onDismissRequest = { filters = false }, title = "Filters") {
         Column(
             modifier = Modifier.padding(horizontal = PvotSpacing.S),
@@ -883,6 +913,67 @@ internal fun OverlaysPage(onBack: () -> Unit) {
                     send("${topics.first()} within ${radius.toInt()} km")
                 },
                 style = PvotDialogActionStyle.Primary,
+            )
+        }
+    }
+}
+
+@Composable
+private fun PageSheetDemo(onClose: () -> Unit, onSend: () -> Unit) {
+    val state = rememberPvotPageSheetState()
+    val scope = rememberCoroutineScope()
+    var to by remember { mutableStateOf("") }
+    var subject by remember { mutableStateOf("") }
+    var body by remember { mutableStateOf("") }
+    PvotPageSheet(onDismissRequest = onClose, state = state) {
+        Column(
+            modifier =
+                Modifier.fillMaxWidth()
+                    .imePadding()
+                    .padding(horizontal = PvotSpacing.L)
+                    .padding(bottom = PvotSpacing.L),
+            verticalArrangement = Arrangement.spacedBy(PvotSpacing.M),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                PvotButton(
+                    text = "Cancel",
+                    onClick = { scope.launch { state.hide() }.invokeOnCompletion { onClose() } },
+                    style = PvotButtonStyle.Text,
+                )
+                Text(
+                    text = "New message",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.weight(1f),
+                )
+                PvotButton(
+                    text = "Send",
+                    onClick = { scope.launch { state.hide() }.invokeOnCompletion { onSend() } },
+                    enabled = to.isNotBlank(),
+                )
+            }
+            PvotTextField(
+                value = to,
+                onValueChange = { to = it },
+                modifier = Modifier.fillMaxWidth(),
+                label = "To",
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+            )
+            PvotTextField(
+                value = subject,
+                onValueChange = { subject = it },
+                modifier = Modifier.fillMaxWidth(),
+                label = "Subject",
+                singleLine = true,
+            )
+            PvotTextField(
+                value = body,
+                onValueChange = { body = it },
+                modifier = Modifier.fillMaxWidth(),
+                label = "Message",
+                minLines = 6,
             )
         }
     }
