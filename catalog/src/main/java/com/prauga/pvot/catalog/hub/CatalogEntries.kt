@@ -188,7 +188,8 @@ internal fun catalogEntries(): List<CatalogEntry> =
             summary = "Back, title and actions; the large title folds in on scroll.",
             icon = R.drawable.ic_t_layout_navbar,
             keywords =
-                "toolbar app bar header back collapse sub-screen settings PvotTopBar PvotSubScreen",
+                "toolbar app bar header back collapse sub-screen subtitle settings " +
+                    "PvotTopBar PvotSubScreen",
             page = { TopBarPage(it) },
         ),
         CatalogEntry(

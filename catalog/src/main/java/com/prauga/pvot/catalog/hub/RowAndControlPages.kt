@@ -508,6 +508,7 @@ internal fun PvotButtonPage(onBack: () -> Unit) {
 internal fun TopBarPage(onBack: () -> Unit) {
     var showBack by remember { mutableStateOf(true) }
     var inline by remember { mutableStateOf(false) }
+    var showSubtitle by remember { mutableStateOf(false) }
     var subScreen by remember { mutableStateOf(false) }
     val send = rememberSnackbarSender()
     if (subScreen) {
@@ -528,6 +529,7 @@ internal fun TopBarPage(onBack: () -> Unit) {
         onBack = onBack,
         code =
             "val listState = rememberLazyListState()\nPvotTopBar(\n    title = \"Settings\",\n    onBack = ::finish,\n" +
+                "    subtitle = \"Updated just now\",\n" +
                 "    compact = rememberPvotTopBarCompact(listState),\n    actions = {\n" +
                 "        PvotTopBarAction(searchIcon, \"Search\", onClick = { search() })\n    }\n)\n\n" +
                 "PvotSubScreen(title = \"Display\", onBack = ::finish) {\n" +
@@ -544,6 +546,11 @@ internal fun TopBarPage(onBack: () -> Unit) {
                 checked = inline,
                 onCheckedChange = { inline = it },
             )
+            OptionSwitch(
+                label = "Subtitle",
+                checked = showSubtitle,
+                onCheckedChange = { showSubtitle = it },
+            )
             val listState = rememberLazyListState()
             Column(
                 modifier =
@@ -558,6 +565,7 @@ internal fun TopBarPage(onBack: () -> Unit) {
                     compact = rememberPvotTopBarCompact(listState),
                     windowInsets = WindowInsets(0),
                     inlineTitle = inline,
+                    subtitle = if (showSubtitle) "Updated just now" else null,
                     actions = {
                         PvotTopBarAction(
                             icon = painterResource(R.drawable.ic_t_search),
