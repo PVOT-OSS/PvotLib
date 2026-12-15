@@ -12,6 +12,8 @@ style:
 naming:
   FunctionNaming:
     ignoreAnnotated: ["Composable", "Test"]
+  MatchingDeclarationName:
+    active: false
 
 Compose:
   ModifierMissing:

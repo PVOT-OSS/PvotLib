@@ -105,26 +105,6 @@
     <ID>MagicNumber:WheelAdapters.kt:10</ID>
     <ID>MagicNumber:WheelAdapters.kt:3</ID>
     <ID>MagicNumber:WheelEngine.kt:12f</ID>
-    <ID>MatchingDeclarationName:ExtendedColors.kt:PvotExtendedColors</ID>
-    <ID>MatchingDeclarationName:PvotAvatar.kt:PvotAvatarDefaults</ID>
-    <ID>MatchingDeclarationName:PvotAvatarStack.kt:PvotAvatarStackDefaults</ID>
-    <ID>MatchingDeclarationName:PvotBottomSheet.kt:PvotBottomSheetDefaults</ID>
-    <ID>MatchingDeclarationName:PvotCapsule.kt:PvotCapsuleDefaults</ID>
-    <ID>MatchingDeclarationName:PvotCard.kt:PvotCardDefaults</ID>
-    <ID>MatchingDeclarationName:PvotChoiceSheet.kt:PvotChoiceSheetDefaults</ID>
-    <ID>MatchingDeclarationName:PvotDateHeader.kt:PvotDateHeaderDefaults</ID>
-    <ID>MatchingDeclarationName:PvotEventCard.kt:PvotEventCardDefaults</ID>
-    <ID>MatchingDeclarationName:PvotGlassCard.kt:PvotGlassCardDefaults</ID>
-    <ID>MatchingDeclarationName:PvotGlassIconButton.kt:PvotGlassIconButtonDefaults</ID>
-    <ID>MatchingDeclarationName:PvotKeypadDisplay.kt:PvotKeypadDisplayDefaults</ID>
-    <ID>MatchingDeclarationName:PvotOnboardingSheet.kt:PvotOnboardingSheetDefaults</ID>
-    <ID>MatchingDeclarationName:PvotProgressRing.kt:PvotProgressRingDefaults</ID>
-    <ID>MatchingDeclarationName:PvotScreen.kt:PvotScreenDefaults</ID>
-    <ID>MatchingDeclarationName:PvotScreenScaffold.kt:PvotScreenScaffoldDefaults</ID>
-    <ID>MatchingDeclarationName:PvotSettingsRows.kt:PvotSettingsRowDefaults</ID>
-    <ID>MatchingDeclarationName:PvotSkeleton.kt:PvotSkeletonDefaults</ID>
-    <ID>MatchingDeclarationName:Shape.kt:PvotShapes</ID>
-    <ID>MatchingDeclarationName:Spacing.kt:PvotSpacing</ID>
     <ID>MaxLineLength:PvotScreenScaffold.kt:*</ID>
     <ID>MayBeConstant:PvotTopBar.kt:PvotTopBarDefaults$internal val HairlineAlpha: Float = 0.3f</ID>
     <ID>MayBeConstant:WheelEngine.kt:private val DefaultVisibleItems = 5</ID>
