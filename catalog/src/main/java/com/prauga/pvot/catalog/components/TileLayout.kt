@@ -11,6 +11,8 @@ enum class TileBlock(val tiles: Int) {
     Pair(tiles = 2),
     MediumThenStrips(tiles = 3),
     StripsThenMedium(tiles = 3),
+    MediumThenMixed(tiles = 4),
+    MixedThenMedium(tiles = 4),
     MediumThenSmall(tiles = 5),
     SmallThenMedium(tiles = 5),
 }

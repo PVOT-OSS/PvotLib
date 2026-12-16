@@ -19,7 +19,7 @@ private val Green = TileColors(Color(0xFF2A9E58), Color(0xFF0A6B33))
 private val Teal = TileColors(Color(0xFF1B9488), Color(0xFF005A63))
 private val Ink = TileColors(Color(0xFF5A5A6B), Color(0xFF17171C))
 
-/** An app published on the Play Store, in the order the Apps tab shows them. */
+/** An app published on the Play Store. */
 enum class PvotApp(
     val packageName: String,
     @param:StringRes val title: Int,

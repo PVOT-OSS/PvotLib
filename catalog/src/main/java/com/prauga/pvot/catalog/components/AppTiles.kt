@@ -3,13 +3,8 @@
 
 package com.prauga.pvot.catalog.components
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -18,12 +13,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,13 +23,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -47,18 +34,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.data.model.PvotApp
-import com.prauga.pvot.designsystem.effects.pvotGlassRim
-import com.prauga.pvot.designsystem.effects.pvotPressScale
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
 val TileGap: Dp = PvotSpacing.S
 
 private const val FLIP_CAMERA_DISTANCE = 12f
-private const val ECHO_TILT = -14f
-private const val ECHO_ALPHA = 0.14f
-
-private val TileCorner = 28.dp
-private val TileShape = RoundedCornerShape(TileCorner)
 
 /** One [block] of tiles, twice as wide as it is tall, filled with [apps] in order. */
 @Composable
@@ -81,6 +61,14 @@ fun AppTileBlock(
             }
             TileBlock.StripsThenMedium -> {
                 Strips(apps.dropLast(1), onOpen)
+                MediumTile(apps.last(), onOpen)
+            }
+            TileBlock.MediumThenMixed -> {
+                MediumTile(apps.first(), onOpen)
+                MixedTiles(apps.drop(1), onOpen)
+            }
+            TileBlock.MixedThenMedium -> {
+                MixedTiles(apps.dropLast(1), onOpen)
                 MediumTile(apps.last(), onOpen)
             }
             TileBlock.MediumThenSmall -> {
@@ -199,14 +187,28 @@ private fun RowScope.SmallTiles(apps: List<PvotApp>, onOpen: (PvotApp) -> Unit) 
         modifier = Modifier.weight(1f).fillMaxHeight(),
         verticalArrangement = Arrangement.spacedBy(TileGap),
     ) {
-        apps.chunked(2).forEach { pair ->
-            Row(
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(TileGap),
-            ) {
-                pair.forEach { app -> SmallTile(app, onOpen) }
-            }
-        }
+        apps.chunked(2).forEach { SmallPair(it, onOpen) }
+    }
+}
+
+@Composable
+private fun RowScope.MixedTiles(apps: List<PvotApp>, onOpen: (PvotApp) -> Unit) {
+    Column(
+        modifier = Modifier.weight(1f).fillMaxHeight(),
+        verticalArrangement = Arrangement.spacedBy(TileGap),
+    ) {
+        StripTile(apps.first(), onOpen)
+        SmallPair(apps.drop(1), onOpen)
+    }
+}
+
+@Composable
+private fun ColumnScope.SmallPair(apps: List<PvotApp>, onOpen: (PvotApp) -> Unit) {
+    Row(
+        modifier = Modifier.weight(1f).fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(TileGap),
+    ) {
+        apps.forEach { SmallTile(it, onOpen) }
     }
 }
 
@@ -220,68 +222,4 @@ private fun RowScope.SmallTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
     ) {
         Glyph(app, 40.dp, Modifier.align(Alignment.Center))
     }
-}
-
-@Composable
-private fun Tile(
-    app: PvotApp,
-    onOpen: (PvotApp) -> Unit,
-    modifier: Modifier = Modifier,
-    content: @Composable BoxScope.() -> Unit,
-) {
-    val interactionSource = remember { MutableInteractionSource() }
-    Box(
-        modifier =
-            modifier
-                .pvotPressScale(interactionSource)
-                .clip(TileShape)
-                .background(Brush.linearGradient(listOf(app.colors.start, app.colors.end)))
-                .pvotGlassRim(cornerRadius = TileCorner)
-                .clickable(
-                    interactionSource = interactionSource,
-                    indication = null,
-                    role = Role.Button,
-                    onClick = { onOpen(app) },
-                ),
-        content = content,
-    )
-}
-
-@Composable
-private fun TileName(app: PvotApp, modifier: Modifier = Modifier) {
-    Text(
-        text = stringResource(app.title),
-        modifier = modifier,
-        style = MaterialTheme.typography.titleMedium,
-        fontWeight = FontWeight.SemiBold,
-        color = Color.White,
-        maxLines = 2,
-        overflow = TextOverflow.Ellipsis,
-    )
-}
-
-@Composable
-private fun Glyph(app: PvotApp, size: Dp, modifier: Modifier = Modifier) {
-    Image(
-        painter = painterResource(app.icon),
-        contentDescription = null,
-        modifier = modifier.size(size),
-    )
-}
-
-/** The glyph again, large and faint, running off the tile's corner. */
-@Composable
-private fun BoxScope.EchoGlyph(app: PvotApp, size: Dp) {
-    Image(
-        painter = painterResource(app.icon),
-        contentDescription = null,
-        modifier =
-            Modifier.align(Alignment.BottomEnd)
-                .offset(x = size / 4, y = size / 4)
-                .requiredSize(size)
-                .graphicsLayer {
-                    rotationZ = ECHO_TILT
-                    alpha = ECHO_ALPHA
-                },
-    )
 }
