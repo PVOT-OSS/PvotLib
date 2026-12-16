@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -24,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.R
 import com.prauga.pvot.catalog.components.HeroHeight
 import com.prauga.pvot.catalog.components.HomeTiles
+import com.prauga.pvot.catalog.components.Playground
 import com.prauga.pvot.catalog.components.SideBySide
 import com.prauga.pvot.catalog.components.StoryHero
 import com.prauga.pvot.catalog.components.TileGap
@@ -39,6 +41,7 @@ import com.prauga.pvot.designsystem.components.PvotPullToRefreshBox
 import com.prauga.pvot.designsystem.components.PvotScreen
 import com.prauga.pvot.designsystem.components.PvotSkeleton
 import com.prauga.pvot.designsystem.motion.pvotReveal
+import com.prauga.pvot.designsystem.theme.PvotSpacing
 
 @Composable
 fun HomeScreen(label: String, modifier: Modifier = Modifier) {
@@ -93,6 +96,7 @@ fun HomeScreen(label: String, modifier: Modifier = Modifier) {
                     )
                 }
             }
+            item { Playground(Modifier.pvotReveal(2).padding(top = PvotSpacing.M)) }
         }
     }
 }
