@@ -316,6 +316,15 @@ internal fun catalogEntries(): List<CatalogEntry> =
             page = { ListGroupPage(it) },
         ),
         CatalogEntry(
+            id = "settings-about",
+            title = "Settings and About",
+            group = CatalogGroup.Components,
+            summary = "The settings and About pages every app shares.",
+            icon = R.drawable.ic_t_settings,
+            keywords = "settings about version license PvotSettingsScreen PvotAboutScreen",
+            page = { SettingsPage(it) },
+        ),
+        CatalogEntry(
             id = "pvot-progress",
             title = "Progress bars",
             group = CatalogGroup.Components,
