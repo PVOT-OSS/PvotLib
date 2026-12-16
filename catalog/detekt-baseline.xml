@@ -55,15 +55,6 @@
     <ID>MagicNumber:CameraPages.kt:0xFFFF3B30</ID>
     <ID>MagicNumber:CameraPages.kt:25f</ID>
     <ID>MagicNumber:CameraPages.kt:5f</ID>
-    <ID>MagicNumber:CardSkeletons.kt:0.25f</ID>
-    <ID>MagicNumber:CardSkeletons.kt:0.2f</ID>
-    <ID>MagicNumber:CardSkeletons.kt:0.35f</ID>
-    <ID>MagicNumber:CardSkeletons.kt:0.3f</ID>
-    <ID>MagicNumber:CardSkeletons.kt:0.45f</ID>
-    <ID>MagicNumber:CardSkeletons.kt:0.5f</ID>
-    <ID>MagicNumber:CardSkeletons.kt:0.7f</ID>
-    <ID>MagicNumber:CardSkeletons.kt:0.8f</ID>
-    <ID>MagicNumber:CardSkeletons.kt:0.9f</ID>
     <ID>MagicNumber:CatalogHub.kt:4</ID>
     <ID>MagicNumber:CatalogHub.kt:8</ID>
     <ID>MagicNumber:CatalogScreen.kt:0.6f</ID>
@@ -189,7 +180,6 @@
     <ID>TooGenericExceptionCaught:GithubRepository.kt:GithubRepository$e: Exception</ID>
     <ID>TooManyFunctions:ComponentPages.kt:com.prauga.pvot.catalog.hub.ComponentPages.kt</ID>
     <ID>TopLevelPropertyNaming:CatalogScreen.kt:private const val RevealSampleCount = 4</ID>
-    <ID>TopLevelPropertyNaming:HomeScreen.kt:private const val SkeletonCount = 4</ID>
     <ID>TopLevelPropertyNaming:LiveBackground.kt:private const val BackgroundLoopMillis = 30_000</ID>
     <ID>TopLevelPropertyNaming:MainActivity.kt:// Pixels of scroll in one event before the nav bar reacts, so a jitter doesn't flip it. private const val ScrollThreshold = 4f</ID>
     <ID>TopLevelPropertyNaming:MaterialPages.kt:private const val MaterialNote = "Material 3, styled by PvotAppTheme. A Pvot version is on the roadmap."</ID>

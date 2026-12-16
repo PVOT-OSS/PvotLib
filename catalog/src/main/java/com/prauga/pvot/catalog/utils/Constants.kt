@@ -13,6 +13,8 @@ object Constants {
     const val LICENSE_URL = "$GITHUB_REPO_URL/blob/main/LICENSE.md"
     const val PRIVACY_URL = "$GITHUB_REPO_URL/blob/main/PrivacyPolicy.md"
     const val GITHUB_ORG_URL = "https://github.com/PVOT-OSS"
+    const val RELEASE_NOTES_URL =
+        "https://pvot-oss.github.io/developer/documentation/pvotlib/release-notes/"
     const val WEBSITE_URL = "https://squadri.me"
     const val FEED_URL = "$WEBSITE_URL/feed.xml"
 }

@@ -3,12 +3,11 @@
 
 package com.prauga.pvot.catalog.screens
 
-import android.content.Intent
-import android.net.Uri
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,84 +19,109 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.R
-import com.prauga.pvot.catalog.components.FeedCard
-import com.prauga.pvot.catalog.components.FeedCardSkeleton
-import com.prauga.pvot.catalog.data.model.FeedEntry
+import com.prauga.pvot.catalog.components.AppOfTheDay
+import com.prauga.pvot.catalog.components.MoreTiles
+import com.prauga.pvot.catalog.components.StoryHero
+import com.prauga.pvot.catalog.components.TileGap
+import com.prauga.pvot.catalog.components.rememberLinkOpener
+import com.prauga.pvot.catalog.data.model.Story
+import com.prauga.pvot.catalog.data.model.toStories
 import com.prauga.pvot.catalog.data.repository.FeedRepository
 import com.prauga.pvot.coreui.PvotEmptyContent
 import com.prauga.pvot.coreui.PvotErrorContent
 import com.prauga.pvot.coreui.UiState
+import com.prauga.pvot.designsystem.components.PvotPullToRefreshBox
 import com.prauga.pvot.designsystem.components.PvotScreen
+import com.prauga.pvot.designsystem.components.PvotSkeleton
 import com.prauga.pvot.designsystem.motion.pvotReveal
-
-private const val SkeletonCount = 4
 
 @Composable
 fun HomeScreen(label: String, modifier: Modifier = Modifier) {
-    var uiState by remember { mutableStateOf<UiState<List<FeedEntry>>>(UiState.Loading) }
-    val context = LocalContext.current
+    var feed by remember { mutableStateOf<UiState<List<Story>>>(UiState.Loading) }
+    var refreshes by remember { mutableIntStateOf(0) }
+    var refreshing by remember { mutableStateOf(false) }
+    val open = rememberLinkOpener()
 
-    var retryCount by remember { mutableIntStateOf(0) }
-
-    LaunchedEffect(retryCount) {
-        uiState = UiState.Loading
-        val result = FeedRepository.getFeedEntries()
-        uiState =
-            result.fold(
-                onSuccess = { UiState.Success(it) },
-                onFailure = { UiState.Error(it.message ?: "Unknown error", it) },
+    LaunchedEffect(refreshes) {
+        val loaded = FeedRepository.getFeedEntries()
+        feed =
+            loaded.fold(
+                onSuccess = { UiState.Success(it.toStories()) },
+                onFailure = { UiState.Error(it.message.orEmpty(), it) },
             )
+        refreshing = false
     }
 
-    Box(modifier = modifier.fillMaxSize()) {
-        when (val state = uiState) {
-            is UiState.Loading -> {
-                PvotScreen(modifier = Modifier.fillMaxSize()) {
-                    items(SkeletonCount) { FeedCardSkeleton() }
-                }
-            }
-
-            is UiState.Error -> {
-                PvotErrorContent(
-                    title = stringResource(R.string.home_error_title),
-                    message = state.message,
-                    onRetry = { retryCount++ },
-                    modifier = Modifier.align(Alignment.Center),
+    PvotPullToRefreshBox(
+        isRefreshing = refreshing,
+        onRefresh = {
+            refreshing = true
+            refreshes++
+        },
+        modifier = modifier.fillMaxSize(),
+    ) {
+        PvotScreen(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.Start,
+            verticalArrangement = Arrangement.spacedBy(TileGap),
+        ) {
+            item {
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             }
+            item {
+                LeadStory(
+                    feed = feed,
+                    onOpen = open,
+                    onRetry = {
+                        feed = UiState.Loading
+                        refreshes++
+                    },
+                )
+            }
+            item { AppOfTheDay(open, Modifier.pvotReveal(1)) }
+            item {
+                val stories = (feed as? UiState.Success)?.data.orEmpty()
+                MoreTiles(stories.drop(1), open, Modifier.pvotReveal(2))
+            }
+        }
+    }
+}
 
-            is UiState.Success -> {
-                if (state.data.isEmpty()) {
-                    PvotEmptyContent(
-                        message = stringResource(R.string.home_empty_title),
-                        modifier = Modifier.align(Alignment.Center),
-                    )
-                } else {
-                    PvotScreen(modifier = Modifier.fillMaxSize()) {
-                        item {
-                            Text(
-                                text = label,
-                                style = MaterialTheme.typography.titleLarge,
-                                color = MaterialTheme.colorScheme.onBackground,
-                                modifier = Modifier.padding(bottom = 8.dp),
-                            )
-                        }
-                        itemsIndexed(state.data) { index, entry ->
-                            FeedCard(
-                                entry = entry,
-                                modifier = Modifier.pvotReveal(index),
-                                onClick = {
-                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(entry.link))
-                                    context.startActivity(intent)
-                                },
-                            )
-                        }
-                    }
-                }
+@Composable
+private fun LeadStory(
+    feed: UiState<List<Story>>,
+    onOpen: (String) -> Unit,
+    onRetry: () -> Unit,
+) {
+    when (feed) {
+        is UiState.Loading ->
+            PvotSkeleton(
+                modifier = Modifier.fillMaxWidth().height(420.dp),
+                shape = RoundedCornerShape(28.dp),
+            )
+        is UiState.Error ->
+            PvotErrorContent(
+                title = stringResource(R.string.home_error_title),
+                message = stringResource(R.string.home_error_message),
+                onRetry = onRetry,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        is UiState.Success -> {
+            val lead = feed.data.firstOrNull()
+            if (lead == null) {
+                PvotEmptyContent(
+                    message = stringResource(R.string.home_empty_title),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                StoryHero(lead, onOpen, Modifier.pvotReveal(0))
             }
         }
     }
