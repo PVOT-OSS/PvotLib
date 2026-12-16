@@ -30,7 +30,7 @@ The app needs the internet permission only to show public content. It makes requ
 
 | Service | What for |
 |---|---|
-| GitHub (`api.github.com`, `avatars.githubusercontent.com`, `opengraph.githubassets.com`) | The PVOT-OSS projects, contributors, their profile pictures and project preview images |
+| GitHub (`api.github.com`, `avatars.githubusercontent.com`) | The contributors and their profile pictures on the About screen |
 | `squadri.me` | The posts shown on the Home screen |
 
 These requests send nothing about you beyond what any app or browser sends to load a page: your IP
@@ -39,8 +39,8 @@ receive them may log them under their own policies; see the
 [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 The app never signs in to GitHub and sends no account details.
 
-Links in the app, such as a project's GitHub page, open in your browser and are covered by that
-website's own policy.
+Links in the app, such as an app's Play Store page, open in the Play Store or your browser and are
+covered by that website's own policy.
 
 ## Permissions
 

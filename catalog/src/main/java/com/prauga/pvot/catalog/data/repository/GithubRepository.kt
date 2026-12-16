@@ -5,7 +5,6 @@ package com.prauga.pvot.catalog.data.repository
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.prauga.pvot.catalog.data.model.GithubRepo
 import com.prauga.pvot.catalog.data.model.GithubUser
 import com.prauga.pvot.catalog.utils.Constants
 import io.ktor.client.HttpClient
@@ -42,11 +41,6 @@ object GithubRepository {
     fun init(context: Context) {
         prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     }
-
-    suspend fun getAppsRepos(): Result<List<GithubRepo>> =
-        fetch(Constants.GITHUB_ORG_REPOS_URL) { body ->
-            json.decodeFromString<List<GithubRepo>>(body).filter { "apps" in it.topics }
-        }
 
     suspend fun getUser(username: String): Result<GithubUser> =
         fetch(Constants.githubUserUrl(username)) { body -> json.decodeFromString<GithubUser>(body) }

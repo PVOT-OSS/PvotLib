@@ -14,14 +14,10 @@
     <string name="cd_catalog">Navigate to catalog</string>
     <string name="cd_about">Navigate to about</string>
 
-    <string name="stars">Stars</string>
 
     <string name="home_error_title">Failed to load feed</string>
     <string name="home_empty_title">No posts found</string>
 
-    <string name="apps_error_title">Failed to load apps</string>
-    <string name="apps_empty_title">No apps found</string>
-    <string name="apps_empty_subtitle">Repositories with \'apps\' topic will appear here</string>
 
     <string name="catalog_navbar">PvotNavBar</string>
     <string name="catalog_clock_picker">PvotClockPicker</string>
@@ -76,7 +72,6 @@
     <string name="about_dynamic_colors_subtitle">Use Material You colors (Android 12+)</string>
 
     <string name="cd_avatar">%1$s avatar</string>
-    <string name="cd_preview">%1$s preview</string>
 
     <string name="views_demo_toolbar_title">Conversations</string>
     <string name="views_demo_send">Send</string>
@@ -100,4 +95,48 @@
     <string name="views_demo_dialog_archive">Archive instead</string>
     <string name="views_demo_menu_mark_read">Mark all as read</string>
     <string name="views_demo_menu_settings">Settings</string>
+
+    <string name="apps_open_failed">No app can open this link</string>
+    <string name="app_messages">Messages</string>
+    <string name="app_messages_tagline">Conversations, simple and quick</string>
+    <string name="app_phone">Phone</string>
+    <string name="app_phone_tagline">Calls, contacts and voicemail</string>
+    <string name="app_photos">Photos</string>
+    <string name="app_photos_tagline">A fast, private gallery</string>
+    <string name="app_weather">Weather</string>
+    <string name="app_weather_tagline">Two forecasts, combined</string>
+    <string name="app_calendar">Calendar</string>
+    <string name="app_calendar_tagline">Events and tasks in one place</string>
+    <string name="app_clock">Clock</string>
+    <string name="app_clock_tagline">Alarms, timers and world clocks</string>
+    <string name="app_keyboard">Keyboard</string>
+    <string name="app_keyboard_tagline">Glide typing, no internet access</string>
+    <string name="app_files">Files</string>
+    <string name="app_files_tagline">Browse, organize and clean up</string>
+    <string name="app_notes">Notes</string>
+    <string name="app_notes_tagline">Markdown, checklists and tags</string>
+    <string name="app_calculator">Calculator</string>
+    <string name="app_calculator_tagline">Scroll any answer for more digits</string>
+    <string name="app_documents">Documents</string>
+    <string name="app_documents_tagline">PDF, Word, Excel and more, offline</string>
+    <string name="app_recorder">Recorder</string>
+    <string name="app_recorder_tagline">Record and transcribe, offline</string>
+    <string name="app_feed">Feed</string>
+    <string name="app_feed_tagline">The day\'s news, in a feed that ends</string>
+    <string name="app_expense">Ledger</string>
+    <string name="app_expense_tagline">Expenses that log themselves</string>
+    <string name="app_equalizer">Equalizer</string>
+    <string name="app_equalizer_tagline">Shape your sound on a curve</string>
+    <string name="app_reminders">Reminders</string>
+    <string name="app_reminders_tagline">Due dates, repeats and subtasks</string>
+    <string name="app_journal">Journal</string>
+    <string name="app_journal_tagline">A private diary with a timeline</string>
+    <string name="app_finder">Finder</string>
+    <string name="app_finder_tagline">Find your phones over Bluetooth</string>
+    <string name="app_measure">Measure</string>
+    <string name="app_measure_tagline">Lengths in AR and a bubble level</string>
+    <string name="app_toolkit">Toolkit</string>
+    <string name="app_toolkit_tagline">Live CPU and battery readouts</string>
+    <string name="app_cameraprobe">Camera Probe</string>
+    <string name="app_cameraprobe_tagline">What your cameras let apps use</string>
 </resources>

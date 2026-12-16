@@ -24,7 +24,6 @@ internal class AppIcons(
     @DrawableRes val about: Int,
     @DrawableRes val github: Int,
     @DrawableRes val link: Int,
-    @DrawableRes val star: Int,
 )
 
 internal val NewIcons =
@@ -35,7 +34,6 @@ internal val NewIcons =
         about = R.drawable.ic_about,
         github = R.drawable.ic_github,
         link = R.drawable.ic_link,
-        star = R.drawable.ic_star,
     )
 
 internal val LegacyIcons =
@@ -46,7 +44,6 @@ internal val LegacyIcons =
         about = R.drawable.ic_legacy_about,
         github = R.drawable.ic_legacy_github,
         link = R.drawable.ic_legacy_link,
-        star = R.drawable.ic_legacy_star,
     )
 
 internal val LocalAppIcons = staticCompositionLocalOf { NewIcons }

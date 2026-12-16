@@ -9,7 +9,6 @@
     <ID>CyclomaticComplexMethod:FeedRepository.kt:FeedRepository$suspend fun getFeedEntries: Result&lt;List&lt;FeedEntry&gt;&gt;</ID>
     <ID>LongMethod:AboutScreen.kt:@Composable fun AboutScreen</ID>
     <ID>LongMethod:AdaptivePages.kt:@Composable internal fun AdaptivePage</ID>
-    <ID>LongMethod:AppsScreen.kt:@Composable fun AppsScreen</ID>
     <ID>LongMethod:CalendarPages.kt:@Composable internal fun CalendarPage</ID>
     <ID>LongMethod:CallPages.kt:@Composable internal fun CallControlsPage</ID>
     <ID>LongMethod:CallPages.kt:@Composable internal fun SlideToActPage</ID>
@@ -193,7 +192,6 @@
     <ID>SwallowedException:GithubRepository.kt:GithubRepository$e: Exception</ID>
     <ID>TooGenericExceptionCaught:GithubRepository.kt:GithubRepository$e: Exception</ID>
     <ID>TooManyFunctions:ComponentPages.kt:com.prauga.pvot.catalog.hub.ComponentPages.kt</ID>
-    <ID>TopLevelPropertyNaming:AppsScreen.kt:private const val SkeletonCount = 3</ID>
     <ID>TopLevelPropertyNaming:CatalogScreen.kt:private const val RevealSampleCount = 4</ID>
     <ID>TopLevelPropertyNaming:HomeScreen.kt:private const val SkeletonCount = 4</ID>
     <ID>TopLevelPropertyNaming:LiveBackground.kt:private const val BackgroundLoopMillis = 30_000</ID>
