@@ -23,14 +23,18 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -41,6 +45,8 @@ import com.prauga.pvot.designsystem.effects.pvotPressScale
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
 val TileGap: Dp = PvotSpacing.S
+
+private const val FLIP_CAMERA_DISTANCE = 12f
 
 /** One [block] of tiles, twice as wide as it is tall, filled with [apps] in order. */
 @Composable
@@ -111,9 +117,39 @@ private fun RowScope.WideTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
 
 @Composable
 private fun RowScope.MediumTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
-    Tile(app, onOpen, Modifier.weight(1f).fillMaxHeight()) {
-        AppIcon(app, 72.dp, Modifier.align(Alignment.Center))
-        TileName(app, Modifier.align(Alignment.BottomStart).padding(PvotSpacing.M))
+    val rotation = rememberTileFlip()
+    val showsBack by remember { derivedStateOf { rotation.value > QUARTER_TURN } }
+    val name = stringResource(app.title)
+    val tagline = stringResource(app.tagline)
+    Tile(
+        app = app,
+        onOpen = onOpen,
+        modifier =
+            Modifier.weight(1f)
+                .fillMaxHeight()
+                .graphicsLayer {
+                    rotationX = rotation.value
+                    cameraDistance = FLIP_CAMERA_DISTANCE * density
+                }
+                .semantics { contentDescription = "$name, $tagline" },
+    ) {
+        Box(Modifier.fillMaxSize().clearAndSetSemantics {}) {
+            if (showsBack) {
+                Text(
+                    text = tagline,
+                    modifier =
+                        Modifier.fillMaxSize()
+                            .graphicsLayer { rotationX = HALF_TURN }
+                            .padding(PvotSpacing.M),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Color.White,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            } else {
+                AppIcon(app, 72.dp, Modifier.align(Alignment.Center))
+                TileName(app, Modifier.align(Alignment.BottomStart).padding(PvotSpacing.M))
+            }
+        }
     }
 }
 
