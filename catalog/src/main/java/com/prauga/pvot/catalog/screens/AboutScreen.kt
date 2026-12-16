@@ -4,8 +4,9 @@
 package com.prauga.pvot.catalog.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,6 +21,7 @@ import com.prauga.pvot.catalog.components.AboutDetails
 import com.prauga.pvot.catalog.components.AboutHero
 import com.prauga.pvot.catalog.components.AppearanceSettings
 import com.prauga.pvot.catalog.components.LinkTiles
+import com.prauga.pvot.catalog.components.SideBySide
 import com.prauga.pvot.catalog.components.TeamMember
 import com.prauga.pvot.catalog.components.TeamTiles
 import com.prauga.pvot.catalog.components.rememberLinkOpener
@@ -52,17 +54,34 @@ fun AboutScreen(label: String, modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.onBackground,
             )
         }
-        item { AboutHero(Modifier.pvotReveal(0)) }
-        item { SectionTitle(stringResource(R.string.about_section_team)) }
-        item { TeamTiles(users, open, Modifier.pvotReveal(1)) }
-        item { SectionTitle(stringResource(R.string.about_section_links)) }
-        item { LinkTiles(open, Modifier.pvotReveal(2)) }
-        item { AboutDetails(open, Modifier.fillMaxWidth().padding(top = PvotSpacing.S)) }
-        item { AppearanceSettings(Modifier.fillMaxWidth().padding(top = PvotSpacing.S)) }
+        item {
+            SideBySide(
+                gap = PvotSpacing.L,
+                second = {
+                    Stack {
+                        AboutDetails(open, Modifier.fillMaxWidth())
+                        AppearanceSettings(Modifier.fillMaxWidth())
+                    }
+                },
+            ) {
+                Stack {
+                    AboutHero(Modifier.pvotReveal(0))
+                    SectionTitle(stringResource(R.string.about_section_team))
+                    TeamTiles(users, open, Modifier.pvotReveal(1))
+                    SectionTitle(stringResource(R.string.about_section_links))
+                    LinkTiles(open, Modifier.pvotReveal(2))
+                }
+            }
+        }
     }
 }
 
 @Composable
 private fun SectionTitle(title: String) {
     PvotSectionHeader(modifier = Modifier.fillMaxWidth(), title = title)
+}
+
+@Composable
+private fun Stack(content: @Composable ColumnScope.() -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(PvotSpacing.M), content = content)
 }

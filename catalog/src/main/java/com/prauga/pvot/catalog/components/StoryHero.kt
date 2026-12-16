@@ -35,7 +35,7 @@ import com.prauga.pvot.catalog.data.model.TilePalette
 import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
-private val HeroHeight = 420.dp
+internal val HeroHeight = 236.dp
 private const val ECHO_ALPHA = 0.16f
 private const val CHIP_ALPHA = 0.28f
 private const val DOT_ALPHA = 0.4f
@@ -48,10 +48,10 @@ private val PartColors =
 internal fun StoryHero(story: Story, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
     val parts = story.parts
     val pager = rememberPagerState(initialPage = parts.lastIndex) { parts.size }
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(PvotSpacing.M)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(PvotSpacing.S)) {
         HorizontalPager(
             state = pager,
-            modifier = Modifier.fillMaxWidth().height(HeroHeight),
+            modifier = Modifier.fillMaxWidth().height(HeroHeight.grownWithText()),
             pageSpacing = TileGap,
         ) { page ->
             StoryPage(story, parts[page], page, onOpen)
@@ -64,7 +64,7 @@ internal fun StoryHero(story: Story, onOpen: (String) -> Unit, modifier: Modifie
                 repeat(parts.size) { index ->
                     val color = MaterialTheme.colorScheme.primary
                     Box(
-                        Modifier.size(8.dp)
+                        Modifier.size(6.dp)
                             .background(
                                 if (index == pager.currentPage) color
                                 else color.copy(alpha = DOT_ALPHA),
@@ -84,39 +84,36 @@ private fun StoryPage(story: Story, part: StoryPart, page: Int, onOpen: (String)
     Tile(colors, { onOpen(part.entry.link) }, Modifier.fillMaxSize()) {
         if (part.number != null) PartNumber(part.number)
         TileChip(
-            text = part.entry.category ?: stringResource(R.string.home_latest),
+            text =
+                listOfNotNull(part.entry.category, formatDate(part.entry.published))
+                    .joinToString(" · "),
             modifier = Modifier.padding(PvotSpacing.L),
         )
         Column(
             modifier = Modifier.align(Alignment.BottomStart).padding(PvotSpacing.L),
-            verticalArrangement = Arrangement.spacedBy(PvotSpacing.S),
+            verticalArrangement = Arrangement.spacedBy(PvotSpacing.XS),
         ) {
             if (story.series != null && part.number != null) {
                 Text(
                     text = stringResource(R.string.home_part, story.series, part.number),
-                    style = MaterialTheme.typography.labelLarge,
+                    style = MaterialTheme.typography.labelMedium,
                     color = Color.White,
                 )
             }
             Text(
                 text = part.title,
-                style = MaterialTheme.typography.headlineLarge,
+                style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
-                maxLines = 4,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = part.entry.summary,
-                style = MaterialTheme.typography.bodyLarge,
+                style = MaterialTheme.typography.bodyMedium,
                 color = Color.White,
-                maxLines = 3,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = formatDate(part.entry.published),
-                style = MaterialTheme.typography.labelMedium,
-                color = Color.White,
             )
         }
     }
@@ -126,9 +123,9 @@ private fun StoryPage(story: Story, part: StoryPart, page: Int, onOpen: (String)
 private fun BoxScope.PartNumber(number: Int) {
     Text(
         text = number.toString(),
-        modifier = Modifier.align(Alignment.TopEnd).offset(x = 12.dp, y = (-56).dp),
-        fontSize = 300.sp,
-        lineHeight = 300.sp,
+        modifier = Modifier.align(Alignment.TopEnd).offset(x = 8.dp, y = (-28).dp),
+        fontSize = 190.sp,
+        lineHeight = 190.sp,
         fontWeight = FontWeight.Black,
         color = Color.White.copy(alpha = ECHO_ALPHA),
     )

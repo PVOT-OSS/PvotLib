@@ -32,7 +32,7 @@ import com.prauga.pvot.designsystem.motion.pvotReveal
 import kotlin.random.Random
 import kotlinx.coroutines.delay
 
-private val MinBlockWidth = 320.dp
+private val MinBlockWidth = 280.dp
 private const val SHUFFLE_MILLIS = 450L
 
 // Outlives the screen, so the tiles stay put across tabs until a pull or a new process.

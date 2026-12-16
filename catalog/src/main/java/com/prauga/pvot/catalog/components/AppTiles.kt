@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,8 +27,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.prauga.pvot.catalog.data.model.PvotApp
 import com.prauga.pvot.designsystem.theme.PvotSpacing
+
+private val StripNameSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 16.sp)
 
 val TileGap: Dp = PvotSpacing.S
 
@@ -137,12 +141,20 @@ private fun RowScope.Strips(apps: List<PvotApp>, onOpen: (PvotApp) -> Unit) {
 private fun ColumnScope.StripTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
     Tile(app.colors, { onOpen(app) }, Modifier.weight(1f).fillMaxWidth()) {
         Row(
-            modifier = Modifier.fillMaxSize().padding(horizontal = PvotSpacing.L),
-            horizontalArrangement = Arrangement.spacedBy(PvotSpacing.M),
+            modifier = Modifier.fillMaxSize().padding(horizontal = PvotSpacing.M),
+            horizontalArrangement = Arrangement.spacedBy(PvotSpacing.S),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Glyph(app, 36.dp)
-            TileName(app, Modifier.weight(1f))
+            Text(
+                text = stringResource(app.title),
+                modifier = Modifier.weight(1f),
+                color = Color.White,
+                autoSize = StripNameSize,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                style = MaterialTheme.typography.titleMedium,
+            )
         }
     }
 }

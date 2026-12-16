@@ -9,9 +9,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -28,7 +28,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.BuildConfig
 import com.prauga.pvot.catalog.R
@@ -41,8 +40,8 @@ import com.prauga.pvot.designsystem.effects.pvotGlassRim
 import com.prauga.pvot.designsystem.effects.rememberPvotGlassBackdrop
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
-private val HeroCorner = 36.dp
-private val LogoCorner = 32.dp
+private val HeroCorner = 28.dp
+private val LogoCorner = 22.dp
 private val Pink = Color(0xFFD0327C)
 private const val SCRIM_ALPHA = 0.45f
 
@@ -54,7 +53,6 @@ internal fun AboutHero(modifier: Modifier = Modifier) {
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = 340.dp)
                 .clip(RoundedCornerShape(HeroCorner))
                 .pvotGlassRim(cornerRadius = HeroCorner),
     ) {
@@ -79,28 +77,20 @@ internal fun AboutHero(modifier: Modifier = Modifier) {
                 ),
         )
         Column(
-            modifier = Modifier.fillMaxWidth().align(Alignment.Center).padding(PvotSpacing.L * 2),
-            verticalArrangement = Arrangement.spacedBy(PvotSpacing.S),
-            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(PvotSpacing.L),
+            verticalArrangement = Arrangement.spacedBy(PvotSpacing.M),
         ) {
-            GlassLogo(backdrop)
-            Text(
-                text = stringResource(R.string.about_app_name),
-                modifier = Modifier.padding(top = PvotSpacing.S).semantics { heading() },
-                style = MaterialTheme.typography.displaySmall,
-                fontWeight = FontWeight.Bold,
-                color = Color.White,
-            )
-            Text(
-                text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
-                style = MaterialTheme.typography.labelLarge,
-                color = Color.White,
-            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(PvotSpacing.L),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                GlassLogo(backdrop)
+                NameAndVersion()
+            }
             Text(
                 text = stringResource(R.string.about_description),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Color.White,
-                textAlign = TextAlign.Center,
             )
         }
     }
@@ -110,7 +100,7 @@ internal fun AboutHero(modifier: Modifier = Modifier) {
 private fun GlassLogo(backdrop: PvotGlassBackdrop) {
     PvotGlassSurface(
         backdrop = backdrop,
-        modifier = Modifier.size(112.dp),
+        modifier = Modifier.size(76.dp),
         cornerRadius = LogoCorner,
         contentPadding = PaddingValues(),
     ) {
@@ -118,6 +108,24 @@ private fun GlassLogo(backdrop: PvotGlassBackdrop) {
             painter = painterResource(R.drawable.ic_launcher_foreground),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+@Composable
+private fun NameAndVersion() {
+    Column {
+        Text(
+            text = stringResource(R.string.about_app_name),
+            modifier = Modifier.semantics { heading() },
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold,
+            color = Color.White,
+        )
+        Text(
+            text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
+            style = MaterialTheme.typography.labelLarge,
+            color = Color.White,
         )
     }
 }

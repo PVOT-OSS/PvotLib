@@ -22,10 +22,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.R
-import com.prauga.pvot.catalog.components.AppOfTheDay
-import com.prauga.pvot.catalog.components.MoreTiles
+import com.prauga.pvot.catalog.components.HeroHeight
+import com.prauga.pvot.catalog.components.HomeTiles
+import com.prauga.pvot.catalog.components.SideBySide
 import com.prauga.pvot.catalog.components.StoryHero
 import com.prauga.pvot.catalog.components.TileGap
+import com.prauga.pvot.catalog.components.grownWithText
 import com.prauga.pvot.catalog.components.rememberLinkOpener
 import com.prauga.pvot.catalog.data.model.Story
 import com.prauga.pvot.catalog.data.model.toStories
@@ -76,19 +78,20 @@ fun HomeScreen(label: String, modifier: Modifier = Modifier) {
                 )
             }
             item {
-                LeadStory(
-                    feed = feed,
-                    onOpen = open,
-                    onRetry = {
-                        feed = UiState.Loading
-                        refreshes++
-                    },
-                )
-            }
-            item { AppOfTheDay(open, Modifier.pvotReveal(1)) }
-            item {
                 val stories = (feed as? UiState.Success)?.data.orEmpty()
-                MoreTiles(stories.drop(1), open, Modifier.pvotReveal(2))
+                SideBySide(
+                    gap = TileGap,
+                    second = { HomeTiles(stories.drop(1), open, Modifier.pvotReveal(1)) },
+                ) {
+                    LeadStory(
+                        feed = feed,
+                        onOpen = open,
+                        onRetry = {
+                            feed = UiState.Loading
+                            refreshes++
+                        },
+                    )
+                }
             }
         }
     }
@@ -103,7 +106,7 @@ private fun LeadStory(
     when (feed) {
         is UiState.Loading ->
             PvotSkeleton(
-                modifier = Modifier.fillMaxWidth().height(420.dp),
+                modifier = Modifier.fillMaxWidth().height(HeroHeight.grownWithText()),
                 shape = RoundedCornerShape(28.dp),
             )
         is UiState.Error ->
