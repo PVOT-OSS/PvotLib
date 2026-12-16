@@ -67,6 +67,17 @@ public final class com/prauga/pvot/designsystem/adaptive/PvotWindowWidth : java/
 	public static fun values ()[Lcom/prauga/pvot/designsystem/adaptive/PvotWindowWidth;
 }
 
+public final class com/prauga/pvot/designsystem/components/PvotAboutScreenDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/prauga/pvot/designsystem/components/PvotAboutScreenDefaults;
+	public static final field Maintainer Ljava/lang/String;
+	public final fun issuesUrl (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class com/prauga/pvot/designsystem/components/PvotAboutScreenKt {
+	public static final fun PvotAboutScreen (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+}
+
 public final class com/prauga/pvot/designsystem/components/PvotBottomSheetDefaults {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/components/PvotBottomSheetDefaults;
@@ -390,6 +401,22 @@ public final class com/prauga/pvot/designsystem/components/PvotSegmentedControlD
 
 public final class com/prauga/pvot/designsystem/components/PvotSegmentedControlKt {
 	public static final fun PvotSegmentedControl (Ljava/util/List;ILkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ZLcom/prauga/pvot/designsystem/components/PvotSegmentedControlColors;Landroidx/compose/runtime/Composer;II)V
+}
+
+public abstract interface class com/prauga/pvot/designsystem/components/PvotSettingsScope {
+	public abstract fun group (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun group$default (Lcom/prauga/pvot/designsystem/components/PvotSettingsScope;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public abstract fun item (Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun item$default (Lcom/prauga/pvot/designsystem/components/PvotSettingsScope;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+}
+
+public final class com/prauga/pvot/designsystem/components/PvotSettingsScope$DefaultImpls {
+	public static synthetic fun group$default (Lcom/prauga/pvot/designsystem/components/PvotSettingsScope;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public static synthetic fun item$default (Lcom/prauga/pvot/designsystem/components/PvotSettingsScope;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+}
+
+public final class com/prauga/pvot/designsystem/components/PvotSettingsScreenKt {
+	public static final fun PvotSettingsScreen (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Landroidx/compose/foundation/lazy/LazyListState;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/prauga/pvot/designsystem/components/PvotSheetDetent : java/lang/Enum {
