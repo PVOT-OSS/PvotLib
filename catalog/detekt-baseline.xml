@@ -7,7 +7,6 @@
     <ID>CompositionLocalAllowlist:NewUi.kt:internal val LocalAppIcons = staticCompositionLocalOf { NewIcons }</ID>
     <ID>CompositionLocalAllowlist:NewUi.kt:internal val LocalNewUi = staticCompositionLocalOf { true }</ID>
     <ID>CyclomaticComplexMethod:FeedRepository.kt:FeedRepository$suspend fun getFeedEntries: Result&lt;List&lt;FeedEntry&gt;&gt;</ID>
-    <ID>LongMethod:AboutScreen.kt:@Composable fun AboutScreen</ID>
     <ID>LongMethod:AdaptivePages.kt:@Composable internal fun AdaptivePage</ID>
     <ID>LongMethod:CalendarPages.kt:@Composable internal fun CalendarPage</ID>
     <ID>LongMethod:CallPages.kt:@Composable internal fun CallControlsPage</ID>
@@ -40,9 +39,6 @@
     <ID>LongMethod:RowAndControlPages.kt:@Composable internal fun SettingsRowsPage</ID>
     <ID>LongMethod:RowAndControlPages.kt:@Composable internal fun SwipeRowPage</ID>
     <ID>LongMethod:RowAndControlPages.kt:@Composable internal fun TopBarPage</ID>
-    <ID>MagicNumber:AboutScreen.kt:0.02f</ID>
-    <ID>MagicNumber:AboutScreen.kt:0.34f</ID>
-    <ID>MagicNumber:AboutScreen.kt:0.67f</ID>
     <ID>MagicNumber:CallPages.kt:0xFF3D5A80</ID>
     <ID>MagicNumber:CallPages.kt:0xFFE07A5F</ID>
     <ID>MagicNumber:CallPages.kt:0xFFF2CC8F</ID>

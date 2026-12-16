@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.data.model.PvotApp
+import com.prauga.pvot.catalog.data.model.TileColors
 import com.prauga.pvot.designsystem.effects.pvotGlassRim
 import com.prauga.pvot.designsystem.effects.pvotPressScale
 
@@ -43,8 +44,8 @@ private val TileShape = RoundedCornerShape(TileCorner)
 
 @Composable
 internal fun Tile(
-    app: PvotApp,
-    onOpen: (PvotApp) -> Unit,
+    colors: TileColors,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
 ) {
@@ -54,13 +55,13 @@ internal fun Tile(
             modifier
                 .pvotPressScale(interactionSource)
                 .clip(TileShape)
-                .background(Brush.linearGradient(listOf(app.colors.start, app.colors.end)))
+                .background(Brush.linearGradient(listOf(colors.start, colors.end)))
                 .pvotGlassRim(cornerRadius = TileCorner)
                 .clickable(
                     interactionSource = interactionSource,
                     indication = null,
                     role = Role.Button,
-                    onClick = { onOpen(app) },
+                    onClick = onClick,
                 ),
         content = content,
     )

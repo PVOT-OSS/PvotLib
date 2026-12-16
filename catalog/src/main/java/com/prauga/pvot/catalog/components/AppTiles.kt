@@ -4,7 +4,6 @@
 package com.prauga.pvot.catalog.components
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -14,19 +13,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -37,8 +30,6 @@ import com.prauga.pvot.catalog.data.model.PvotApp
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
 val TileGap: Dp = PvotSpacing.S
-
-private const val FLIP_CAMERA_DISTANCE = 12f
 
 /** One [block] of tiles, twice as wide as it is tall, filled with [apps] in order. */
 @Composable
@@ -85,7 +76,7 @@ fun AppTileBlock(
 
 @Composable
 private fun RowScope.WideTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
-    Tile(app, onOpen, Modifier.weight(1f).fillMaxHeight()) {
+    Tile(app.colors, { onOpen(app) }, Modifier.weight(1f).fillMaxHeight()) {
         EchoGlyph(app, 260.dp)
         Row(
             modifier = Modifier.fillMaxSize().padding(PvotSpacing.L),
@@ -118,42 +109,17 @@ private fun RowScope.WideTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
 
 @Composable
 private fun RowScope.MediumTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
-    val rotation = rememberTileFlip()
-    val showsBack by remember { derivedStateOf { rotation.value > QUARTER_TURN } }
-    val name = stringResource(app.title)
     val tagline = stringResource(app.tagline)
-    Tile(
-        app = app,
-        onOpen = onOpen,
-        modifier =
-            Modifier.weight(1f)
-                .fillMaxHeight()
-                .graphicsLayer {
-                    rotationX = rotation.value
-                    cameraDistance = FLIP_CAMERA_DISTANCE * density
-                }
-                .semantics { contentDescription = "$name, $tagline" },
+    LiveTile(
+        colors = app.colors,
+        description = "${stringResource(app.title)}, $tagline",
+        onClick = { onOpen(app) },
+        modifier = Modifier.weight(1f).fillMaxHeight(),
+        back = { TileNote(tagline, MaterialTheme.typography.titleLarge) },
     ) {
-        Box(Modifier.fillMaxSize().clearAndSetSemantics {}) {
-            if (showsBack) {
-                Text(
-                    text = tagline,
-                    modifier =
-                        Modifier.fillMaxSize()
-                            .graphicsLayer { rotationX = HALF_TURN }
-                            .padding(PvotSpacing.L)
-                            .wrapContentHeight(Alignment.Bottom),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            } else {
-                EchoGlyph(app, 150.dp)
-                Glyph(app, 68.dp, Modifier.padding(PvotSpacing.L))
-                TileName(app, Modifier.align(Alignment.BottomStart).padding(PvotSpacing.L))
-            }
-        }
+        EchoGlyph(app, 150.dp)
+        Glyph(app, 68.dp, Modifier.padding(PvotSpacing.L))
+        TileName(app, Modifier.align(Alignment.BottomStart).padding(PvotSpacing.L))
     }
 }
 
@@ -169,7 +135,7 @@ private fun RowScope.Strips(apps: List<PvotApp>, onOpen: (PvotApp) -> Unit) {
 
 @Composable
 private fun ColumnScope.StripTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
-    Tile(app, onOpen, Modifier.weight(1f).fillMaxWidth()) {
+    Tile(app.colors, { onOpen(app) }, Modifier.weight(1f).fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxSize().padding(horizontal = PvotSpacing.L),
             horizontalArrangement = Arrangement.spacedBy(PvotSpacing.M),
@@ -216,8 +182,8 @@ private fun ColumnScope.SmallPair(apps: List<PvotApp>, onOpen: (PvotApp) -> Unit
 private fun RowScope.SmallTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
     val name = stringResource(app.title)
     Tile(
-        app = app,
-        onOpen = onOpen,
+        colors = app.colors,
+        onClick = { onOpen(app) },
         modifier = Modifier.weight(1f).fillMaxHeight().semantics { contentDescription = name },
     ) {
         Glyph(app, 40.dp, Modifier.align(Alignment.Center))

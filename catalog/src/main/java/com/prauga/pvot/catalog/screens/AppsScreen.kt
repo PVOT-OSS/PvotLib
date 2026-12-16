@@ -3,7 +3,6 @@
 
 package com.prauga.pvot.catalog.screens
 
-import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -20,15 +19,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.prauga.pvot.catalog.R
 import com.prauga.pvot.catalog.components.AppTileBlock
 import com.prauga.pvot.catalog.components.TileBlock
 import com.prauga.pvot.catalog.components.TileGap
 import com.prauga.pvot.catalog.components.randomTileBlocks
+import com.prauga.pvot.catalog.components.rememberLinkOpener
 import com.prauga.pvot.catalog.data.model.PvotApp
 import com.prauga.pvot.designsystem.components.PvotPullToRefreshBox
 import com.prauga.pvot.designsystem.components.PvotScreenDefaults
@@ -54,9 +50,7 @@ fun AppsScreen(label: String, modifier: Modifier = Modifier) {
             shuffling = false
         }
     }
-    val uriHandler = LocalUriHandler.current
-    val context = LocalContext.current
-    val failure = stringResource(R.string.apps_open_failed)
+    val open = rememberLinkOpener()
     PvotPullToRefreshBox(
         isRefreshing = shuffling,
         onRefresh = { shuffling = true },
@@ -80,13 +74,7 @@ fun AppsScreen(label: String, modifier: Modifier = Modifier) {
                 AppTileBlock(
                     block = block,
                     apps = apps,
-                    onOpen = { app ->
-                        try {
-                            uriHandler.openUri(app.storeUrl)
-                        } catch (_: IllegalArgumentException) {
-                            Toast.makeText(context, failure, Toast.LENGTH_SHORT).show()
-                        }
-                    },
+                    onOpen = { open(it.storeUrl) },
                     modifier = Modifier.pvotReveal(index),
                 )
             }
