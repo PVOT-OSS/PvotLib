@@ -27,9 +27,9 @@ public object PvotNavBarDefaults {
     public val LensGrow: DpSize = DpSize(24.dp, 16.dp)
 
     /** Start of the brand gradient behind a selected item. */
-    public val GradientStart: Color = Color(0xFF7A6BFF)
+    public val GradientStart: Color = Color(0xFF8258E6)
     /** End of the brand gradient behind a selected item. */
-    public val GradientEnd: Color = Color(0xFF5A4BFF)
+    public val GradientEnd: Color = Color(0xFF6C44D9)
     /** Fill behind an unselected item; none, so only the selected item is marked. */
     public val CollapsedChipColor: Color = Color.Transparent
     /** Fill behind the bar itself. */

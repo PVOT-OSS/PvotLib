@@ -6,22 +6,22 @@ package com.prauga.pvot.designsystem.theme
 import androidx.compose.ui.graphics.Color
 
 /** Material `primary` of the light Pvot palette. */
-public val PvotPrimaryLight: Color = Color(0xFF5A4BFF)
+public val PvotPrimaryLight: Color = Color(0xFF6C44D9)
 /** Material `onPrimary` of the light Pvot palette. */
 public val PvotOnPrimaryLight: Color = Color(0xFFFFFFFF)
 /** Material `primaryContainer` of the light Pvot palette. */
-public val PvotPrimaryContainerLight: Color = Color(0xFFDDD8FF)
+public val PvotPrimaryContainerLight: Color = Color(0xFFDDD0FF)
 /** Material `onPrimaryContainer` of the light Pvot palette. */
-public val PvotOnPrimaryContainerLight: Color = Color(0xFF160062)
+public val PvotOnPrimaryContainerLight: Color = Color(0xFF4B2E83)
 
 /** Material `primary` of the dark Pvot palette. */
-public val PvotPrimaryDark: Color = Color(0xFF8577FF)
+public val PvotPrimaryDark: Color = Color(0xFF9671F6)
 /** Material `onPrimary` of the dark Pvot palette. */
 public val PvotOnPrimaryDark: Color = Color(0xFF0E0033)
 /** Material `primaryContainer` of the dark Pvot palette. */
-public val PvotPrimaryContainerDark: Color = Color(0xFF3B2DB8)
+public val PvotPrimaryContainerDark: Color = Color(0xFF4B2E83)
 /** Material `onPrimaryContainer` of the dark Pvot palette. */
-public val PvotOnPrimaryContainerDark: Color = Color(0xFFE4E0FF)
+public val PvotOnPrimaryContainerDark: Color = Color(0xFFDDD0FF)
 
 /** Material `secondary` of the light Pvot palette. */
 public val PvotSecondaryLight: Color = Color(0xFF1F6FFF)
@@ -117,14 +117,14 @@ public val PvotInverseSurfaceLight: Color = Color(0xFF313033)
 /** Material `inverseOnSurface` of the light Pvot palette. */
 public val PvotInverseOnSurfaceLight: Color = Color(0xFFF4EFF4)
 /** Material `inversePrimary` of the light Pvot palette. */
-public val PvotInversePrimaryLight: Color = Color(0xFF8577FF)
+public val PvotInversePrimaryLight: Color = Color(0xFFBCA6FF)
 
 /** Material `inverseSurface` of the dark Pvot palette. */
 public val PvotInverseSurfaceDark: Color = Color(0xFFE6E1E6)
 /** Material `inverseOnSurface` of the dark Pvot palette. */
 public val PvotInverseOnSurfaceDark: Color = Color(0xFF313033)
 /** Material `inversePrimary` of the dark Pvot palette. */
-public val PvotInversePrimaryDark: Color = Color(0xFF5A4BFF)
+public val PvotInversePrimaryDark: Color = Color(0xFF6C44D9)
 
 /** Material `scrim` of both Pvot palettes. */
 public val PvotScrim: Color = Color(0xFF000000)

@@ -5,14 +5,14 @@
 -->
 <!-- Generated from design-system by tokensDump. Do not edit. -->
 <resources>
-    <color name="pvot_primary_light">#FF5A4BFF</color>
+    <color name="pvot_primary_light">#FF6C44D9</color>
     <color name="pvot_on_primary_light">#FFFFFFFF</color>
-    <color name="pvot_primary_container_light">#FFDDD8FF</color>
-    <color name="pvot_on_primary_container_light">#FF160062</color>
-    <color name="pvot_primary_dark">#FF8577FF</color>
+    <color name="pvot_primary_container_light">#FFDDD0FF</color>
+    <color name="pvot_on_primary_container_light">#FF4B2E83</color>
+    <color name="pvot_primary_dark">#FF9671F6</color>
     <color name="pvot_on_primary_dark">#FF0E0033</color>
-    <color name="pvot_primary_container_dark">#FF3B2DB8</color>
-    <color name="pvot_on_primary_container_dark">#FFE4E0FF</color>
+    <color name="pvot_primary_container_dark">#FF4B2E83</color>
+    <color name="pvot_on_primary_container_dark">#FFDDD0FF</color>
     <color name="pvot_secondary_light">#FF1F6FFF</color>
     <color name="pvot_on_secondary_light">#FFFFFFFF</color>
     <color name="pvot_secondary_container_light">#FFD6E4FF</color>
@@ -55,10 +55,10 @@
     <color name="pvot_outline_variant_dark">#FF49454E</color>
     <color name="pvot_inverse_surface_light">#FF313033</color>
     <color name="pvot_inverse_on_surface_light">#FFF4EFF4</color>
-    <color name="pvot_inverse_primary_light">#FF8577FF</color>
+    <color name="pvot_inverse_primary_light">#FFBCA6FF</color>
     <color name="pvot_inverse_surface_dark">#FFE6E1E6</color>
     <color name="pvot_inverse_on_surface_dark">#FF313033</color>
-    <color name="pvot_inverse_primary_dark">#FF5A4BFF</color>
+    <color name="pvot_inverse_primary_dark">#FF6C44D9</color>
     <color name="pvot_scrim">#FF000000</color>
     <color name="pvot_success_light">#FF137A3F</color>
     <color name="pvot_on_success_light">#FFFFFFFF</color>
