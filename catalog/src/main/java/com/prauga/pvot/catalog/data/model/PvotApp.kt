@@ -8,13 +8,16 @@ import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
 import com.prauga.pvot.catalog.R
 
-private val Blue = Color(0xFF1668D2)
-private val Sky = Color(0xFF0B6FA8)
-private val Indigo = Color(0xFF5848F8)
-private val Violet = Color(0xFF6A4FD8)
-private val Green = Color(0xFF12803A)
-private val Teal = Color(0xFF00696E)
-private val Ink = Color(0xFF26262B)
+/** The light a tile is lit with: [start] at the top left, falling to [end] behind its name. */
+data class TileColors(val start: Color, val end: Color)
+
+private val Blue = TileColors(Color(0xFF3D8FF2), Color(0xFF0B4FC4))
+private val Sky = TileColors(Color(0xFF1C93CC), Color(0xFF075E9C))
+private val Indigo = TileColors(Color(0xFF7E6FFA), Color(0xFF3B28D9))
+private val Violet = TileColors(Color(0xFF9A70EE), Color(0xFF5B30C9))
+private val Green = TileColors(Color(0xFF2A9E58), Color(0xFF0A6B33))
+private val Teal = TileColors(Color(0xFF1B9488), Color(0xFF005A63))
+private val Ink = TileColors(Color(0xFF5A5A6B), Color(0xFF17171C))
 
 /** An app published on the Play Store, in the order the Apps tab shows them. */
 enum class PvotApp(
@@ -22,7 +25,7 @@ enum class PvotApp(
     @param:StringRes val title: Int,
     @param:StringRes val tagline: Int,
     @param:DrawableRes val icon: Int,
-    val color: Color,
+    val colors: TileColors,
 ) {
     Messages(
         "org.prauga.messages",

@@ -4,8 +4,9 @@
 package com.prauga.pvot.catalog.components
 
 import android.provider.Settings
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -23,7 +24,7 @@ import kotlinx.coroutines.delay
 internal const val QUARTER_TURN = 90f
 internal const val HALF_TURN = 180f
 
-private const val FLIP_MILLIS = 600
+private const val FLIP_DAMPING = 0.7f
 private const val BACK_MILLIS = 4_000L
 private const val MIN_FRONT_MILLIS = 5_000L
 private const val MAX_FRONT_MILLIS = 16_000L
@@ -52,7 +53,7 @@ internal fun rememberTileFlip(): State<Float> {
     }
     return animateFloatAsState(
         targetValue = if (back) HALF_TURN else 0f,
-        animationSpec = tween(FLIP_MILLIS),
+        animationSpec = spring(dampingRatio = FLIP_DAMPING, stiffness = Spring.StiffnessLow),
         label = "tileFlip",
     )
 }

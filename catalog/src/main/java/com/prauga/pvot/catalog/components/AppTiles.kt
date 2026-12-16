@@ -18,8 +18,12 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
@@ -37,16 +42,23 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.data.model.PvotApp
+import com.prauga.pvot.designsystem.effects.pvotGlassRim
 import com.prauga.pvot.designsystem.effects.pvotPressScale
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
 val TileGap: Dp = PvotSpacing.S
 
 private const val FLIP_CAMERA_DISTANCE = 12f
+private const val ECHO_TILT = -14f
+private const val ECHO_ALPHA = 0.14f
+
+private val TileCorner = 28.dp
+private val TileShape = RoundedCornerShape(TileCorner)
 
 /** One [block] of tiles, twice as wide as it is tall, filled with [apps] in order. */
 @Composable
@@ -86,31 +98,32 @@ fun AppTileBlock(
 @Composable
 private fun RowScope.WideTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
     Tile(app, onOpen, Modifier.weight(1f).fillMaxHeight()) {
+        EchoGlyph(app, 260.dp)
         Row(
             modifier = Modifier.fillMaxSize().padding(PvotSpacing.L),
             horizontalArrangement = Arrangement.spacedBy(PvotSpacing.L),
-            verticalAlignment = Alignment.CenterVertically,
         ) {
-            AppIcon(app, 88.dp)
             Column(
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).align(Alignment.Bottom),
                 verticalArrangement = Arrangement.spacedBy(PvotSpacing.XS),
             ) {
                 Text(
                     text = stringResource(app.title),
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
                     color = Color.White,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = stringResource(app.tagline),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyLarge,
                     color = Color.White,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+            Glyph(app, 104.dp)
         }
     }
 }
@@ -140,14 +153,17 @@ private fun RowScope.MediumTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
                     modifier =
                         Modifier.fillMaxSize()
                             .graphicsLayer { rotationX = HALF_TURN }
-                            .padding(PvotSpacing.M),
-                    style = MaterialTheme.typography.titleMedium,
+                            .padding(PvotSpacing.L)
+                            .wrapContentHeight(Alignment.Bottom),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
                     color = Color.White,
                     overflow = TextOverflow.Ellipsis,
                 )
             } else {
-                AppIcon(app, 72.dp, Modifier.align(Alignment.Center))
-                TileName(app, Modifier.align(Alignment.BottomStart).padding(PvotSpacing.M))
+                EchoGlyph(app, 150.dp)
+                Glyph(app, 68.dp, Modifier.padding(PvotSpacing.L))
+                TileName(app, Modifier.align(Alignment.BottomStart).padding(PvotSpacing.L))
             }
         }
     }
@@ -167,11 +183,11 @@ private fun RowScope.Strips(apps: List<PvotApp>, onOpen: (PvotApp) -> Unit) {
 private fun ColumnScope.StripTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
     Tile(app, onOpen, Modifier.weight(1f).fillMaxWidth()) {
         Row(
-            modifier = Modifier.fillMaxSize().padding(horizontal = PvotSpacing.M),
-            horizontalArrangement = Arrangement.spacedBy(PvotSpacing.S),
+            modifier = Modifier.fillMaxSize().padding(horizontal = PvotSpacing.L),
+            horizontalArrangement = Arrangement.spacedBy(PvotSpacing.M),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            AppIcon(app, 40.dp)
+            Glyph(app, 36.dp)
             TileName(app, Modifier.weight(1f))
         }
     }
@@ -202,7 +218,7 @@ private fun RowScope.SmallTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
         onOpen = onOpen,
         modifier = Modifier.weight(1f).fillMaxHeight().semantics { contentDescription = name },
     ) {
-        AppIcon(app, 48.dp, Modifier.align(Alignment.Center))
+        Glyph(app, 40.dp, Modifier.align(Alignment.Center))
     }
 }
 
@@ -218,8 +234,9 @@ private fun Tile(
         modifier =
             modifier
                 .pvotPressScale(interactionSource)
-                .clip(MaterialTheme.shapes.large)
-                .background(app.color)
+                .clip(TileShape)
+                .background(Brush.linearGradient(listOf(app.colors.start, app.colors.end)))
+                .pvotGlassRim(cornerRadius = TileCorner)
                 .clickable(
                     interactionSource = interactionSource,
                     indication = null,
@@ -235,7 +252,8 @@ private fun TileName(app: PvotApp, modifier: Modifier = Modifier) {
     Text(
         text = stringResource(app.title),
         modifier = modifier,
-        style = MaterialTheme.typography.titleSmall,
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.SemiBold,
         color = Color.White,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
@@ -243,10 +261,27 @@ private fun TileName(app: PvotApp, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun AppIcon(app: PvotApp, size: Dp, modifier: Modifier = Modifier) {
+private fun Glyph(app: PvotApp, size: Dp, modifier: Modifier = Modifier) {
     Image(
         painter = painterResource(app.icon),
         contentDescription = null,
-        modifier = modifier.size(size).clip(MaterialTheme.shapes.medium),
+        modifier = modifier.size(size),
+    )
+}
+
+/** The glyph again, large and faint, running off the tile's corner. */
+@Composable
+private fun BoxScope.EchoGlyph(app: PvotApp, size: Dp) {
+    Image(
+        painter = painterResource(app.icon),
+        contentDescription = null,
+        modifier =
+            Modifier.align(Alignment.BottomEnd)
+                .offset(x = size / 4, y = size / 4)
+                .requiredSize(size)
+                .graphicsLayer {
+                    rotationZ = ECHO_TILT
+                    alpha = ECHO_ALPHA
+                },
     )
 }
