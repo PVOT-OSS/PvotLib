@@ -22,8 +22,9 @@ import androidx.compose.ui.unit.Dp
  * bar.
  *
  * The bar turns compact only once the content has really scrolled a short way toward its end, and
- * back only once it has scrolled the same way back, reached its top, or the screen changed. A nudge,
- * a drag on a list too short to scroll, or a finger resting on the list never makes it flicker.
+ * back only once it has scrolled the same way back, reached its top, or the screen changed. A
+ * nudge, a drag on a list too short to scroll, or a finger resting on the list never makes it
+ * flicker.
  */
 @Stable
 public class PvotCompactNavState internal constructor(private val thresholdPx: Float) {
@@ -66,8 +67,8 @@ public class PvotCompactNavState internal constructor(private val thresholdPx: F
 
 /**
  * A [PvotCompactNavState] that turns compact after [threshold] of scrolling toward the end, and
- * full again after the same scrolling back, at the top of the list, or when [resetKey] (the
- * current destination) changes.
+ * full again after the same scrolling back, at the top of the list, or when [resetKey] (the current
+ * destination) changes.
  *
  * @param resetKey The current destination; a change shows the full bar
  * @param threshold How far the content must scroll in one direction before the bar changes
@@ -82,4 +83,3 @@ public fun rememberPvotCompactNavState(
     LaunchedEffect(resetKey) { state.expand() }
     return state
 }
-

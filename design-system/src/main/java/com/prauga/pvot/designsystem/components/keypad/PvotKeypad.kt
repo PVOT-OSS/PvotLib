@@ -312,5 +312,3 @@ private fun KeypadKey(
         }
     }
 }
-
-/** Opacity of the onSurface fill under a held key. */

@@ -192,12 +192,15 @@ public object PvotGlassDefaults {
 
     /**
      * The intensity of full glass: a deep blur under a dark, smoky tint of the ground, with the
-     * color behind lifted a little and a hairline rim, as the bars of the best Android apps draw it.
-     * There is no refraction at the edge; the lens is kept for a thumb lifted under the finger.
+     * color behind lifted a little and a hairline rim, as the bars of the best Android apps draw
+     * it. There is no refraction at the edge; the lens is kept for a thumb lifted under the finger.
      */
     public const val GlassIntensity: Float = 1f
 
-    /** The blur of [GlassIntensity]: soft enough that shapes behind the glass still read, as X draws it. */
+    /**
+     * The blur of [GlassIntensity]: soft enough that shapes behind the glass still read, as X draws
+     * it.
+     */
     public val GlassBlur: Dp = 16.dp
 
     /** How much of the ground's color tints the glass at [GlassIntensity]. */
@@ -334,8 +337,8 @@ public object PvotGlassDefaults {
      * blur deepens from [FrostBlur] to [GlassBlur] and the tint turns from a surface-colored frost
      * into the ground's own color, so the glass darkens what passes under it rather than milking
      * it. A [base] with its own tint (a [PvotGlassMaterial.Regular] or [PvotGlassMaterial.Thick]
-     * glass carrying text) keeps that tint, so its text stays readable. At [SolidIntensity] there is
-     * no blur either: the glass is an opaque surface that costs nothing.
+     * glass carrying text) keeps that tint, so its text stays readable. At [SolidIntensity] there
+     * is no blur either: the glass is an opaque surface that costs nothing.
      *
      * @param intensity How much glass, 0 to 1
      * @param base The style at full intensity
@@ -358,7 +361,12 @@ public object PvotGlassDefaults {
         val frostAt = (i / FrostedIntensity).coerceIn(0f, 1f)
         return solidStyle(base, surface)
             .copy(
-                fillColor = lerp(lerp(surface.copy(alpha = NoBlurFillAlpha), frost, frostAt), glassTint, toGlass),
+                fillColor =
+                    lerp(
+                        lerp(surface.copy(alpha = NoBlurFillAlpha), frost, frostAt),
+                        glassTint,
+                        toGlass,
+                    ),
                 frost = FrostBlur + (GlassBlur - FrostBlur) * toGlass,
                 frostMix = 1f,
                 saturation = 1f + (GlassSaturation - 1f) * toGlass,
@@ -450,14 +458,11 @@ public object PvotGlassDefaults {
     /** How a glass control swells under the finger: firm, settles quickly. */
     public val PressSpring: SpringSpec<Float> = spring(dampingRatio = 1f, stiffness = 515f)
 
-    /** How a glass control eases back when let go: critically damped, so it settles without overshooting. */
+    /**
+     * How a glass control eases back when let go: critically damped, so it settles without
+     * overshooting.
+     */
     public val ReleaseSpring: SpringSpec<Float> = spring(dampingRatio = 1f, stiffness = 320f)
-
-    /** Elevation of the shadow that lifts glass controls off the content behind them. */
-    public val ShadowElevation: Dp = 12.dp
-
-    /** Opacity of that shadow, kept soft so the glass floats rather than sits heavy. */
-    public const val ShadowAlpha: Float = 0.18f
 }
 
 /**

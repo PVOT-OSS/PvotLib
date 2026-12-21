@@ -6,117 +6,70 @@ package com.prauga.pvot.designsystem.components.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import com.prauga.pvot.designsystem.motion.PvotDurations
-import kotlin.math.sin
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 
 /** Defaults for [PvotGlowBackground]. */
 public object PvotGlowBackgroundDefaults {
-    /** How strong the accent's pool of light is at its centre. */
-    public const val PrimaryAlpha: Float = 0.42f
+    /** How much of the accent tints the very top of the screen. */
+    public const val TopAlpha: Float = 0.27f
 
-    /** How strong the partner's pool of light is at its centre. */
-    public const val SecondaryAlpha: Float = 0.32f
-
-    /** How far each pool reaches, as a share of the screen's width. */
-    public const val Reach: Float = 1.05f
-
-    /** How far down the screen the glow can reach, as a share of its height, before it is gone. */
-    public const val MaxDepth: Float = 0.55f
-
-    /** How much each pool swells and drifts during a breath, as a share of its reach. */
-    public const val Breath: Float = 0.08f
+    /**
+     * How far down the tint reaches, from the top edge. A fixed length rather than a share of the
+     * screen, so it is the same height on every screen and every device.
+     */
+    public val Depth: Dp = 420.dp
 }
 
 /**
- * The Pvot background: the theme's near-neutral ground with a soft light in the accent and its
- * partner at the top of the screen, fading to plain ground well before the middle.
+ * The Pvot background: the theme's near-neutral ground with one tint of the accent at the top of
+ * the screen, easing out to plain ground well before the middle.
  *
- * This is the light the glass is lit by. Glass at the top of a screen (the top bar, the first
- * cards) frosts it into a gentle wash of colour; everything below sits on the calm ground. The
- * light breathes very slowly, so a still screen feels alive without anything moving you would
- * notice, and stands still when animations are off or the device asks for less glass.
+ * It is a single hue in a single straight fall: no pools, no second colour, nothing that moves.
+ * That keeps every screen identical at the top and lets the content and the glass over it carry the
+ * personality. Glass at the top of a screen (the top bar, the first cards) frosts the tint into a
+ * quiet wash; everything below sits on calm ground.
  *
  * [PvotScreenScaffold][com.prauga.pvot.designsystem.components.PvotScreenScaffold] draws it by
  * default; put it inside a glass backdrop, under the content, when building a screen by hand.
  *
  * @param modifier Modifier for the background; give it the size to fill
- * @param primary The colour of the larger pool, at the top start
- * @param secondary The colour of the smaller pool, at the top end
- * @param base The ground under the light, the screen's background
- * @param motion How the light moves; [PvotBackgroundMotion.Still] holds it at rest
+ * @param tint The colour at the top, the accent by default
+ * @param base The ground under the tint, the screen's background
+ * @param depth How far down the tint reaches
  */
 @Composable
 public fun PvotGlowBackground(
     modifier: Modifier = Modifier,
-    primary: Color = MaterialTheme.colorScheme.primary,
-    secondary: Color = MaterialTheme.colorScheme.secondary,
+    tint: Color = MaterialTheme.colorScheme.primary,
     base: Color = MaterialTheme.colorScheme.background,
-    motion: PvotBackgroundMotion = PvotBackgroundDefaults.motion(),
+    depth: Dp = PvotGlowBackgroundDefaults.Depth,
 ) {
-    var phase by remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(motion) {
-        if (motion == PvotBackgroundMotion.Still) {
-            phase = 0f
-            return@LaunchedEffect
-        }
-        val start = withFrameNanos { it }
-        var last = 0L
-        while (true) {
-            withFrameNanos { now ->
-                PvotBackgroundDefaults.stepPhase(
-                        now,
-                        start,
-                        last,
-                        PvotBackgroundDefaults.SlowFrameMillis,
-                        PvotDurations.GlowBreath,
-                    )
-                    ?.let {
-                        last = now
-                        phase = it
-                    }
-            }
-        }
-    }
     Canvas(modifier) {
         drawRect(base)
-        val d = PvotGlowBackgroundDefaults
-        val breath = sin(phase)
-        pool(
-            primary.copy(alpha = primary.alpha * d.PrimaryAlpha),
-            Offset(size.width * (0.12f + 0.04f * breath), 0f),
-            size.width * d.Reach * (1f + d.Breath * breath),
-        )
-        pool(
-            secondary.copy(alpha = secondary.alpha * d.SecondaryAlpha),
-            Offset(size.width * (0.92f - 0.04f * breath), size.height * 0.04f),
-            size.width * d.Reach * 0.8f * (1f - d.Breath * breath),
+        val end = depth.toPx().coerceAtMost(size.height)
+        val top = tint.alpha * PvotGlowBackgroundDefaults.TopAlpha
+        // Several stops, eased: a straight two-stop fall shows as a band edge on a dark screen.
+        drawRect(
+            brush =
+                Brush.verticalGradient(
+                    0f to tint.copy(alpha = top),
+                    MidStop to tint.copy(alpha = top * MidFade),
+                    LateStop to tint.copy(alpha = top * LateFade),
+                    1f to tint.copy(alpha = 0f),
+                    startY = 0f,
+                    endY = end,
+                ),
+            size = Size(size.width, end),
         )
     }
 }
 
-private fun DrawScope.pool(color: Color, center: Offset, reach: Float) {
-    val radius = reach.coerceAtMost(size.height * PvotGlowBackgroundDefaults.MaxDepth)
-    drawCircle(
-        brush =
-            Brush.radialGradient(
-                0f to color,
-                0.45f to color.copy(alpha = color.alpha * 0.45f),
-                1f to color.copy(alpha = 0f),
-                center = center,
-                radius = radius,
-            ),
-        radius = radius,
-        center = center,
-    )
-}
+private const val MidStop = 0.35f
+private const val MidFade = 0.6f
+private const val LateStop = 0.7f
+private const val LateFade = 0.2f

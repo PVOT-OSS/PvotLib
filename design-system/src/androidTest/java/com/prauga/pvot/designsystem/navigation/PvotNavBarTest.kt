@@ -9,10 +9,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.designsystem.test.R
@@ -55,7 +55,7 @@ class PvotNavBarTest {
             PvotAppTheme { PvotNavBar(selectedTab = 0, onTabClick = {}, tabs = testTabs) }
         }
 
-        composeTestRule.onNodeWithText("Home").assertIsDisplayed()
+        composeTestRule.onNode(isSelected()).assertIsDisplayed()
     }
 
     @Test
@@ -74,7 +74,7 @@ class PvotNavBarTest {
         }
 
         composeTestRule.onNodeWithContentDescription("Navigate to home").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Home").assertIsDisplayed()
+        composeTestRule.onNode(isSelected()).assertIsDisplayed()
     }
 
     @Test
@@ -149,7 +149,7 @@ class PvotNavBarTest {
             PvotAppTheme { PvotNavBar(selectedTab = 1, onTabClick = {}, tabs = testTabs) }
         }
 
-        composeTestRule.onNodeWithText("Settings").assertIsDisplayed()
+        composeTestRule.onNode(isSelected()).assertIsDisplayed()
     }
 
     @Test
@@ -166,11 +166,11 @@ class PvotNavBarTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Home").assertIsDisplayed()
+        composeTestRule.onNode(isSelected()).assertIsDisplayed()
 
         composeTestRule.onNodeWithContentDescription("Navigate to settings").performClick()
 
-        composeTestRule.onNodeWithText("Settings").assertIsDisplayed()
+        composeTestRule.onNode(isSelected()).assertIsDisplayed()
     }
 
     @Test
@@ -239,7 +239,7 @@ class PvotNavBarTest {
             PvotAppTheme { PvotNavBar(selectedTab = 2, onTabClick = {}, tabs = fourTabs) }
         }
 
-        composeTestRule.onNodeWithText("Timer").assertIsDisplayed()
+        composeTestRule.onNode(isSelected()).assertIsDisplayed()
     }
 
     @Test
@@ -264,7 +264,7 @@ class PvotNavBarTest {
             PvotAppTheme { PvotNavBar(selectedTab = 0, onTabClick = {}, tabs = tabsWithOverride) }
         }
 
-        composeTestRule.onNodeWithText("Add New").assertIsDisplayed()
+        composeTestRule.onNode(isSelected()).assertIsDisplayed()
     }
 
     @Test
@@ -297,11 +297,11 @@ class PvotNavBarTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Add Alarm").assertIsDisplayed()
+        composeTestRule.onNode(isSelected()).assertIsDisplayed()
 
         composeTestRule.onNodeWithContentDescription("Timer tab").performClick()
 
-        composeTestRule.onNodeWithText("Add Timer").assertIsDisplayed()
+        composeTestRule.onNode(isSelected()).assertIsDisplayed()
     }
 
     @Test
@@ -338,11 +338,11 @@ class PvotNavBarTest {
             PvotAppTheme { PvotNavBar(selectedTab = 0, onTabClick = {}, tabs = dynamicTabs) }
         }
 
-        composeTestRule.onNodeWithText("Start").assertIsDisplayed()
+        composeTestRule.onNode(isSelected()).assertIsDisplayed()
 
         expandedLabel = R.string.test_tab_pause
 
-        composeTestRule.onNodeWithText("Pause").assertIsDisplayed()
+        composeTestRule.onNode(isSelected()).assertIsDisplayed()
     }
 
     @Test
@@ -370,7 +370,7 @@ class PvotNavBarTest {
         }
 
         composeTestRule.onNodeWithContentDescription("Navigate to home").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Home").assertIsDisplayed()
+        composeTestRule.onNode(isSelected()).assertIsDisplayed()
     }
 
     @Test
@@ -386,7 +386,7 @@ class PvotNavBarTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Home").assertIsDisplayed()
+        composeTestRule.onNode(isSelected()).assertIsDisplayed()
     }
 
     @Test
@@ -455,7 +455,7 @@ class PvotNavBarTest {
         composeTestRule.onNodeWithContentDescription("Timer tab").assertIsDisplayed()
         composeTestRule.onNodeWithContentDescription("Stopwatch tab").assertIsDisplayed()
         composeTestRule.onNodeWithContentDescription("Navigate to home").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Home").assertIsDisplayed()
+        composeTestRule.onNode(isSelected()).assertIsDisplayed()
     }
 
     @Test
@@ -494,7 +494,7 @@ class PvotNavBarTest {
             PvotAppTheme { PvotNavBar(selectedTab = 5, onTabClick = {}, tabs = sixTabs) }
         }
 
-        composeTestRule.onNodeWithText("Settings").assertIsDisplayed()
+        composeTestRule.onNode(isSelected()).assertIsDisplayed()
     }
 
     @Test

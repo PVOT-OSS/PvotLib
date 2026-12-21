@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -39,6 +40,7 @@ internal val HeroHeight = 236.dp
 private const val ECHO_ALPHA = 0.16f
 private const val CHIP_ALPHA = 0.28f
 private const val DOT_ALPHA = 0.4f
+private const val SERIES_ALPHA = 0.85f
 
 private val PartColors =
     listOf(TilePalette.Sky, TilePalette.Blue, TilePalette.Violet, TilePalette.Indigo)
@@ -83,38 +85,38 @@ private fun StoryPage(story: Story, part: StoryPart, page: Int, onOpen: (String)
     val colors = PartColors[PartColors.lastIndex - fromLast % PartColors.size]
     Tile(colors, { onOpen(part.entry.link) }, Modifier.fillMaxSize()) {
         if (part.number != null) PartNumber(part.number)
-        TileChip(
-            text =
-                listOfNotNull(part.entry.category, formatDate(part.entry.published))
-                    .joinToString(" · "),
-            modifier = Modifier.padding(PvotSpacing.L),
-        )
-        Column(
-            modifier = Modifier.align(Alignment.BottomStart).padding(PvotSpacing.L),
-            verticalArrangement = Arrangement.spacedBy(PvotSpacing.XS),
-        ) {
-            if (story.series != null && part.number != null) {
+        // One column, so a large text size pushes the chip and the words apart, never into each
+        // other.
+        Column(modifier = Modifier.fillMaxSize().padding(PvotSpacing.L)) {
+            TileChip(
+                text =
+                    listOfNotNull(part.entry.category, formatDate(part.entry.published))
+                        .joinToString(" · "),
+            )
+            Spacer(Modifier.weight(1f))
+            Column(verticalArrangement = Arrangement.spacedBy(PvotSpacing.XS)) {
+                if (story.series != null && part.number != null) {
+                    Text(
+                        text = stringResource(R.string.home_part, story.series, part.number),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Color.White.copy(alpha = SERIES_ALPHA),
+                    )
+                }
                 Text(
-                    text = stringResource(R.string.home_part, story.series, part.number),
-                    style = MaterialTheme.typography.labelMedium,
+                    text = part.title,
+                    style = MaterialTheme.typography.headlineMedium,
                     color = Color.White,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = part.entry.summary,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.White,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
-            Text(
-                text = part.title,
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold,
-                color = Color.White,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = part.entry.summary,
-                style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
         }
     }
 }

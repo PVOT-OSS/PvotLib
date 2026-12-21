@@ -19,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.BuildConfig
@@ -130,9 +129,8 @@ private fun TileText(title: String, text: String, modifier: Modifier = Modifier)
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
             color = Color.White,
-            maxLines = 4,
+            maxLines = 3,
             overflow = TextOverflow.Ellipsis,
         )
         Text(

@@ -41,7 +41,6 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.dp
 import com.prauga.pvot.designsystem.effects.PvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassDefaults
 import com.prauga.pvot.designsystem.effects.pvotGlass
@@ -373,7 +372,7 @@ private fun BoxScope.Thumb(
                                 lift,
                                 PvotGlassDefaults.LensStyle.copy(
                                     fillColor =
-                                        color.copy(alpha = PvotSliderDefaults.LensTintAlpha)
+                                        color.copy(alpha = PvotSliderDefaults.LensTintAlpha),
                                 ),
                             ),
                         )
@@ -383,11 +382,6 @@ private fun BoxScope.Thumb(
                 )
                 .drawBehind {
                     val radius = size.minDimension / 2f
-                    drawCircle(
-                        Color.Black.copy(alpha = 0.18f * face),
-                        radius + 1.5.dp.toPx(),
-                        center + Offset(0f, 0.5.dp.toPx()),
-                    )
                     drawCircle(color.copy(alpha = color.alpha * face), radius)
                 }
                 .then(if (lift > 0f) Modifier.pvotGlassRim(alpha = lift) else Modifier),

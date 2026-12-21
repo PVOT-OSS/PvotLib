@@ -10,10 +10,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * The only corner radii Pvot uses: 12, 14, 16 and 18dp. Nothing is rounder than 18dp except a
- * true circle or capsule; larger radii make a surface look inflated and cartoonish. Use these for
- * a radius a component needs as a `Dp` (a glass surface, a drawn rounded rect); use [PvotShapes]
- * for a `Shape`.
+ * The only corner radii Pvot uses: 12, 14, 16 and 18dp. Nothing is rounder than 18dp except a true
+ * circle or capsule; larger radii make a surface look inflated and cartoonish. Use these for a
+ * radius a component needs as a `Dp` (a glass surface, a drawn rounded rect); use [PvotShapes] for
+ * a `Shape`.
  */
 public object PvotCorners {
     /** 12dp: small elements, such as chips, swatches and skeleton placeholders. */

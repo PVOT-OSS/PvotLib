@@ -9,8 +9,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.components.AppTileBlock
+import com.prauga.pvot.catalog.components.ScreenTitle
 import com.prauga.pvot.catalog.components.TileBlock
 import com.prauga.pvot.catalog.components.TileGap
 import com.prauga.pvot.catalog.components.randomTileBlocks
@@ -64,11 +63,7 @@ fun AppsScreen(label: String, modifier: Modifier = Modifier) {
             verticalArrangement = Arrangement.spacedBy(TileGap),
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onBackground,
-                )
+                ScreenTitle(label)
             }
             itemsIndexed(blocks, key = { index, _ -> "$seed-$index" }) { index, (block, apps) ->
                 AppTileBlock(

@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -326,8 +325,7 @@ public fun PvotDialogAction(
         when (style) {
             PvotDialogActionStyle.Primary -> colors.primary to colors.onPrimary
             PvotDialogActionStyle.Destructive -> colors.error to colors.onError
-            PvotDialogActionStyle.Neutral ->
-                colors.surfaceContainerHighest to colors.onSurface
+            PvotDialogActionStyle.Neutral -> colors.surfaceContainerHighest to colors.onSurface
         }
     val interactionSource = remember { MutableInteractionSource() }
     Box(

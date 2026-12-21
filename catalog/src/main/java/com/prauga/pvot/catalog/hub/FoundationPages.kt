@@ -31,7 +31,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -52,16 +51,13 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.R
-import com.prauga.pvot.catalog.components.AccentPicker
 import com.prauga.pvot.catalog.components.GlassPanel
-import com.prauga.pvot.catalog.utils.PreferencesManager
 import com.prauga.pvot.designsystem.components.PvotCard
 import com.prauga.pvot.designsystem.components.PvotSkeleton
 import com.prauga.pvot.designsystem.components.textfield.PvotTextField
 import com.prauga.pvot.designsystem.motion.PvotDurations
 import com.prauga.pvot.designsystem.motion.PvotMotion
 import com.prauga.pvot.designsystem.motion.pvotReveal
-import com.prauga.pvot.designsystem.theme.PvotCorners
 import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
@@ -117,21 +113,19 @@ private fun Color.hex(): String = "#%06X".format(toArgb() and 0xFFFFFF)
 @Composable
 internal fun ColorsPage(onBack: () -> Unit) {
     val copy = rememberCopier()
-    val accent by PreferencesManager.accent.collectAsState()
     val scheme = MaterialTheme.colorScheme
     DetailPage(
         title = "Color",
         summary =
-            "Pvot is dark only. Pick an accent and every Material role is derived from it: " +
-                "near-neutral surfaces with a faint tint of the hue, and colour where it matters. " +
+            "Pvot is dark only, in one accent, Lilac. Every Material role is derived from it: " +
+                "near-neutral surfaces with a faint tint of the hue, and colour where it " +
+                "matters. " +
                 "Tap a swatch to copy its hex.",
         onBack = onBack,
         code =
-            "PvotAppTheme(accent = PvotAccent.Teal) {\n    // MaterialTheme.colorScheme.primary is Teal\n}",
+            "PvotAppTheme(accent = PvotAccent.Teal) {\n" +
+                "    // MaterialTheme.colorScheme.primary is Teal\n}",
     ) {
-        DemoSection(title = "Accent", framed = false) {
-            AccentPicker(selected = accent, onSelect = PreferencesManager::setAccent)
-        }
         swatches(scheme).forEach { (group, items) ->
             DemoSection(title = group, framed = false) {
                 items.chunked(2).forEach { pair ->
@@ -256,7 +250,8 @@ internal fun ShapeSpacingPage(onBack: () -> Unit) {
         title = "Shape & spacing",
         summary =
             "Corners come in four radii only, 12, 14, 16 and 18dp, plus the circle; nothing is " +
-                "rounder than 18dp. Use PvotShapes or PvotCorners for corners and PvotSpacing for gaps.",
+                "rounder than 18dp. Use PvotShapes or PvotCorners for corners and PvotSpacing for " +
+                "gaps.",
         onBack = onBack,
         code =
             "Box(\n    Modifier\n        .padding(PvotSpacing.L)\n        .clip(PvotShapes.Card)\n)",

@@ -25,8 +25,8 @@ import androidx.compose.ui.platform.LocalContext
  *
  * Pvot is dark only. The background and surfaces are near-neutral greys with a faint tint of the
  * accent, so a blue app reads a little cool and an orange one a little warm, but no surface ever
- * turns into the accent. The accent itself fills `primary`; its partner fills `secondary`; its
- * soft tone fills `tertiary`. Containers mix each hue into the base surface.
+ * turns into the accent. The accent itself fills `primary`; its partner fills `secondary`; its soft
+ * tone fills `tertiary`. Containers mix each hue into the base surface.
  *
  * @param accent The accent to derive the scheme from
  */
@@ -138,15 +138,17 @@ public object PvotThemeDefaults {
         if (usingDynamicColor(dynamicColor)) dynamicDarkColorScheme(LocalContext.current)
         else pvotColorScheme(accent)
 
-    /** The success and warning roles. They keep the Pvot hues under every accent and dynamic color. */
+    /**
+     * The success and warning roles. They keep the Pvot hues under every accent and dynamic color.
+     */
     public fun extendedColors(): PvotExtendedColors = PvotDefaultExtendedColors
 }
 
 /**
  * Applies the Pvot design system to [content].
  *
- * Pvot is dark only: there is no light arrangement to choose. Pick an [accent] and the whole
- * scheme is derived from it; change it at run time and every role eases to the new hue. Wraps
+ * Pvot is dark only: there is no light arrangement to choose. Pick an [accent] and the whole scheme
+ * is derived from it; change it at run time and every role eases to the new hue. Wraps
  * [MaterialTheme] and additionally provides the accent and whether dynamic color is in effect,
  * which Pvot components read for their defaults:
  * ```

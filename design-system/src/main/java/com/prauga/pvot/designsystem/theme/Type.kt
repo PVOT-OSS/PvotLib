@@ -25,8 +25,8 @@ private fun jakarta(weight: Int): Font =
     )
 
 /**
- * Plus Jakarta Sans, the Pvot typeface: a friendly geometric sans with open counters, bundled as one
- * variable font (SIL Open Font License; see `THIRD_PARTY_NOTICES.md`).
+ * Plus Jakarta Sans, the Pvot typeface: a friendly geometric sans with open counters, bundled as
+ * one variable font (SIL Open Font License; see `THIRD_PARTY_NOTICES.md`).
  */
 public val PvotFontFamily: FontFamily =
     FontFamily(jakarta(400), jakarta(500), jakarta(600), jakarta(700), jakarta(800))
@@ -48,8 +48,8 @@ private fun style(
 /**
  * The Pvot type scale, in Plus Jakarta Sans.
  *
- * Display and headline sizes are bold and tracked tight, so a screen title has real presence; titles
- * are semi-bold; body text is regular with a little air. Use tabular figures
+ * Display and headline sizes are bold and tracked tight, so a screen title has real presence;
+ * titles are semi-bold; body text is regular with a little air. Use tabular figures
  * (`fontFeatureSettings = "tnum"`) for numbers that change.
  */
 public val PvotTypography: Typography =

@@ -26,7 +26,6 @@ import com.prauga.pvot.designsystem.theme.PvotSpacing
  * @param expandedWidth Fixed width for a selected item, or [Dp.Unspecified] to fit its content
  * @param minExpandedWidth Floor for a selected item's width, or [Dp.Unspecified] for none
  * @param maxExpandedWidth Ceiling for a selected item's width, or [Dp.Unspecified] for none
- * @param barShadowElevation Elevation of the bar's drop shadow
  * @param cornerRadius Corner radius of the bar
  * @param itemCornerRadius Corner radius of a selected item
  * @param collapsedIconSize Icon size while unselected
@@ -52,7 +51,6 @@ public data class PvotNavBarSizes(
     val expandedWidth: Dp = Dp.Unspecified,
     val minExpandedWidth: Dp = Dp.Unspecified,
     val maxExpandedWidth: Dp = 200.dp,
-    val barShadowElevation: Dp = 8.dp,
     val cornerRadius: Dp = 100.dp,
     val itemCornerRadius: Dp = 24.dp,
     val collapsedIconSize: Dp = 24.dp,

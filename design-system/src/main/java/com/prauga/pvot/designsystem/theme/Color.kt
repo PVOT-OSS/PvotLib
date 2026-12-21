@@ -37,7 +37,8 @@ public data class PvotAccent(
     /** The accent presets, in colour-wheel order. */
     public companion object {
         /** A clear, bright blue with an aqua partner. */
-        public val Azure: PvotAccent = accent("Azure", 0xFF39A4FD, 0xFF2BD5E7, 0xFFB5D9FC, 0xFF03213A)
+        public val Azure: PvotAccent =
+            accent("Azure", 0xFF39A4FD, 0xFF2BD5E7, 0xFFB5D9FC, 0xFF03213A)
 
         /** A pale sky blue with a mint partner. */
         public val Sky: PvotAccent = accent("Sky", 0xFF18D2FD, 0xFF2BDBB7, 0xFF91E2FC, 0xFF002533)
@@ -50,11 +51,11 @@ public data class PvotAccent(
             accent("Green", 0xFF17DB69, 0xFFA5D125, 0xFF99EBAA, 0xFF04270F)
 
         /** A zesty lime with a teal partner. */
-        public val Lime: PvotAccent = accent("Lime", 0xFF94EE18, 0xFF2BDCB1, 0xFFB7E591, 0xFF142503)
+        public val Lime: PvotAccent = accent("Lime", 0xFF94EE18, 0xFF2BDCB1, 0xFFCDF0AE, 0xFF142503)
 
         /** A warm sunflower yellow with an orange partner. */
         public val Sunflower: PvotAccent =
-            accent("Sunflower", 0xFFFECD49, 0xFFFCA862, 0xFFF5D073, 0xFF2B1D00)
+            accent("Sunflower", 0xFFFECD49, 0xFFFCA862, 0xFFF8DC96, 0xFF2B1D00)
 
         /** A juicy tangerine with a pink partner. */
         public val Tangerine: PvotAccent =
@@ -68,7 +69,7 @@ public data class PvotAccent(
 
         /** A soft lilac with a rose partner. The Pvot default. */
         public val Lilac: PvotAccent =
-            accent("Lilac", 0xFFBC8BFD, 0xFFFC9BC6, 0xFFDCCAFC, 0xFF251737)
+            accent("Lilac", 0xFFD7B8FF, 0xFFFFA8CE, 0xFFE3D3FE, 0xFF251737)
 
         /** The accent an app gets when it names none. */
         public val Default: PvotAccent = Lilac
@@ -107,7 +108,7 @@ internal object PvotNeutrals {
     const val OutlineTint = 0.06f
 
     /** How much of a hue fills a container role over [Container]. */
-    const val ContainerMix = 0.32f
+    const val ContainerMix = 0.40f
     const val PartnerContainerMix = 0.28f
     const val SoftContainerMix = 0.2f
 
@@ -121,36 +122,37 @@ internal object PvotNeutrals {
 internal fun Color.tint(accent: Color, amount: Float): Color = lerp(this, accent, amount)
 
 // The scheme for the default accent, written out for the XML theme in design-system-views, which is
-// generated from these literals by `tokensDump`. Compose derives the same values at run time through
+// generated from these literals by `tokensDump`. Compose derives the same values at run time
+// through
 // pvotColorScheme; PvotXmlSchemeTest keeps the two in step. "Dark" marks the theme they fill; there
 // is no light arrangement.
-internal val PvotPrimaryDark: Color = Color(0xFFBC8BFD)
+internal val PvotPrimaryDark: Color = Color(0xFFD7B8FF)
 internal val PvotOnPrimaryDark: Color = Color(0xFF251737)
-internal val PvotPrimaryContainerDark: Color = Color(0xFF4B3E61)
-internal val PvotOnPrimaryContainerDark: Color = Color(0xFFDCCAFC)
-internal val PvotSecondaryDark: Color = Color(0xFFFC9BC6)
-internal val PvotOnSecondaryDark: Color = Color(0xFF11060B)
-internal val PvotSecondaryContainerDark: Color = Color(0xFF553D4B)
-internal val PvotOnSecondaryContainerDark: Color = Color(0xFFFFD3E5)
-internal val PvotTertiaryDark: Color = Color(0xFFDCCAFC)
+internal val PvotPrimaryContainerDark: Color = Color(0xFF625672)
+internal val PvotOnPrimaryContainerDark: Color = Color(0xFFE3D3FE)
+internal val PvotSecondaryDark: Color = Color(0xFFFFA8CE)
+internal val PvotOnSecondaryDark: Color = Color(0xFF12080C)
+internal val PvotSecondaryContainerDark: Color = Color(0xFF57414D)
+internal val PvotOnSecondaryContainerDark: Color = Color(0xFFFFD8E9)
+internal val PvotTertiaryDark: Color = Color(0xFFE3D3FE)
 internal val PvotOnTertiaryDark: Color = Color(0xFF251737)
-internal val PvotTertiaryContainerDark: Color = Color(0xFF3F3B48)
-internal val PvotOnTertiaryContainerDark: Color = Color(0xFFDCCAFC)
+internal val PvotTertiaryContainerDark: Color = Color(0xFF413D48)
+internal val PvotOnTertiaryContainerDark: Color = Color(0xFFE3D3FE)
 internal val PvotErrorDark: Color = Color(0xFFFF6B6E)
 internal val PvotOnErrorDark: Color = Color(0xFF3D0709)
-internal val PvotErrorContainerDark: Color = Color(0xFF60373A)
+internal val PvotErrorContainerDark: Color = Color(0xFF723E40)
 internal val PvotOnErrorContainerDark: Color = Color(0xFFFFD2D3)
-internal val PvotBackgroundDark: Color = Color(0xFF121115)
-internal val PvotOnBackgroundDark: Color = Color(0xFFF2F1F3)
-internal val PvotSurfaceDark: Color = Color(0xFF121115)
-internal val PvotOnSurfaceDark: Color = Color(0xFFF2F1F3)
-internal val PvotSurfaceVariantDark: Color = Color(0xFF252329)
-internal val PvotOnSurfaceVariantDark: Color = Color(0xFFACA9B7)
-internal val PvotOutlineDark: Color = Color(0xFF7A7884)
-internal val PvotOutlineVariantDark: Color = Color(0xFF393740)
-internal val PvotInverseSurfaceDark: Color = Color(0xFFF2F1F3)
-internal val PvotInverseOnSurfaceDark: Color = Color(0xFF1E1D22)
-internal val PvotInversePrimaryDark: Color = Color(0xFF0A0511)
+internal val PvotBackgroundDark: Color = Color(0xFF121214)
+internal val PvotOnBackgroundDark: Color = Color(0xFFF3F2F3)
+internal val PvotSurfaceDark: Color = Color(0xFF121214)
+internal val PvotOnSurfaceDark: Color = Color(0xFFF3F2F3)
+internal val PvotSurfaceVariantDark: Color = Color(0xFF262529)
+internal val PvotOnSurfaceVariantDark: Color = Color(0xFFAEACB6)
+internal val PvotOutlineDark: Color = Color(0xFF7C7A84)
+internal val PvotOutlineVariantDark: Color = Color(0xFF3B3940)
+internal val PvotInverseSurfaceDark: Color = Color(0xFFF3F2F3)
+internal val PvotInverseOnSurfaceDark: Color = Color(0xFF1F1E22)
+internal val PvotInversePrimaryDark: Color = Color(0xFF0D0912)
 
 // Error: one red for every accent, at the same brightness as the accents.
 /** Material `error` of the Pvot palette. */

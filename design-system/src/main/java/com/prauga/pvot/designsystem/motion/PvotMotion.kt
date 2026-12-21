@@ -3,21 +3,20 @@
 
 package com.prauga.pvot.designsystem.motion
 
-import com.prauga.pvot.designsystem.theme.SettleEasing
-
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.SpringSpec
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.prauga.pvot.designsystem.theme.SettleEasing
 
 /** Shared motion defaults. Every value is overridable at the call site. */
 public object PvotMotion {
 
-    // Every Pvot spring is critically damped: things glide and rest, they never overshoot or wobble.
+    // Every Pvot spring is critically damped: things glide and rest, they never overshoot or
+    // wobble.
     private const val PressStiffness: Float = 700f
-
 
     /** Expo-out: arrives fast, eases to rest. */
     public val Settle: Easing = SettleEasing

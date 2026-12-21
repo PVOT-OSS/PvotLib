@@ -37,10 +37,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.DefaultShadowColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -53,7 +51,6 @@ import com.prauga.pvot.designsystem.effects.LocalPvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassDefaults
 import com.prauga.pvot.designsystem.effects.pvotGlass
-import com.prauga.pvot.designsystem.effects.pvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.pvotGlassRim
 import com.prauga.pvot.designsystem.motion.PvotDurations
 import com.prauga.pvot.designsystem.motion.PvotMotion
@@ -64,10 +61,10 @@ import kotlin.math.roundToInt
  * A floating glass capsule of icons, as wide as its tabs, with a soft accent pill that glides to
  * the selected tab. Labels are not drawn; they remain the tabs' accessible names.
  *
- * **Hold and scrub.** Press anywhere on the bar and either rest a moment or start sliding: the
- * pill lifts into a larger, lighter lens that follows the finger, each icon lighting as it passes
- * under, with a tick at every tab. Let go and it settles on the nearest tab and selects it. A plain
- * tap selects directly. Every movement is critically damped: it glides and rests, never wobbles.
+ * **Hold and scrub.** Press anywhere on the bar and either rest a moment or start sliding: the pill
+ * lifts into a larger, lighter lens that follows the finger, each icon lighting as it passes under,
+ * with a tick at every tab. Let go and it settles on the nearest tab and selects it. A plain tap
+ * selects directly. Every movement is critically damped: it glides and rests, never wobbles.
  *
  * The tab the pill rests on cross-fades to its filled icon in the accent: [expandedIconRes], else
  * [PvotTabItem.expandedIconRes], else [PvotTabItem.iconRes]. Its description is
@@ -145,12 +142,6 @@ public fun PvotNavBar(
     val barShape = RoundedCornerShape(sizes.cornerRadius)
     val glassIntensity = PvotGlassDefaults.currentIntensity()
     val glassStyle = PvotGlassDefaults.style(glassIntensity)
-    val shadowColor =
-        if (backdrop != null) {
-            Color.Black.copy(alpha = PvotGlassDefaults.ShadowAlpha)
-        } else {
-            DefaultShadowColor
-        }
     val state = remember { NavBarState() }
     val haptics = LocalHapticFeedback.current
 
@@ -179,13 +170,6 @@ public fun PvotNavBar(
             modifier =
                 Modifier.barWidthModifier(sizes)
                     .height(barHeight)
-                    .shadow(
-                        sizes.barShadowElevation,
-                        barShape,
-                        clip = false,
-                        ambientColor = shadowColor,
-                        spotColor = shadowColor,
-                    )
                     .then(
                         if (backdrop != null) {
                             with(PvotGlassDefaults) { Modifier.edge(glassIntensity, barShape) }
@@ -231,9 +215,7 @@ public fun PvotNavBar(
                 ) {
                     Row(
                         modifier =
-                            Modifier.barWidthModifier(sizes)
-                                .fillMaxHeight()
-                                .selectableGroup(),
+                            Modifier.barWidthModifier(sizes).fillMaxHeight().selectableGroup(),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement =
                             Arrangement.spacedBy(sizes.itemSpacing, Alignment.CenterHorizontally),
@@ -296,7 +278,9 @@ private fun NavLens(state: NavBarState) {
                 // A plain, lighter lens with a lit rim, as every held control lifts.
                 .clip(CircleShape)
                 .background(
-                    MaterialTheme.colorScheme.onSurface.copy(alpha = PvotGlassDefaults.HeldLensAlpha)
+                    MaterialTheme.colorScheme.onSurface.copy(
+                        alpha = PvotGlassDefaults.HeldLensAlpha,
+                    ),
                 )
                 .pvotGlassRim(alpha = lift),
     )

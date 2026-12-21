@@ -146,7 +146,7 @@ internal fun GlassPlaygroundPage(onBack: () -> Unit) {
                             .pvotGlass(backdrop, PvotCorners.ExtraLarge, style)
                             .then(
                                 if (rimLine) Modifier.pvotGlassRim(PvotCorners.ExtraLarge)
-                                else Modifier
+                                else Modifier,
                             ),
                     contentAlignment = Alignment.Center,
                 ) {

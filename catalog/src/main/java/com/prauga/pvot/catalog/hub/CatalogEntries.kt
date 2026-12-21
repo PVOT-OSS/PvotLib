@@ -49,8 +49,7 @@ internal fun catalogEntries(): List<CatalogEntry> =
             id = "backgrounds",
             title = "Backgrounds",
             group = CatalogGroup.Foundations,
-            summary =
-                "The accent glow, a drift of color, a gradient or a photo.",
+            summary = "The accent glow, a drift of color, a gradient or a photo.",
             icon = R.drawable.ic_t_wave_sine,
             keywords = "background gradient live blob photo blur glass scaffold",
             page = { BackgroundsPage(it) },

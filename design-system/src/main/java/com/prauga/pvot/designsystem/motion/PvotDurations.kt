@@ -15,6 +15,4 @@ public object PvotDurations {
     public const val Long: Int = 260
     /** The whole scheme easing to a new accent, slow enough to see the hue travel. */
     public const val ThemeChange: Int = ThemeChangeMillis
-    /** One breath of the glow behind the glass: in and out once. */
-    public const val GlowBreath: Int = 14_000
 }

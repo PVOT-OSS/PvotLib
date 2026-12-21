@@ -25,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -42,7 +41,6 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.designsystem.effects.PvotGlassDefaults
-import com.prauga.pvot.designsystem.effects.pvotGlass
 import com.prauga.pvot.designsystem.effects.pvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.pvotGlassRim
 import com.prauga.pvot.designsystem.effects.rememberPvotGlassBackdrop
@@ -145,8 +143,7 @@ public fun PvotSwitch(
             animationSpec = if (dragging) PvotMotion.followSpring() else PvotMotion.slideSpring(),
             label = "pvotSwitchPosition",
         )
-    val heldLens =
-        MaterialTheme.colorScheme.onSurface.copy(alpha = PvotGlassDefaults.HeldLensAlpha)
+    val heldLens = MaterialTheme.colorScheme.onSurface.copy(alpha = PvotGlassDefaults.HeldLensAlpha)
     val lift by
         animateFloatAsState(
             targetValue = if (lifted) 1f else 0f,
@@ -279,11 +276,6 @@ public fun PvotSwitch(
                     )
                     .drawBehind {
                         val radius = size.minDimension / 2f
-                        drawCircle(
-                            Color.Black.copy(alpha = 0.2f * face),
-                            radius + 1.dp.toPx(),
-                            center + Offset(0f, 1.dp.toPx()),
-                        )
                         drawCircle(
                             colors.thumbColor.copy(alpha = colors.thumbColor.alpha * face),
                             radius,

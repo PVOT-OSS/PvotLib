@@ -385,8 +385,8 @@ internal fun SettingsRowsPage(onBack: () -> Unit) {
     DetailPage(
         title = "Settings rows",
         summary =
-            "PvotSwitch toggles on a tap, or by holding its thumb, which lifts into a lighter lens, and " +
-                "sliding it. PvotSwitchRow puts one at the end of a row that toggles as a whole. " +
+            "PvotSwitch toggles on a tap, or by holding its thumb, which lifts into a lighter lens, " +
+                "and sliding it. PvotSwitchRow puts one at the end of a row that toggles as a whole. " +
                 "PvotPreferenceRow opens something, with the current value and a chevron.",
         onBack = onBack,
         code =
@@ -593,8 +593,8 @@ internal fun SegmentedControlPage(onBack: () -> Unit) {
         title = "Segmented control",
         summary =
             "Mutually exclusive choices with an accent pill that glides to the selected one. Hold " +
-                "it and the pill lifts into a lighter lens that follows the finger; let go to pick. Segments " +
-                "share the width; picking ticks the haptics.",
+                "it and the pill lifts into a lighter lens that follows the finger; let go to pick. " +
+                "Segments share the width; picking ticks the haptics.",
         onBack = onBack,
         code =
             "PvotSegmentedControl(\n    options = listOf(\"All\", \"Missed\"),\n    selectedIndex = filter,\n" +

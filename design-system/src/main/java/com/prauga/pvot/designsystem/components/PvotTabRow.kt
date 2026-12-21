@@ -203,10 +203,9 @@ public fun PvotTabRow(
                         .background(
                             colors.indicatorColor,
                             CircleShape,
-                        )
+                        ),
                 )
             }
         }
     }
 }
-

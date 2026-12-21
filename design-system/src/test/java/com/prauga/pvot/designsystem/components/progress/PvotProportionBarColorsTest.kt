@@ -58,7 +58,10 @@ class PvotProportionBarColorsTest {
     @Test
     fun stepsAreOpaque() {
         val steps =
-            PvotProportionBarDefaults.tonalSteps(PvotAccent.Lilac.main.copy(alpha = 0.5f), darkTrack)
+            PvotProportionBarDefaults.tonalSteps(
+                PvotAccent.Lilac.main.copy(alpha = 0.5f),
+                darkTrack,
+            )
         assertTrue(steps.all { it.alpha == 1f })
     }
 

@@ -38,8 +38,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -75,8 +73,8 @@ import kotlinx.coroutines.launch
  * that glides to the selected one.
  *
  * Hold and scrub: press anywhere and either rest for [PvotNavBarDefaults.ScrubHoldMillis] or start
- * sliding, and the pill lifts into a lighter lens that follows the finger, each icon lighting as
- * it passes under, with a tick at every tab. Letting go settles the lens on the nearest tab and
+ * sliding, and the pill lifts into a lighter lens that follows the finger, each icon lighting as it
+ * passes under, with a tick at every tab. Letting go settles the lens on the nearest tab and
  * selects it; a plain tap selects directly. Every movement is critically damped.
  *
  * Compact: the capsule eases into a slimmer, lower form inside a fixed full-height slot, so the
@@ -148,13 +146,6 @@ internal fun TabNavBar(
                     val placeable = measurable.measure(Constraints.fixed(width, height))
                     layout(width, slotHeight) { placeable.place(0, slotHeight - height) }
                 }
-                .shadow(
-                    sizes.barShadowElevation,
-                    CircleShape,
-                    clip = false,
-                    ambientColor = Color.Black.copy(alpha = PvotGlassDefaults.ShadowAlpha),
-                    spotColor = Color.Black.copy(alpha = PvotGlassDefaults.ShadowAlpha),
-                )
                 .then(
                     if (backdrop != null) {
                         with(PvotGlassDefaults) { Modifier.edge(glassIntensity, CircleShape) }
@@ -162,7 +153,7 @@ internal fun TabNavBar(
                             .pvotGlassRim(capsule, alpha = glassIntensity)
                     } else {
                         Modifier.clip(CircleShape).background(colors.containerColor)
-                    }
+                    },
                 )
                 .layout { measurable, constraints ->
                     // The inner padding eases from full to compact with the morph.
@@ -243,7 +234,7 @@ internal fun TabNavBar(
                             if (now != hover) {
                                 hover = now
                                 haptics.performHapticFeedback(
-                                    HapticFeedbackType.SegmentFrequentTick
+                                    HapticFeedbackType.SegmentFrequentTick,
                                 )
                             }
                         }
@@ -252,7 +243,7 @@ internal fun TabNavBar(
                         select(hover)
                         releases++
                     }
-                }
+                },
         ) {
             TabPill(position, lift, count, colors)
             Row(Modifier.fillMaxSize()) {
@@ -277,7 +268,9 @@ internal fun TabNavBar(
     }
 }
 
-/** The pill: a soft accent capsule at rest, a larger, lighter lens with a lit rim while scrubbing. */
+/**
+ * The pill: a soft accent capsule at rest, a larger, lighter lens with a lit rim while scrubbing.
+ */
 @Composable
 private fun BoxScope.TabPill(
     position: Animatable<Float, *>,
@@ -298,20 +291,22 @@ private fun BoxScope.TabPill(
                 val x = (slot * position.value + (slot - width) / 2f).roundToInt()
                 placeable.place(x, (constraints.maxHeight - height) / 2)
             }
-        }
+        },
     ) {
         Box(
             Modifier.fillMaxSize()
                 .graphicsLayer { alpha = 1f - lift.value }
                 .clip(CircleShape)
-                .background(colors.highlightColor)
+                .background(colors.highlightColor),
         )
         Box(
             Modifier.fillMaxSize()
                 .graphicsLayer { alpha = lift.value }
                 .clip(CircleShape)
-                .background(colors.iconUnselectedColor.copy(alpha = PvotNavBarDefaults.ScrubLensAlpha))
-                .pvotGlassRim(PvotGlassDefaults.CapsuleRadius)
+                .background(
+                    colors.iconUnselectedColor.copy(alpha = PvotNavBarDefaults.ScrubLensAlpha),
+                )
+                .pvotGlassRim(PvotGlassDefaults.CapsuleRadius),
         )
     }
 }
@@ -360,7 +355,7 @@ private fun TabIcon(
                         (1f - (1f - PvotNavBarDefaults.CompactIconScale) * shrink.value)
                 scaleX = s
                 scaleY = s
-            }
+            },
         ) {
             // The outline at rest, and the filled accent twin over it, cross-fading as the pill
             // passes: the highlight follows the pill instead of switching at the end.
@@ -389,7 +384,7 @@ private fun TabIcon(
                             stringResource(R.string.pvot_nav_badge_overflow, MaxBadge)
                         } else {
                             tab.badgeCount.toString()
-                        }
+                        },
                     )
                 }
             }

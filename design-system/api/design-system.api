@@ -225,7 +225,6 @@ public final class com/prauga/pvot/designsystem/components/PvotMenuDefaults {
 	public final fun getItemHeight-D9Ej5fM ()F
 	public final fun getMaterial ()Lcom/prauga/pvot/designsystem/effects/PvotGlassMaterial;
 	public final fun getOpeningBlur-D9Ej5fM ()F
-	public final fun getShadowElevation-D9Ej5fM ()F
 	public final fun getTitleHeight-D9Ej5fM ()F
 	public final fun getTriggerSize-D9Ej5fM ()F
 	public final fun getWidth-D9Ej5fM ()F
@@ -486,7 +485,6 @@ public final class com/prauga/pvot/designsystem/components/PvotSnackbarDefaults 
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/components/PvotSnackbarDefaults;
 	public final fun colors-zSO0fhY (Landroidx/compose/material3/ColorScheme;JJJ)Lcom/prauga/pvot/designsystem/components/PvotSnackbarColors;
 	public static synthetic fun colors-zSO0fhY$default (Lcom/prauga/pvot/designsystem/components/PvotSnackbarDefaults;Landroidx/compose/material3/ColorScheme;JJJILjava/lang/Object;)Lcom/prauga/pvot/designsystem/components/PvotSnackbarColors;
-	public final fun getElevation-D9Ej5fM ()F
 	public final fun getMaxWidth-D9Ej5fM ()F
 	public final fun getMinHeight-D9Ej5fM ()F
 	public final fun getShape ()Landroidx/compose/ui/graphics/Shape;
@@ -672,16 +670,13 @@ public final class com/prauga/pvot/designsystem/components/background/PvotBackgr
 
 public final class com/prauga/pvot/designsystem/components/background/PvotGlowBackgroundDefaults {
 	public static final field $stable I
-	public static final field Breath F
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/components/background/PvotGlowBackgroundDefaults;
-	public static final field MaxDepth F
-	public static final field PrimaryAlpha F
-	public static final field Reach F
-	public static final field SecondaryAlpha F
+	public static final field TopAlpha F
+	public final fun getDepth-D9Ej5fM ()F
 }
 
 public final class com/prauga/pvot/designsystem/components/background/PvotGlowBackgroundKt {
-	public static final fun PvotGlowBackground-Jy8F4Js (Landroidx/compose/ui/Modifier;JJJLcom/prauga/pvot/designsystem/components/background/PvotBackgroundMotion;Landroidx/compose/runtime/Composer;II)V
+	public static final fun PvotGlowBackground-h1eT-Ww (Landroidx/compose/ui/Modifier;JJFLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/prauga/pvot/designsystem/components/button/PvotButtonColors {
@@ -748,7 +743,6 @@ public final class com/prauga/pvot/designsystem/components/button/PvotFabDefault
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/components/button/PvotFabDefaults;
 	public final fun colors-WkMS-hQ (Landroidx/compose/material3/ColorScheme;JJ)Lcom/prauga/pvot/designsystem/components/button/PvotFabColors;
 	public static synthetic fun colors-WkMS-hQ$default (Lcom/prauga/pvot/designsystem/components/button/PvotFabDefaults;Landroidx/compose/material3/ColorScheme;JJILjava/lang/Object;)Lcom/prauga/pvot/designsystem/components/button/PvotFabColors;
-	public final fun getElevation-D9Ej5fM ()F
 	public final fun getIconSize-D9Ej5fM ()F
 	public final fun getShape ()Landroidx/compose/ui/graphics/Shape;
 	public final fun getSize-D9Ej5fM ()F
@@ -1661,7 +1655,6 @@ public final class com/prauga/pvot/designsystem/effects/PvotGlassDefaults {
 	public static final field LightThemeGlowGain F
 	public static final field PressedScale F
 	public static final field Saturation F
-	public static final field ShadowAlpha F
 	public static final field SolidIntensity F
 	public final fun currentIntensity (Landroidx/compose/runtime/Composer;I)F
 	public final fun defaultIntensity ()F
@@ -1685,7 +1678,6 @@ public final class com/prauga/pvot/designsystem/effects/PvotGlassDefaults {
 	public final fun getReleaseSpring ()Landroidx/compose/animation/core/SpringSpec;
 	public final fun getRimSoftness-D9Ej5fM ()F
 	public final fun getRimWidth-D9Ej5fM ()F
-	public final fun getShadowElevation-D9Ej5fM ()F
 	public final fun getStyle ()Lcom/prauga/pvot/designsystem/effects/PvotGlassStyle;
 	public final fun getThickStyle ()Lcom/prauga/pvot/designsystem/effects/PvotGlassStyle;
 	public final fun isBlurSupported ()Z
@@ -1789,7 +1781,6 @@ public final class com/prauga/pvot/designsystem/effects/PvotPressScaleKt {
 
 public final class com/prauga/pvot/designsystem/motion/PvotDurations {
 	public static final field $stable I
-	public static final field GlowBreath I
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/motion/PvotDurations;
 	public static final field Long I
 	public static final field Medium I
@@ -1910,13 +1901,13 @@ public final class com/prauga/pvot/designsystem/navigation/PvotNavBarKt {
 public final class com/prauga/pvot/designsystem/navigation/PvotNavBarSizes {
 	public static final field $stable I
 	public fun <init> ()V
-	public synthetic fun <init> (FLandroidx/compose/ui/unit/Dp;ZFFFFFFFFFJFFFFFFFFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (FLandroidx/compose/ui/unit/Dp;ZFFFFFFFFFJFFFFFFFFFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (FLandroidx/compose/ui/unit/Dp;ZFFFFFFFFJFFFFFFFFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (FLandroidx/compose/ui/unit/Dp;ZFFFFFFFFJFFFFFFFFFLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-D9Ej5fM ()F
 	public final fun component10-D9Ej5fM ()F
 	public final fun component11-D9Ej5fM ()F
-	public final fun component12-D9Ej5fM ()F
-	public final fun component13-XSAIIZE ()J
+	public final fun component12-XSAIIZE ()J
+	public final fun component13-D9Ej5fM ()F
 	public final fun component14-D9Ej5fM ()F
 	public final fun component15-D9Ej5fM ()F
 	public final fun component16-D9Ej5fM ()F
@@ -1926,7 +1917,6 @@ public final class com/prauga/pvot/designsystem/navigation/PvotNavBarSizes {
 	public final fun component2-lTKBWiU ()Landroidx/compose/ui/unit/Dp;
 	public final fun component20-D9Ej5fM ()F
 	public final fun component21-D9Ej5fM ()F
-	public final fun component22-D9Ej5fM ()F
 	public final fun component3 ()Z
 	public final fun component4-D9Ej5fM ()F
 	public final fun component5-D9Ej5fM ()F
@@ -1934,11 +1924,10 @@ public final class com/prauga/pvot/designsystem/navigation/PvotNavBarSizes {
 	public final fun component7-D9Ej5fM ()F
 	public final fun component8-D9Ej5fM ()F
 	public final fun component9-D9Ej5fM ()F
-	public final fun copy--rO3cfM (FLandroidx/compose/ui/unit/Dp;ZFFFFFFFFFJFFFFFFFFF)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarSizes;
-	public static synthetic fun copy--rO3cfM$default (Lcom/prauga/pvot/designsystem/navigation/PvotNavBarSizes;FLandroidx/compose/ui/unit/Dp;ZFFFFFFFFFJFFFFFFFFFILjava/lang/Object;)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarSizes;
+	public final fun copy-ULQK9jM (FLandroidx/compose/ui/unit/Dp;ZFFFFFFFFJFFFFFFFFF)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarSizes;
+	public static synthetic fun copy-ULQK9jM$default (Lcom/prauga/pvot/designsystem/navigation/PvotNavBarSizes;FLandroidx/compose/ui/unit/Dp;ZFFFFFFFFJFFFFFFFFFILjava/lang/Object;)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarSizes;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBarHeight-D9Ej5fM ()F
-	public final fun getBarShadowElevation-D9Ej5fM ()F
 	public final fun getBarWidth-lTKBWiU ()Landroidx/compose/ui/unit/Dp;
 	public final fun getCollapsedIconSize-D9Ej5fM ()F
 	public final fun getCollapsedItemSize-D9Ej5fM ()F

@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -157,8 +156,6 @@ public fun PvotSegmentedControl(
             animationSpec = if (dragging) PvotMotion.followSpring() else PvotMotion.slideSpring(),
             label = "pvotSegmentIndicator",
         )
-    val heldLens =
-        MaterialTheme.colorScheme.onSurface.copy(alpha = PvotGlassDefaults.HeldLensAlpha)
     val lift by
         animateFloatAsState(
             targetValue = if (lifted) 1f else 0f,
@@ -281,9 +278,12 @@ public fun PvotSegmentedControl(
                         }
                         .size(lensWidth, lensHeight)
                         .graphicsLayer { alpha = lift }
-                        // Held, the pill lifts into a plain, lighter lens with a lit rim.
-                        .background(heldLens, PvotSegmentedControlDefaults.Shape)
-                        .pvotGlassRim(alpha = lift)
+                        .pvotGlass(
+                            backdrop,
+                            PvotGlassDefaults.CapsuleRadius,
+                            PvotGlassDefaults.lensStyle(lift, PvotGlassDefaults.LabelLensStyle),
+                        )
+                        .pvotGlassRim(alpha = lift),
             )
         }
     }

@@ -9,6 +9,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -42,7 +43,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.BlurEffect
@@ -164,9 +164,6 @@ public object PvotMenuDefaults {
 
     /** Size of an item's icon. */
     public val IconSize: Dp = 22.dp
-
-    /** Elevation of the shadow under the open menu. */
-    public val ShadowElevation: Dp = 16.dp
 
     /** How much the items are blurred before they come into focus as the menu opens. */
     public val OpeningBlur: Dp = 6.dp
@@ -483,20 +480,13 @@ private fun MenuCard(
     Box(
         modifier =
             Modifier.graphicsLayer { alpha = (morph * 5f).coerceIn(0f, 1f) }
-                .shadow(
-                    PvotMenuDefaults.ShadowElevation * morph,
-                    shape,
-                    clip = false,
-                    ambientColor = Color.Black.copy(alpha = PvotGlassDefaults.ShadowAlpha),
-                    spotColor = Color.Black.copy(alpha = PvotGlassDefaults.ShadowAlpha),
-                )
                 .clip(shape)
                 .background(colors.containerColor)
                 .then(
                     if (glassIntensity > 0f) {
                         with(PvotGlassDefaults) { Modifier.edge(glassIntensity, shape) }
                     } else {
-                        Modifier
+                        Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
                     },
                 )
                 .layout { measurable, constraints ->

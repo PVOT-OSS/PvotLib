@@ -86,17 +86,20 @@ public object PvotNavBarDefaults {
             rippleColor = rippleColor,
         )
 
-    /** Nav bar colors derived from [colorScheme]: an opaque accent pill on a surface bar. */
+    /**
+     * Nav bar colors derived from [colorScheme]: an opaque pill in the accent itself on a surface
+     * bar.
+     */
     public fun colors(colorScheme: ColorScheme): PvotNavBarColors =
         PvotNavBarColors(
-            gradient = SolidColor(colorScheme.primaryContainer),
+            gradient = SolidColor(colorScheme.primary),
             collapsedChipColor = Color.Transparent,
             containerColor = colorScheme.surfaceContainerHigh,
-            iconSelectedColor = colorScheme.onPrimaryContainer,
+            iconSelectedColor = colorScheme.onPrimary,
             iconUnselectedColor = colorScheme.onSurfaceVariant,
             rippleColor = colorScheme.primary.copy(alpha = 0.16f),
-            highlightColor = colorScheme.primaryContainer,
-            iconHighlightedColor = colorScheme.onPrimaryContainer,
+            highlightColor = colorScheme.primary,
+            iconHighlightedColor = colorScheme.onPrimary,
         )
 
     /**

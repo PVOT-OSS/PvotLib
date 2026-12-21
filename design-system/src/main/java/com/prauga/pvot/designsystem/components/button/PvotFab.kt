@@ -27,7 +27,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.painter.Painter
@@ -61,9 +60,6 @@ public object PvotFabDefaults {
 
     /** Size of the icon. */
     public val IconSize: Dp = 24.dp
-
-    /** Height of the soft shadow under the button. */
-    public val Elevation: Dp = 6.dp
 
     /** Button colors derived from [colorScheme], each overridable. */
     public fun colors(
@@ -111,7 +107,6 @@ public fun PvotFab(
                 .pvotPressScale(source)
                 .heightIn(min = PvotFabDefaults.Size)
                 .widthIn(min = PvotFabDefaults.Size)
-                .shadow(PvotFabDefaults.Elevation, PvotFabDefaults.Shape)
                 .clip(PvotFabDefaults.Shape)
                 .background(colors.containerColor)
                 .clickable(

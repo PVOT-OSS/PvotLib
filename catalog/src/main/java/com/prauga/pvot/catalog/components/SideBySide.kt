@@ -3,6 +3,7 @@
 
 package com.prauga.pvot.catalog.components
 
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -19,19 +20,28 @@ private const val MAX_GROWTH = 1.6f
 @Composable
 internal fun SideBySide(
     gap: Dp,
-    second: @Composable () -> Unit,
+    second: @Composable (stacked: Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    stackedGap: Dp = gap,
     first: @Composable () -> Unit,
 ) {
-    Layout(
-        content = {
-            Column { first() }
-            Column { second() }
-        },
-        modifier = modifier.fillMaxWidth(),
-    ) { measurables, constraints ->
-        val space = gap.roundToPx()
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val stacked = maxWidth < RoomForTwo
+        Layout(
+            content = {
+                Column { first() }
+                Column { second(stacked) }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            measurePolicy = sideBySidePolicy(gap, stackedGap),
+        )
+    }
+}
+
+private fun sideBySidePolicy(gap: Dp, stackedGap: Dp) =
+    androidx.compose.ui.layout.MeasurePolicy { measurables, constraints ->
         val beside = constraints.maxWidth >= RoomForTwo.roundToPx()
+        val space = (if (beside) gap else stackedGap).roundToPx()
         val width = if (beside) (constraints.maxWidth - space) / 2 else constraints.maxWidth
         val (top, next) =
             measurables.map { it.measure(constraints.copy(minWidth = width, maxWidth = width)) }
@@ -43,7 +53,6 @@ internal fun SideBySide(
             else next.placeRelative(0, top.height + space)
         }
     }
-}
 
 /** This height, grown with the person's text size so a tile's words still fit. */
 @Composable

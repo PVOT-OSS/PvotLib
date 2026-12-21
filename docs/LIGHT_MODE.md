@@ -45,8 +45,7 @@ Rules:
   light ground most fail 3:1. Derive a light `main` per accent by lowering OKLCH lightness while
   keeping hue and most chroma, then check it with the same pairs `PvotAccentTest` checks.
 - **Pastel text darkens.** Any `soft` tone used as text must fall to lightness 45% or below.
-- **Glow.** `PvotGlowBackground` should drop its alphas to about half (`PrimaryAlpha` 0.18,
-  `SecondaryAlpha` 0.12): a saturated light on white reads as a stain, not a glow.
+- **Glow.** `PvotGlowBackground` should drop `TopAlpha` to about half (0.14): a saturated tint on white reads as a stain, not a glow.
 - **Glass.** Use the existing light fill and glow gain; check text on glass against the brightest
   content that can scroll under it.
 - **Extended roles.** Success and warning need their own light set (the pre-redesign values were

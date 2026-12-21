@@ -52,7 +52,8 @@ import com.prauga.pvot.designsystem.theme.PvotSpacing
 public object PvotBottomSheetDefaults {
 
     /** Corner shape of the sheet, rounded at the top only. */
-    public val Shape: Shape = RoundedCornerShape(topStart = PvotCorners.ExtraLarge, topEnd = PvotCorners.ExtraLarge)
+    public val Shape: Shape =
+        RoundedCornerShape(topStart = PvotCorners.ExtraLarge, topEnd = PvotCorners.ExtraLarge)
 
     /** Width of the drag handle. */
     public val HandleWidth: Dp = 36.dp
@@ -119,7 +120,8 @@ public fun PvotBottomSheet(
         containerColor = PvotBottomSheetDefaults.containerColor,
         contentColor = MaterialTheme.colorScheme.onSurface,
         tonalElevation = 0.dp,
-        scrimColor = MaterialTheme.colorScheme.scrim.copy(alpha = PvotBottomSheetDefaults.ScrimAlpha),
+        scrimColor =
+            MaterialTheme.colorScheme.scrim.copy(alpha = PvotBottomSheetDefaults.ScrimAlpha),
         dragHandle = { PvotSheetHandle() },
     ) {
         Column(
@@ -212,7 +214,8 @@ public fun PvotSheetItem(
     ) {
         if (icon != null) {
             Box(
-                modifier = Modifier.size(44.dp)
+                modifier =
+                    Modifier.size(44.dp)
                         .background(
                             if (destructive) accent.copy(alpha = 0.16f)
                             else colors.surfaceContainerHighest,

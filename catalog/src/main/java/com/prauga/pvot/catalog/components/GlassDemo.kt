@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.R
 import com.prauga.pvot.designsystem.components.PvotGlassCard
 import com.prauga.pvot.designsystem.components.PvotGlassIconButton
+import com.prauga.pvot.designsystem.components.background.PvotLiveBackground
 import com.prauga.pvot.designsystem.effects.PvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassDefaults
 import com.prauga.pvot.designsystem.effects.pvotGlass
@@ -45,7 +46,7 @@ fun GlassDemo(modifier: Modifier = Modifier) {
 
     Column(modifier = modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(modifier = Modifier.fillMaxWidth().height(340.dp).clip(RoundedCornerShape(16.dp))) {
-            LiveBackground(modifier = Modifier.fillMaxSize().pvotGlassBackdrop(backdrop))
+            PvotLiveBackground(modifier = Modifier.fillMaxSize().pvotGlassBackdrop(backdrop))
 
             Box(
                 modifier =
@@ -105,17 +106,17 @@ private fun GlassButtons(
                 R.drawable.ic_catalog to R.string.tab_catalog,
             )
             .forEach { (icon, label) ->
-            PvotGlassIconButton(
-                onClick = onClick,
-                backdrop = backdrop,
-                contentDescription = stringResource(label),
-            ) {
-                Icon(
-                    painter = painterResource(icon),
-                    contentDescription = null,
-                    modifier = Modifier.size(22.dp),
-                )
+                PvotGlassIconButton(
+                    onClick = onClick,
+                    backdrop = backdrop,
+                    contentDescription = stringResource(label),
+                ) {
+                    Icon(
+                        painter = painterResource(icon),
+                        contentDescription = null,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
             }
-        }
     }
 }

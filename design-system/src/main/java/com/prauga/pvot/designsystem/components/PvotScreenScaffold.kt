@@ -75,9 +75,9 @@ public object PvotScreenScaffoldDefaults {
  *
  * @param modifier Modifier for the scaffold, which fills the window edge to edge
  * @param backdrop The backdrop the chrome's glass shows; one per scaffold
- * @param background What draws over the theme background under the content, inside the backdrop.
- *   A [PvotGlowBackground] by default: the accent's soft light at the top, which the glass of the
- *   top bar and the first cards frosts into a wash of colour. Pass `{}` for the plain ground, or a
+ * @param background What draws over the theme background under the content, inside the backdrop. A
+ *   [PvotGlowBackground] by default: the accent's soft light at the top, which the glass of the top
+ *   bar and the first cards frosts into a wash of colour. Pass `{}` for the plain ground, or a
  *   `PvotPhotoBackground` for a screen about a photo, such as a call
  * @param topBar The bar at the top, over the content; typically a `PvotTopBar`
  * @param bottomBar The bar at the bottom, over the content; typically a `PvotNavBar`

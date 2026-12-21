@@ -5,33 +5,33 @@
 -->
 <!-- Generated from design-system by tokensDump. Do not edit. -->
 <resources>
-    <color name="pvot_primary_dark">#FFBC8BFD</color>
+    <color name="pvot_primary_dark">#FFD7B8FF</color>
     <color name="pvot_on_primary_dark">#FF251737</color>
-    <color name="pvot_primary_container_dark">#FF4B3E61</color>
-    <color name="pvot_on_primary_container_dark">#FFDCCAFC</color>
-    <color name="pvot_secondary_dark">#FFFC9BC6</color>
-    <color name="pvot_on_secondary_dark">#FF11060B</color>
-    <color name="pvot_secondary_container_dark">#FF553D4B</color>
-    <color name="pvot_on_secondary_container_dark">#FFFFD3E5</color>
-    <color name="pvot_tertiary_dark">#FFDCCAFC</color>
+    <color name="pvot_primary_container_dark">#FF625672</color>
+    <color name="pvot_on_primary_container_dark">#FFE3D3FE</color>
+    <color name="pvot_secondary_dark">#FFFFA8CE</color>
+    <color name="pvot_on_secondary_dark">#FF12080C</color>
+    <color name="pvot_secondary_container_dark">#FF57414D</color>
+    <color name="pvot_on_secondary_container_dark">#FFFFD8E9</color>
+    <color name="pvot_tertiary_dark">#FFE3D3FE</color>
     <color name="pvot_on_tertiary_dark">#FF251737</color>
-    <color name="pvot_tertiary_container_dark">#FF3F3B48</color>
-    <color name="pvot_on_tertiary_container_dark">#FFDCCAFC</color>
+    <color name="pvot_tertiary_container_dark">#FF413D48</color>
+    <color name="pvot_on_tertiary_container_dark">#FFE3D3FE</color>
     <color name="pvot_error_dark">#FFFF6B6E</color>
     <color name="pvot_on_error_dark">#FF3D0709</color>
-    <color name="pvot_error_container_dark">#FF60373A</color>
+    <color name="pvot_error_container_dark">#FF723E40</color>
     <color name="pvot_on_error_container_dark">#FFFFD2D3</color>
-    <color name="pvot_background_dark">#FF121115</color>
-    <color name="pvot_on_background_dark">#FFF2F1F3</color>
-    <color name="pvot_surface_dark">#FF121115</color>
-    <color name="pvot_on_surface_dark">#FFF2F1F3</color>
-    <color name="pvot_surface_variant_dark">#FF252329</color>
-    <color name="pvot_on_surface_variant_dark">#FFACA9B7</color>
-    <color name="pvot_outline_dark">#FF7A7884</color>
-    <color name="pvot_outline_variant_dark">#FF393740</color>
-    <color name="pvot_inverse_surface_dark">#FFF2F1F3</color>
-    <color name="pvot_inverse_on_surface_dark">#FF1E1D22</color>
-    <color name="pvot_inverse_primary_dark">#FF0A0511</color>
+    <color name="pvot_background_dark">#FF121214</color>
+    <color name="pvot_on_background_dark">#FFF3F2F3</color>
+    <color name="pvot_surface_dark">#FF121214</color>
+    <color name="pvot_on_surface_dark">#FFF3F2F3</color>
+    <color name="pvot_surface_variant_dark">#FF262529</color>
+    <color name="pvot_on_surface_variant_dark">#FFAEACB6</color>
+    <color name="pvot_outline_dark">#FF7C7A84</color>
+    <color name="pvot_outline_variant_dark">#FF3B3940</color>
+    <color name="pvot_inverse_surface_dark">#FFF3F2F3</color>
+    <color name="pvot_inverse_on_surface_dark">#FF1F1E22</color>
+    <color name="pvot_inverse_primary_dark">#FF0D0912</color>
     <color name="pvot_error">#FFFF6B6E</color>
     <color name="pvot_on_error">#FF3D0709</color>
     <color name="pvot_on_error_container">#FFFFD2D3</color>
@@ -62,7 +62,6 @@
     <integer name="pvot_duration_short">200</integer>
     <integer name="pvot_duration_medium">240</integer>
     <integer name="pvot_duration_long">260</integer>
-    <integer name="pvot_duration_glow_breath">14</integer>
 
     <style name="PvotTheme.Base.Light" parent="Theme.Material3.Light.NoActionBar">
     </style>

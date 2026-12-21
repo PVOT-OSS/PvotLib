@@ -4,34 +4,22 @@
 package com.prauga.pvot.catalog
 
 import android.os.Bundle
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.tooling.preview.Preview
-import com.prauga.pvot.catalog.components.LiveBackground
-import com.prauga.pvot.catalog.components.LocalBackgroundBackdrop
+import com.prauga.pvot.catalog.components.CatalogIcons
 import com.prauga.pvot.catalog.data.repository.GithubRepository
 import com.prauga.pvot.catalog.hub.CatalogHub
-import com.prauga.pvot.catalog.legacy.CatalogNavBar
-import com.prauga.pvot.catalog.legacy.LegacyIcons
-import com.prauga.pvot.catalog.legacy.LocalAppIcons
-import com.prauga.pvot.catalog.legacy.LocalNewUi
-import com.prauga.pvot.catalog.legacy.NewIcons
-import com.prauga.pvot.catalog.legacy.catalogColorScheme
 import com.prauga.pvot.catalog.screens.AboutScreen
 import com.prauga.pvot.catalog.screens.AppsScreen
-import com.prauga.pvot.catalog.screens.CatalogScreen
 import com.prauga.pvot.catalog.screens.EmptyScreen
 import com.prauga.pvot.catalog.screens.HomeScreen
 import com.prauga.pvot.catalog.utils.PreferencesManager
@@ -39,8 +27,7 @@ import com.prauga.pvot.designsystem.components.PvotScreenScaffold
 import com.prauga.pvot.designsystem.components.background.PvotGlowBackground
 import com.prauga.pvot.designsystem.effects.LocalPvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.ProvidePvotGlassIntensity
-import com.prauga.pvot.designsystem.effects.pvotGlassBackdrop
-import com.prauga.pvot.designsystem.effects.rememberPvotGlassBackdrop
+import com.prauga.pvot.designsystem.navigation.PvotNavBar
 import com.prauga.pvot.designsystem.navigation.PvotTabItem
 import com.prauga.pvot.designsystem.navigation.rememberPvotCompactNavState
 import com.prauga.pvot.designsystem.platform.PvotBaseActivity
@@ -52,17 +39,11 @@ class MainActivity : PvotBaseActivity() {
         PreferencesManager.init(applicationContext)
         GithubRepository.init(applicationContext)
         setPvotContent {
-            val newUi by PreferencesManager.newUiEnabled.collectAsState()
+            val dynamicColor by PreferencesManager.dynamicColorEnabled.collectAsState()
             val glassIntensity by PreferencesManager.glassIntensity.collectAsState()
-            val accent by PreferencesManager.accent.collectAsState()
-            CompositionLocalProvider(
-                LocalNewUi provides newUi,
-                LocalAppIcons provides if (newUi) NewIcons else LegacyIcons,
-            ) {
-                PvotAppTheme(accent = accent, colorScheme = catalogColorScheme(newUi, accent)) {
-                    // The preference, held to the device: solid under battery saver.
-                    ProvidePvotGlassIntensity(glassIntensity) { DesignSystemShowcase() }
-                }
+            PvotAppTheme(dynamicColor = dynamicColor) {
+                // The preference, held to the device: solid under battery saver.
+                ProvidePvotGlassIntensity(glassIntensity) { DesignSystemShowcase() }
             }
         }
     }
@@ -74,12 +55,7 @@ fun DesignSystemShowcase() {
     // The bar eases compact after a short scroll toward the end, and back after a short scroll up,
     // at the top of a list, or on a new tab.
     val compactNav = rememberPvotCompactNavState(resetKey = selectedTab)
-    // The old UI is the glass demo as it was: a live background behind glass cards and a glass
-    // bar. The new UI puts the glass over the accent's glow at the top of the screen.
-    val newUi = LocalNewUi.current
-    val backgroundBackdrop = rememberPvotGlassBackdrop()
-
-    val icons = LocalAppIcons.current
+    val icons = CatalogIcons
     val tabs =
         listOf(
             PvotTabItem(
@@ -110,17 +86,9 @@ fun DesignSystemShowcase() {
 
     PvotScreenScaffold(
         modifier = Modifier.fillMaxSize(),
-        background = {
-            if (newUi) {
-                PvotGlowBackground(Modifier.matchParentSize())
-            } else {
-                LiveBackground(
-                    modifier = Modifier.fillMaxSize().pvotGlassBackdrop(backgroundBackdrop),
-                )
-            }
-        },
+        background = { PvotGlowBackground(Modifier.matchParentSize()) },
         bottomBar = {
-            CatalogNavBar(
+            PvotNavBar(
                 selectedTab = selectedTab,
                 onTabClick = { selectedTab = it },
                 tabs = tabs,
@@ -129,28 +97,17 @@ fun DesignSystemShowcase() {
             )
         },
     ) { innerPadding ->
-        run {
-            CompositionLocalProvider(
-                LocalBackgroundBackdrop provides if (newUi) null else backgroundBackdrop,
-            ) {
-                val containerModifier =
-                    Modifier.fillMaxSize()
-                        .nestedScroll(compactNav.connection)
-                        .padding(top = innerPadding.calculateTopPadding())
+        val containerModifier =
+            Modifier.fillMaxSize()
+                .nestedScroll(compactNav.connection)
+                .padding(top = innerPadding.calculateTopPadding())
 
-                when (selectedTab) {
-                    0 -> HomeScreen(label = "Home", modifier = containerModifier)
-                    1 -> AppsScreen(label = "Apps", modifier = containerModifier)
-                    2 ->
-                        if (newUi) {
-                            CatalogHub(modifier = containerModifier)
-                        } else {
-                            CatalogScreen(label = "Design Catalog", modifier = containerModifier)
-                        }
-                    3 -> AboutScreen(label = "About", modifier = containerModifier)
-                    else -> EmptyScreen(label = "None", modifier = containerModifier)
-                }
-            }
+        when (selectedTab) {
+            0 -> HomeScreen(label = "Home", modifier = containerModifier)
+            1 -> AppsScreen(label = "Apps", modifier = containerModifier)
+            2 -> CatalogHub(modifier = containerModifier)
+            3 -> AboutScreen(label = "About", modifier = containerModifier)
+            else -> EmptyScreen(label = "None", modifier = containerModifier)
         }
     }
 }

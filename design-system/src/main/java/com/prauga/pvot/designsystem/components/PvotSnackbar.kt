@@ -4,6 +4,7 @@
 package com.prauga.pvot.designsystem.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -27,7 +28,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
@@ -65,9 +65,6 @@ public object PvotSnackbarDefaults {
 
     /** The shortest the snackbar gets. */
     public val MinHeight: Dp = 52.dp
-
-    /** Height of the soft shadow under the snackbar. */
-    public val Elevation: Dp = 6.dp
 
     /** Snackbar colors derived from [colorScheme], each overridable. */
     public fun colors(
@@ -122,9 +119,9 @@ public fun PvotSnackbar(
                 .widthIn(max = PvotSnackbarDefaults.MaxWidth)
                 .fillMaxWidth()
                 .heightIn(min = PvotSnackbarDefaults.MinHeight)
-                .shadow(PvotSnackbarDefaults.Elevation, PvotSnackbarDefaults.Shape)
                 .clip(PvotSnackbarDefaults.Shape)
                 .background(colors.containerColor)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, PvotSnackbarDefaults.Shape)
                 .padding(start = PvotSpacing.L, end = PvotSpacing.XS),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(PvotSpacing.XS),
