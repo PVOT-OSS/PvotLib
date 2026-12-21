@@ -87,20 +87,22 @@ public object PvotNavBarDefaults {
         )
 
     /**
-     * Nav bar colors derived from [colorScheme]: an opaque pill in the accent itself on a surface
-     * bar.
+     * Nav bar colors derived from [colorScheme]: a translucent pill tinted with the accent behind a
+     * selected icon drawn in the accent itself.
      */
-    public fun colors(colorScheme: ColorScheme): PvotNavBarColors =
-        PvotNavBarColors(
-            gradient = SolidColor(colorScheme.primary),
+    public fun colors(colorScheme: ColorScheme): PvotNavBarColors {
+        val pill = colorScheme.primary.copy(alpha = SELECTED_PILL_ALPHA)
+        return PvotNavBarColors(
+            gradient = SolidColor(pill),
             collapsedChipColor = Color.Transparent,
             containerColor = colorScheme.surfaceContainerHigh,
-            iconSelectedColor = colorScheme.onPrimary,
+            iconSelectedColor = colorScheme.primary,
             iconUnselectedColor = colorScheme.onSurfaceVariant,
-            rippleColor = colorScheme.primary.copy(alpha = 0.16f),
-            highlightColor = colorScheme.primary,
-            iconHighlightedColor = colorScheme.onPrimary,
+            rippleColor = colorScheme.primary.copy(alpha = RIPPLE_ALPHA),
+            highlightColor = pill,
+            iconHighlightedColor = colorScheme.primary,
         )
+    }
 
     /**
      * Nav bar colors derived from the theme's color scheme, so they follow light, dark and dynamic
@@ -124,3 +126,6 @@ public object PvotNavBarDefaults {
             )
     }
 }
+
+private const val SELECTED_PILL_ALPHA = 0.28f
+private const val RIPPLE_ALPHA = 0.12f
