@@ -40,18 +40,18 @@ class PvotAppThemeTest {
     @Test
     fun theme_providesDefaultColors() {
         var iconSelectedColor: Color? = null
-        var onPrimary: Color? = null
+        var primary: Color? = null
 
         composeTestRule.setContent {
             PvotAppTheme(dynamicColor = false) {
                 val colors = PvotNavBarDefaults.themeColors()
                 iconSelectedColor = colors.iconSelectedColor
-                onPrimary = MaterialTheme.colorScheme.onPrimary
+                primary = MaterialTheme.colorScheme.primary
                 Text("Test")
             }
         }
 
-        assertEquals(onPrimary, iconSelectedColor)
+        assertEquals(primary, iconSelectedColor)
     }
 
     @Test
