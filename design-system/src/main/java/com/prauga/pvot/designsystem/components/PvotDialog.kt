@@ -8,6 +8,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -24,7 +25,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -50,13 +50,14 @@ import androidx.compose.ui.window.DialogWindowProvider
 import com.prauga.pvot.designsystem.effects.pvotPressScale
 import com.prauga.pvot.designsystem.motion.PvotDurations
 import com.prauga.pvot.designsystem.motion.PvotMotion
+import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
 /** Defaults for [PvotDialog]. */
 public object PvotDialogDefaults {
 
     /** Corner shape of the dialog surface. */
-    public val Shape: Shape = RoundedCornerShape(28.dp)
+    public val Shape: Shape = PvotShapes.Overlay
 
     /** The widest the dialog gets, so it stays a dialog on tablets. */
     public val MaxWidth: Dp = 360.dp
@@ -174,7 +175,7 @@ public fun PvotDialog(
         Box(
             modifier =
                 Modifier.fillMaxSize()
-                    .background(Color.Black.copy(alpha = scrim.value))
+                    .background(MaterialTheme.colorScheme.scrim.copy(alpha = scrim.value))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -240,6 +241,11 @@ public fun PvotDialogContent(
                 .heightIn(max = 560.dp)
                 .clip(PvotDialogDefaults.Shape)
                 .background(PvotDialogDefaults.containerColor)
+                .border(
+                    Dp.Hairline,
+                    MaterialTheme.colorScheme.onSurface.copy(alpha = PvotCardDefaults.RimAlpha),
+                    PvotDialogDefaults.Shape,
+                )
                 .padding(PvotSpacing.L * 1.5f),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(PvotSpacing.M),
@@ -319,8 +325,7 @@ public fun PvotDialogAction(
         when (style) {
             PvotDialogActionStyle.Primary -> colors.primary to colors.onPrimary
             PvotDialogActionStyle.Destructive -> colors.error to colors.onError
-            PvotDialogActionStyle.Neutral ->
-                colors.onSurface.copy(alpha = 0.08f) to colors.onSurface
+            PvotDialogActionStyle.Neutral -> colors.surfaceContainerHighest to colors.onSurface
         }
     val interactionSource = remember { MutableInteractionSource() }
     Box(

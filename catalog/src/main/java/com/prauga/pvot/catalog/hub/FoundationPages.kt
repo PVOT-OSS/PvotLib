@@ -58,16 +58,10 @@ import com.prauga.pvot.designsystem.components.textfield.PvotTextField
 import com.prauga.pvot.designsystem.motion.PvotDurations
 import com.prauga.pvot.designsystem.motion.PvotMotion
 import com.prauga.pvot.designsystem.motion.pvotReveal
-import com.prauga.pvot.designsystem.theme.PvotDarkColorScheme
-import com.prauga.pvot.designsystem.theme.PvotLightColorScheme
 import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
-private enum class SchemeMode(val label: String) {
-    System("Current"),
-    Light("Light"),
-    Dark("Dark"),
-}
+// ───────────────────────────── Colors ─────────────────────────────
 
 private class Swatch(val name: String, val color: Color, val on: Color)
 
@@ -118,25 +112,20 @@ private fun Color.hex(): String = "#%06X".format(toArgb() and 0xFFFFFF)
 
 @Composable
 internal fun ColorsPage(onBack: () -> Unit) {
-    var mode by remember { mutableStateOf(SchemeMode.System) }
     val copy = rememberCopier()
-    val scheme =
-        when (mode) {
-            SchemeMode.System -> MaterialTheme.colorScheme
-            SchemeMode.Light -> PvotLightColorScheme
-            SchemeMode.Dark -> PvotDarkColorScheme
-        }
+    val scheme = MaterialTheme.colorScheme
     DetailPage(
         title = "Color",
         summary =
-            "The Pvot palette fills every Material role in a light and a dark arrangement. " +
-                "Read colors from MaterialTheme.colorScheme; tap a swatch to copy its hex.",
+            "Pvot is dark only, in one accent, Lilac. Every Material role is derived from it: " +
+                "near-neutral surfaces with a faint tint of the hue, and colour where it " +
+                "matters. " +
+                "Tap a swatch to copy its hex.",
         onBack = onBack,
-        code = "Text(\n    text = \"Hello\",\n    color = MaterialTheme.colorScheme.primary\n)",
+        code =
+            "PvotAppTheme(accent = PvotAccent.Teal) {\n" +
+                "    // MaterialTheme.colorScheme.primary is Teal\n}",
     ) {
-        DemoSection(title = "Arrangement", framed = false) {
-            ChoiceChips(SchemeMode.entries, mode, { mode = it }, { it.label })
-        }
         swatches(scheme).forEach { (group, items) ->
             DemoSection(title = group, framed = false) {
                 items.chunked(2).forEach { pair ->
@@ -260,8 +249,9 @@ internal fun ShapeSpacingPage(onBack: () -> Unit) {
     DetailPage(
         title = "Shape & spacing",
         summary =
-            "Four shape tokens and four spacing steps cover the library. Use PvotSpacing for " +
-                "gaps and padding, PvotShapes for corners.",
+            "Corners come in four radii only, 12, 14, 16 and 18dp, plus the circle; nothing is " +
+                "rounder than 18dp. Use PvotShapes or PvotCorners for corners and PvotSpacing for " +
+                "gaps.",
         onBack = onBack,
         code =
             "Box(\n    Modifier\n        .padding(PvotSpacing.L)\n        .clip(PvotShapes.Card)\n)",
@@ -269,9 +259,10 @@ internal fun ShapeSpacingPage(onBack: () -> Unit) {
         DemoSection(title = "Shapes", caption = "PvotShapes") {
             val shapes =
                 listOf(
-                    Triple("Small", PvotShapes.Small, "8dp"),
+                    Triple("Small", PvotShapes.Small, "12dp"),
+                    Triple("Selection", PvotShapes.Selection, "14dp"),
                     Triple("Card", PvotShapes.Card, "16dp"),
-                    Triple("Selection", PvotShapes.Selection, "20dp"),
+                    Triple("Overlay", PvotShapes.Overlay, "18dp"),
                     Triple("Pill", PvotShapes.Pill, "circle"),
                 )
             Row(
@@ -312,7 +303,7 @@ internal fun ShapeSpacingPage(onBack: () -> Unit) {
                 label = "Corner radius",
                 value = radius,
                 onValueChange = { radius = it },
-                valueRange = 0f..60f,
+                valueRange = 12f..18f,
                 valueText = "${radius.toInt()}dp",
             )
         }
@@ -609,8 +600,8 @@ internal fun IconsPage(onBack: () -> Unit) {
     DetailPage(
         title = "Icons",
         summary =
-            "The catalog uses Tabler Icons (MIT): a 24dp outline set with a 2dp stroke and " +
-                "round caps. Tap one to copy its name.",
+            "The catalog uses Phosphor Icons (MIT): the Regular weight at 24dp, and the Fill " +
+                "twin for a selected tab. Tap one to copy its name.",
         onBack = onBack,
         code =
             "Icon(\n    painter = painterResource(R.drawable.ic_home),\n    contentDescription = null,\n" +

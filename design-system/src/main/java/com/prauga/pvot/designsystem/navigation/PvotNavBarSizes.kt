@@ -26,7 +26,6 @@ import com.prauga.pvot.designsystem.theme.PvotSpacing
  * @param expandedWidth Fixed width for a selected item, or [Dp.Unspecified] to fit its content
  * @param minExpandedWidth Floor for a selected item's width, or [Dp.Unspecified] for none
  * @param maxExpandedWidth Ceiling for a selected item's width, or [Dp.Unspecified] for none
- * @param barShadowElevation Elevation of the bar's drop shadow
  * @param cornerRadius Corner radius of the bar
  * @param itemCornerRadius Corner radius of a selected item
  * @param collapsedIconSize Icon size while unselected
@@ -38,28 +37,34 @@ import com.prauga.pvot.designsystem.theme.PvotSpacing
  * @param compactBarHeight Height of the bar while compact
  * @param compactItemSize Height of an item while compact, and the width of an unselected one
  * @param compactPillWidth Width of the selected item while compact: a pill around its icon
+ * @param tabWidth Width of each tab of the tab-list bar, which is as wide as its tabs
+ * @param compactTabWidth Width of each tab while the tab-list bar is compact
+ * @param compactContentPadding Padding inside the tab-list bar, around its pill, while compact;
+ *   [contentPaddingHorizontal] when full
  */
 @Immutable
 public data class PvotNavBarSizes(
-    val barHeight: Dp = 68.dp,
+    val barHeight: Dp = 64.dp,
     val barWidth: Dp? = null,
     val fillWidth: Boolean = false,
     val collapsedItemSize: Dp = 52.dp,
     val expandedWidth: Dp = Dp.Unspecified,
     val minExpandedWidth: Dp = Dp.Unspecified,
     val maxExpandedWidth: Dp = 200.dp,
-    val barShadowElevation: Dp = 8.dp,
     val cornerRadius: Dp = 100.dp,
     val itemCornerRadius: Dp = 24.dp,
     val collapsedIconSize: Dp = 24.dp,
     val expandedIconSize: Dp = 24.dp,
     val labelFontSize: TextUnit = 15.sp,
-    val horizontalPadding: Dp = 22.dp,
-    val contentPaddingHorizontal: Dp = 8.dp,
+    val horizontalPadding: Dp = PvotSpacing.L,
+    val contentPaddingHorizontal: Dp = 6.dp,
     val itemSpacing: Dp = PvotSpacing.XS,
     val compactBarHeight: Dp = 52.dp,
     val compactItemSize: Dp = 40.dp,
     val compactPillWidth: Dp = 60.dp,
+    val tabWidth: Dp = 68.dp,
+    val compactTabWidth: Dp = 52.dp,
+    val compactContentPadding: Dp = 4.dp,
 )
 
 /** The [PvotNavBarSizes] in scope, read by PvotNavBar and PvotScreen for their defaults. */

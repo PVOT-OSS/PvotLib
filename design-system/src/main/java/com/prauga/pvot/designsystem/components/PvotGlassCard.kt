@@ -12,18 +12,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.prauga.pvot.designsystem.effects.LocalPvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassDefaults
 import com.prauga.pvot.designsystem.effects.PvotGlassStyle
+import com.prauga.pvot.designsystem.theme.PvotCorners
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
 /** Defaults for [PvotGlassCard]. */
 public object PvotGlassCardDefaults {
 
     /** The card's corner radius. */
-    public val CornerRadius: Dp = 16.dp
+    public val CornerRadius: Dp = PvotCorners.Large
 
     /** Padding round the card's content. */
     public val ContentPadding: PaddingValues = PaddingValues(PvotSpacing.L)
@@ -32,7 +32,7 @@ public object PvotGlassCardDefaults {
 /**
  * A card of glass over [backdrop], with a rim of light that follows the phone's tilt.
  *
- * Over a backdrop it floats on a soft shadow; pressed, it swells and brightens.
+ * Over a backdrop it is frosted glass; pressed, it swells and brightens.
  *
  * Pass [onClick] to make the whole card act as a button; leave it null for a static card.
  *

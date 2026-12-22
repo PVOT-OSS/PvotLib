@@ -40,18 +40,18 @@ class PvotAppThemeTest {
     @Test
     fun theme_providesDefaultColors() {
         var iconSelectedColor: Color? = null
-        var onPrimary: Color? = null
+        var primary: Color? = null
 
         composeTestRule.setContent {
             PvotAppTheme(dynamicColor = false) {
                 val colors = PvotNavBarDefaults.themeColors()
                 iconSelectedColor = colors.iconSelectedColor
-                onPrimary = MaterialTheme.colorScheme.onPrimary
+                primary = MaterialTheme.colorScheme.primary
                 Text("Test")
             }
         }
 
-        assertEquals(onPrimary, iconSelectedColor)
+        assertEquals(primary, iconSelectedColor)
     }
 
     @Test
@@ -83,30 +83,30 @@ class PvotAppThemeTest {
     }
 
     @Test
-    fun theme_darkMode_providesDarkColors() {
+    fun theme_defaultAccent_providesLilac() {
         var primaryColor: Color? = null
 
         composeTestRule.setContent {
-            PvotAppTheme(darkTheme = true, dynamicColor = false) {
+            PvotAppTheme(dynamicColor = false) {
                 primaryColor = MaterialTheme.colorScheme.primary
                 Text("Test")
             }
         }
 
-        assertEquals(PvotPrimaryDark, primaryColor)
+        assertEquals(PvotAccent.Lilac.main, primaryColor)
     }
 
     @Test
-    fun theme_lightMode_providesLightColors() {
+    fun theme_accent_drivesPrimary() {
         var primaryColor: Color? = null
 
         composeTestRule.setContent {
-            PvotAppTheme(darkTheme = false, dynamicColor = false) {
+            PvotAppTheme(accent = PvotAccent.Teal, dynamicColor = false) {
                 primaryColor = MaterialTheme.colorScheme.primary
                 Text("Test")
             }
         }
 
-        assertEquals(PvotPrimaryLight, primaryColor)
+        assertEquals(PvotAccent.Teal.main, primaryColor)
     }
 }

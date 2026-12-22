@@ -36,30 +36,17 @@ public data class PvotExtendedColors(
     val onWarningContainer: Color,
 )
 
-/** The extended roles arranged for a light background. */
-public val PvotLightExtendedColors: PvotExtendedColors =
+/** The extended roles of the Pvot palette. They keep their hues under every accent. */
+public val PvotDefaultExtendedColors: PvotExtendedColors =
     PvotExtendedColors(
-        success = PvotSuccessLight,
-        onSuccess = PvotOnSuccessLight,
-        successContainer = PvotSuccessContainerLight,
-        onSuccessContainer = PvotOnSuccessContainerLight,
-        warning = PvotWarningLight,
-        onWarning = PvotOnWarningLight,
-        warningContainer = PvotWarningContainerLight,
-        onWarningContainer = PvotOnWarningContainerLight,
+        success = PvotSuccess,
+        onSuccess = PvotOnSuccess,
+        successContainer = PvotSuccessContainer,
+        onSuccessContainer = PvotOnSuccessContainer,
+        warning = PvotWarning,
+        onWarning = PvotOnWarning,
+        warningContainer = PvotWarningContainer,
+        onWarningContainer = PvotOnWarningContainer,
     )
 
-/** The extended roles arranged for a dark background. */
-public val PvotDarkExtendedColors: PvotExtendedColors =
-    PvotExtendedColors(
-        success = PvotSuccessDark,
-        onSuccess = PvotOnSuccessDark,
-        successContainer = PvotSuccessContainerDark,
-        onSuccessContainer = PvotOnSuccessContainerDark,
-        warning = PvotWarningDark,
-        onWarning = PvotOnWarningDark,
-        warningContainer = PvotWarningContainerDark,
-        onWarningContainer = PvotOnWarningContainerDark,
-    )
-
-internal val LocalPvotExtendedColors = staticCompositionLocalOf { PvotDarkExtendedColors }
+internal val LocalPvotExtendedColors = staticCompositionLocalOf { PvotDefaultExtendedColors }

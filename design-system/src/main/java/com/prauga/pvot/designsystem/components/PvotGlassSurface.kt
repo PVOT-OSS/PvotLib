@@ -3,7 +3,6 @@
 
 package com.prauga.pvot.designsystem.components
 
-import android.os.Build
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -26,7 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
@@ -43,8 +41,8 @@ import com.prauga.pvot.designsystem.motion.PvotDurations
 
 /**
  * Draws this element as a glass control over [backdrop], the way every glass component does: it
- * swells under the finger (see [pvotGlassPress]), floats on a soft shadow, keeps a hairline edge
- * where the rim's light fades, is clipped to its shape, and, with [onClick], acts as a button.
+ * swells under the finger (see [pvotGlassPress]), keeps a hairline edge where the rim's light
+ * fades, is clipped to its shape, and, with [onClick], acts as a button.
  *
  * Use it to build a glass control the library has no component for; [PvotGlassCard] and
  * [PvotGlassIconButton] are built on it.
@@ -119,17 +117,6 @@ internal fun Modifier.glassSurface(
     var modifier = this
     if (onClick != null) {
         modifier = modifier.pvotGlassPress(cornerRadius, enabled)
-    }
-    if (backdrop != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        val shadowColor = Color.Black.copy(alpha = PvotGlassDefaults.ShadowAlpha)
-        modifier =
-            modifier.shadow(
-                PvotGlassDefaults.ShadowElevation,
-                shape,
-                clip = false,
-                ambientColor = shadowColor,
-                spotColor = shadowColor,
-            )
     }
     modifier =
         with(PvotGlassDefaults) { modifier.edge(intensity, shape) }

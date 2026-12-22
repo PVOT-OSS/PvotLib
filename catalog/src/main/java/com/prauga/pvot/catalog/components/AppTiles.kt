@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,15 +22,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.prauga.pvot.catalog.data.model.PvotApp
 import com.prauga.pvot.designsystem.theme.PvotSpacing
-
-private val StripNameSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 16.sp)
 
 val TileGap: Dp = PvotSpacing.S
 
@@ -92,15 +87,14 @@ private fun RowScope.WideTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
             ) {
                 Text(
                     text = stringResource(app.title),
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.titleLarge,
                     color = Color.White,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = stringResource(app.tagline),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = Color.White,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
@@ -119,7 +113,7 @@ private fun RowScope.MediumTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
         description = "${stringResource(app.title)}, $tagline",
         onClick = { onOpen(app) },
         modifier = Modifier.weight(1f).fillMaxHeight(),
-        back = { TileNote(tagline, MaterialTheme.typography.titleLarge) },
+        back = { TileNote(tagline, MaterialTheme.typography.titleMedium) },
     ) {
         EchoGlyph(app, 150.dp)
         Glyph(app, 68.dp, Modifier.padding(PvotSpacing.L))
@@ -141,7 +135,7 @@ private fun RowScope.Strips(apps: List<PvotApp>, onOpen: (PvotApp) -> Unit) {
 private fun ColumnScope.StripTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
     Tile(app.colors, { onOpen(app) }, Modifier.weight(1f).fillMaxWidth()) {
         Row(
-            modifier = Modifier.fillMaxSize().padding(horizontal = PvotSpacing.M),
+            modifier = Modifier.fillMaxSize().padding(horizontal = PvotSpacing.L),
             horizontalArrangement = Arrangement.spacedBy(PvotSpacing.S),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -150,9 +144,8 @@ private fun ColumnScope.StripTile(app: PvotApp, onOpen: (PvotApp) -> Unit) {
                 text = stringResource(app.title),
                 modifier = Modifier.weight(1f),
                 color = Color.White,
-                autoSize = StripNameSize,
-                fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.titleMedium,
             )
         }

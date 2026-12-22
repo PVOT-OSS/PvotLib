@@ -95,10 +95,10 @@ private fun MemberTile(
                     ),
                 ),
         )
-        Column(Modifier.align(Alignment.BottomStart).padding(PvotSpacing.M)) {
+        Column(Modifier.align(Alignment.BottomStart).padding(PvotSpacing.L)) {
             Text(
-                text = name,
-                style = type.labelLarge,
+                text = name.substringBefore(' '),
+                style = type.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
                 maxLines = 1,
@@ -106,9 +106,9 @@ private fun MemberTile(
             )
             Text(
                 text = member.role,
-                style = type.labelSmall,
+                style = type.labelMedium,
                 color = Color.White,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }

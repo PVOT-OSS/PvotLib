@@ -27,7 +27,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.BuildConfig
 import com.prauga.pvot.catalog.R
@@ -38,10 +37,11 @@ import com.prauga.pvot.designsystem.effects.PvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.pvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.pvotGlassRim
 import com.prauga.pvot.designsystem.effects.rememberPvotGlassBackdrop
+import com.prauga.pvot.designsystem.theme.PvotCorners
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
-private val HeroCorner = 28.dp
-private val LogoCorner = 22.dp
+private val HeroCorner = PvotCorners.Large
+private val LogoCorner = PvotCorners.Medium
 private val Pink = Color(0xFFD0327C)
 private const val SCRIM_ALPHA = 0.45f
 
@@ -119,12 +119,11 @@ private fun NameAndVersion() {
             text = stringResource(R.string.about_app_name),
             modifier = Modifier.semantics { heading() },
             style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
             color = Color.White,
         )
         Text(
             text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
-            style = MaterialTheme.typography.labelLarge,
+            style = MaterialTheme.typography.titleSmall,
             color = Color.White,
         )
     }

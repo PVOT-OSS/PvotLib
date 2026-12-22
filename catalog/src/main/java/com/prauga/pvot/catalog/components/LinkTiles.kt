@@ -20,13 +20,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.R
 import com.prauga.pvot.catalog.data.model.TileColors
 import com.prauga.pvot.catalog.data.model.TilePalette
-import com.prauga.pvot.catalog.legacy.LocalAppIcons
 import com.prauga.pvot.catalog.utils.Constants
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
@@ -35,7 +33,7 @@ private val LinkHeight = 92.dp
 /** Where Pvot lives on the web, as a row of tiles. */
 @Composable
 internal fun LinkTiles(onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
-    val icons = LocalAppIcons.current
+    val icons = CatalogIcons
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(TileGap)) {
         LinkTile(
             stringResource(R.string.about_link_source),
@@ -69,16 +67,15 @@ private fun RowScope.LinkTile(
         Icon(
             painter = painterResource(icon),
             contentDescription = null,
-            modifier = Modifier.padding(PvotSpacing.M).size(26.dp),
+            modifier = Modifier.padding(PvotSpacing.L).size(26.dp),
             tint = Color.White,
         )
         Text(
             text = label,
-            modifier = Modifier.align(Alignment.BottomStart).padding(PvotSpacing.M),
+            modifier = Modifier.align(Alignment.BottomStart).padding(PvotSpacing.L),
             style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.SemiBold,
             color = Color.White,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
     }

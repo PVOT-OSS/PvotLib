@@ -27,19 +27,18 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.data.model.PvotApp
 import com.prauga.pvot.catalog.data.model.TileColors
 import com.prauga.pvot.designsystem.effects.pvotGlassRim
 import com.prauga.pvot.designsystem.effects.pvotPressScale
+import com.prauga.pvot.designsystem.theme.PvotCorners
 
 private const val ECHO_TILT = -14f
 private const val ECHO_ALPHA = 0.14f
 
-private val TileCorner = 28.dp
+private val TileCorner = PvotCorners.Large
 private val TileShape = RoundedCornerShape(TileCorner)
 
 @Composable
@@ -73,7 +72,6 @@ internal fun TileName(app: PvotApp, modifier: Modifier = Modifier) {
         text = stringResource(app.title),
         modifier = modifier,
         style = MaterialTheme.typography.titleMedium,
-        fontWeight = FontWeight.SemiBold,
         color = Color.White,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,

@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.designsystem.R
+import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
 /** Colors of a [PvotTileGrid] and its tiles. */
@@ -50,7 +51,7 @@ public data class PvotTileColors(
 public object PvotTileGridDefaults {
 
     /** Corner shape of a tile. */
-    public val TileShape: Shape = RoundedCornerShape(20.dp)
+    public val TileShape: Shape = PvotShapes.Card
 
     /** Size of the rounded square behind a tile's icon. */
     public val IconSize: Dp = 40.dp

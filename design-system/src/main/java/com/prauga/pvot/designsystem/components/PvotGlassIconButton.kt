@@ -14,6 +14,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.designsystem.effects.LocalPvotGlassBackdrop
@@ -31,7 +33,7 @@ public object PvotGlassIconButtonDefaults {
 /**
  * A round button of glass over [backdrop], for an icon floating above the content.
  *
- * Over a backdrop it floats on a soft shadow; pressed, it swells and brightens.
+ * Over a backdrop it is frosted glass; pressed, it swells and brightens.
  *
  * @param onClick Called when the button is tapped
  * @param backdrop The content behind the button, marked with
@@ -44,6 +46,8 @@ public object PvotGlassIconButtonDefaults {
  * @param contentColor Color of the icon, provided as [LocalContentColor]
  * @param interactionSource The source driving the press animation, hoist it to react to presses
  *   elsewhere
+ * @param contentDescription What the button does, read by TalkBack; required in practice, since the
+ *   button shows an icon alone
  * @param content The icon
  */
 @Composable
@@ -56,11 +60,19 @@ public fun PvotGlassIconButton(
     style: PvotGlassStyle = PvotGlassDefaults.Style,
     contentColor: Color = MaterialTheme.colorScheme.onSurface,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+    contentDescription: String? = null,
     content: @Composable () -> Unit,
 ) {
     Box(
         modifier =
             modifier
+                .then(
+                    if (contentDescription != null) {
+                        Modifier.semantics { this.contentDescription = contentDescription }
+                    } else {
+                        Modifier
+                    },
+                )
                 .size(size)
                 .pvotGlassSurface(
                     backdrop = backdrop,

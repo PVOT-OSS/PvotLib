@@ -96,9 +96,9 @@ public object PvotSegmentedControlDefaults {
     /** Control colors derived from [colorScheme], each overridable. */
     public fun colors(
         colorScheme: ColorScheme,
-        trackColor: Color = colorScheme.onSurface.copy(alpha = 0.07f),
-        indicatorColor: Color = colorScheme.primary,
-        selectedContentColor: Color = colorScheme.onPrimary,
+        trackColor: Color = colorScheme.surfaceContainerHigh,
+        indicatorColor: Color = colorScheme.primaryContainer,
+        selectedContentColor: Color = colorScheme.onPrimaryContainer,
         contentColor: Color = colorScheme.onSurfaceVariant,
     ): PvotSegmentedControlColors =
         PvotSegmentedControlColors(

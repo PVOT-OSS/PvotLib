@@ -3,8 +3,8 @@
 
 package com.prauga.pvot.catalog.components
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -12,19 +12,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import com.prauga.pvot.catalog.R
 import com.prauga.pvot.catalog.utils.Constants
 import com.prauga.pvot.catalog.utils.PreferencesManager
+import com.prauga.pvot.designsystem.components.PvotSegmentedControl
 import com.prauga.pvot.designsystem.components.list.PvotListGroup
 import com.prauga.pvot.designsystem.components.list.PvotPreferenceRow
 import com.prauga.pvot.designsystem.components.list.PvotSwitchRow
-import com.prauga.pvot.designsystem.components.slider.PvotSlider
 import com.prauga.pvot.designsystem.effects.PvotGlassDefaults
 import com.prauga.pvot.designsystem.effects.PvotGlassIntensity
 import com.prauga.pvot.designsystem.theme.PvotSpacing
+import kotlin.math.abs
 
 /** The license, where to report a bug and the privacy policy. */
 @Composable
@@ -52,10 +53,9 @@ internal fun AboutDetails(onOpen: (String) -> Unit, modifier: Modifier = Modifie
     }
 }
 
-/** How the catalog looks: the new design, how much glass, and the wallpaper's colors. */
+/** How the catalog looks: how much glass, and the wallpaper's colors. */
 @Composable
 internal fun AppearanceSettings(modifier: Modifier = Modifier) {
-    val newUi by PreferencesManager.newUiEnabled.collectAsState()
     val dynamicColor by PreferencesManager.dynamicColorEnabled.collectAsState()
     PvotListGroup(modifier, title = stringResource(R.string.about_section_settings)) {
         item { GlassSetting() }
@@ -67,78 +67,55 @@ internal fun AppearanceSettings(modifier: Modifier = Modifier) {
                 summary = stringResource(R.string.about_dynamic_colors_subtitle),
             )
         }
-        item {
-            PvotSwitchRow(
-                title = stringResource(R.string.about_new_ui_title),
-                checked = newUi,
-                onCheckedChange = PreferencesManager::setNewUiEnabled,
-                summary = stringResource(R.string.about_new_ui_subtitle),
-            )
-        }
     }
+}
+
+private const val LightAmount = 0.25f
+private const val MediumAmount = 0.6f
+
+/** The three amounts of glass the catalog offers; the preference is stored as the amount. */
+private enum class GlassLevel(val amount: Float) {
+    Light(LightAmount),
+    Medium(MediumAmount),
+    Full(1f),
 }
 
 @Composable
 private fun GlassSetting() {
     val intensity by PreferencesManager.glassIntensity.collectAsState()
-    val max = PvotGlassDefaults.maxIntensity()
-    val shown = intensity.coerceAtMost(max)
-    Column(Modifier.fillMaxWidth().padding(PvotSpacing.M)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.about_glass_title),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                Text(
-                    text = stringResource(glassSummary()),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+    val canBlur = PvotGlassDefaults.isBlurSupported
+    val reduced = PvotGlassIntensity.isReduced()
+    // An older saved value, from when this was a slider, lands on the nearest of the three.
+    val selected = GlassLevel.entries.minBy { abs(it.amount - intensity) }
+    Column(
+        Modifier.fillMaxWidth().padding(PvotSpacing.M),
+        verticalArrangement = Arrangement.spacedBy(PvotSpacing.M),
+    ) {
+        Column {
             Text(
-                text = glassLabel(shown),
-                modifier = Modifier.padding(start = PvotSpacing.S),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
+                text = stringResource(R.string.about_glass_title),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
             )
-        }
-        if (max > 0f) {
-            PvotSlider(
-                value = shown,
-                onValueChange = PreferencesManager::setGlassIntensity,
-                modifier = Modifier.padding(top = PvotSpacing.S),
-                valueRange = 0f..max,
-            )
-        }
-        if (PvotGlassIntensity.isReduced()) {
             Text(
-                text = stringResource(R.string.about_glass_reduced),
-                style = MaterialTheme.typography.bodySmall,
+                text =
+                    stringResource(
+                        when {
+                            !canBlur -> R.string.about_glass_subtitle_flat
+                            reduced -> R.string.about_glass_reduced
+                            else -> R.string.about_glass_subtitle
+                        },
+                    ),
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        PvotSegmentedControl(
+            options = stringArrayResource(R.array.about_glass_levels).toList(),
+            selectedIndex = selected.ordinal,
+            onSelect = { PreferencesManager.setGlassIntensity(GlassLevel.entries[it].amount) },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = canBlur && !reduced,
+        )
     }
 }
-
-private fun glassSummary(): Int =
-    when {
-        PvotGlassDefaults.isLensSupported -> R.string.about_glass_subtitle
-        PvotGlassDefaults.isBlurSupported -> R.string.about_glass_subtitle_blur
-        else -> R.string.about_glass_subtitle_flat
-    }
-
-private const val JUST_OVER = 0.02f
-private const val LIGHT = 0.34f
-private const val MEDIUM = 0.67f
-
-private fun glassLabel(intensity: Float): String =
-    when {
-        intensity <= PvotGlassDefaults.SolidIntensity -> "Solid"
-        intensity <= PvotGlassDefaults.FrostedIntensity + JUST_OVER -> "Frosted"
-        intensity <= LIGHT -> "Light"
-        intensity <= MEDIUM -> "Medium"
-        intensity < 1f -> "Rich"
-        else -> "Full"
-    }
