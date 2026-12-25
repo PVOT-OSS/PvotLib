@@ -52,7 +52,7 @@ jobs:
 
       - name: Refuse to overwrite a released version
         run: |
-          for lib in design-system core-ui design-system-views; do
+          for lib in design-system core-ui design-system-views app-lock; do
             if [ -d "pages/maven/com/prauga/pvot/$lib/${{ steps.version.outputs.version }}" ]; then
               echo "$lib ${{ steps.version.outputs.version }} is already published" >&2
               exit 1
@@ -63,7 +63,8 @@ jobs:
         run: |
           ./gradlew :design-system:publishReleasePublicationToReleaseRepository \
             :core-ui:publishReleasePublicationToReleaseRepository \
-            :design-system-views:publishReleasePublicationToReleaseRepository -PreleaseRepo="$PWD/pages/maven"
+            :design-system-views:publishReleasePublicationToReleaseRepository \
+            :app-lock:publishReleasePublicationToReleaseRepository -PreleaseRepo="$PWD/pages/maven"
 
       - name: Push the Maven repository
         working-directory: pages
@@ -83,7 +84,7 @@ jobs:
         run: |
           version=${{ steps.version.outputs.version }}
           assets=()
-          for lib in design-system core-ui design-system-views; do
+          for lib in design-system core-ui design-system-views app-lock; do
             cp "$lib/build/outputs/aar/$lib-release.aar" "$lib-$version.aar"
             cp "pages/maven/com/prauga/pvot/$lib/$version/$lib-$version-sources.jar" .
             assets+=("$lib-$version.aar" "$lib-$version-sources.jar")
