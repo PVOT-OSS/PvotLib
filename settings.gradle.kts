@@ -75,6 +75,8 @@ include(":design-system")
 
 include(":core-ui")
 
+include(":app-lock")
+
 include(":design-system-views")
 
 include(":quality:konsist")

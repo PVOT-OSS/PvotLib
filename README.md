@@ -11,6 +11,7 @@ The Pvot design system for Jetpack Compose.
 |---|---|
 | `design-system` | Theme, tokens, motion and components |
 | `core-ui` | `UiState` and loading, empty and error content |
+| `app-lock` | Locks an app behind the phone's fingerprint, face or screen lock |
 | `design-system-views` | `PvotTheme` for XML layouts |
 | `catalog` | App that shows every component |
 
