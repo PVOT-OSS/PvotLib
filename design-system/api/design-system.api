@@ -981,6 +981,8 @@ public final class com/prauga/pvot/designsystem/components/camera/PvotAdjustment
 public final class com/prauga/pvot/designsystem/components/camera/PvotCameraGlassDefaults {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/components/camera/PvotCameraGlassDefaults;
+	public final fun accentColor-WaAFU9c (Landroidx/compose/runtime/Composer;I)J
+	public final fun getContentColor-0d7_KjU ()J
 	public final fun getFillColor-0d7_KjU ()J
 	public final fun getPanelStyle ()Lcom/prauga/pvot/designsystem/effects/PvotGlassStyle;
 	public final fun getStyle ()Lcom/prauga/pvot/designsystem/effects/PvotGlassStyle;

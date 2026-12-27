@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -92,11 +91,11 @@ public object PvotZoomSelectorDefaults {
     public val Style: PvotGlassStyle =
         PvotCameraGlassDefaults.Style.copy(fillColor = Color(0x38222222))
 
-    /** Colors from [MaterialTheme]: the primary color for the selected lens. */
+    /** Colors for the camera\'s dark glass: the accent for the selected lens. */
     @Composable
     public fun colors(
-        selectedContentColor: Color = MaterialTheme.colorScheme.primary,
-        contentColor: Color = MaterialTheme.colorScheme.onSurface,
+        selectedContentColor: Color = PvotCameraGlassDefaults.accentColor(),
+        contentColor: Color = PvotCameraGlassDefaults.ContentColor,
     ): PvotZoomSelectorColors = PvotZoomSelectorColors(selectedContentColor, contentColor)
 }
 

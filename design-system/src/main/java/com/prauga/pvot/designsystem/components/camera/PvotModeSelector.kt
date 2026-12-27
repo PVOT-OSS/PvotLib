@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -61,11 +60,11 @@ public object PvotModeSelectorDefaults {
     public val IndicatorStyle: PvotGlassStyle =
         PvotCameraGlassDefaults.Style.copy(fillColor = Color(0x9E444444))
 
-    /** Colors from [MaterialTheme]: the primary color for the selected mode. */
+    /** Colors for the camera\'s dark glass: the accent for the selected mode. */
     @Composable
     public fun colors(
-        selectedContentColor: Color = MaterialTheme.colorScheme.primary,
-        contentColor: Color = MaterialTheme.colorScheme.onSurface,
+        selectedContentColor: Color = PvotCameraGlassDefaults.accentColor(),
+        contentColor: Color = PvotCameraGlassDefaults.ContentColor,
     ): PvotModeSelectorColors = PvotModeSelectorColors(selectedContentColor, contentColor)
 }
 

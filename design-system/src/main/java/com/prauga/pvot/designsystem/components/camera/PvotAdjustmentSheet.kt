@@ -24,7 +24,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -85,11 +84,11 @@ public object PvotAdjustmentSheetDefaults {
     /** Ticks on the ruler, from one end to the other. */
     public const val Ticks: Int = 40
 
-    /** Colors from [MaterialTheme]: the primary color for the index and the selected choice. */
+    /** Colors for the camera\'s dark glass: the accent for the index and the selected choice. */
     @Composable
     public fun colors(
-        accentColor: Color = MaterialTheme.colorScheme.primary,
-        contentColor: Color = MaterialTheme.colorScheme.onSurface,
+        accentColor: Color = PvotCameraGlassDefaults.accentColor(),
+        contentColor: Color = PvotCameraGlassDefaults.ContentColor,
         choiceColor: Color = contentColor.copy(alpha = 0.08f),
         selectedChoiceColor: Color = contentColor.copy(alpha = 0.2f),
     ): PvotAdjustmentColors =

@@ -17,6 +17,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -41,7 +42,20 @@ public object PvotCameraGlassDefaults {
 
     /** The glass of the camera's larger panels and sheets: thicker, for rows of text. */
     public val PanelStyle: PvotGlassStyle = Style.copy(fillColor = Color(0xC22C2C2E))
+
+    /** Labels and icons on that dark glass, white in either theme. */
+    public val ContentColor: Color = Color.White
+
+    /** The accent on that dark glass: the theme's own light accent, in either theme. */
+    @Composable
+    public fun accentColor(): Color {
+        val scheme = MaterialTheme.colorScheme
+        val light = scheme.background.luminance() > LIGHT_LUMINANCE
+        return if (light) scheme.inversePrimary else scheme.primary
+    }
 }
+
+private const val LIGHT_LUMINANCE = 0.5f
 
 /** Defaults for [PvotGlassChip]. */
 public object PvotGlassChipDefaults {
@@ -78,7 +92,7 @@ public fun PvotGlassChip(
     onClick: (() -> Unit)? = null,
     enabled: Boolean = true,
     cornerRadius: Dp = PvotGlassDefaults.CapsuleRadius,
-    contentColor: Color = MaterialTheme.colorScheme.onSurface,
+    contentColor: Color = PvotCameraGlassDefaults.ContentColor,
     style: PvotGlassStyle = PvotCameraGlassDefaults.Style,
     contentPadding: PaddingValues = PvotGlassChipDefaults.ContentPadding,
     leading: (@Composable () -> Unit)? = null,

@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -65,11 +64,11 @@ public object PvotControlPanelDefaults {
     /** A tile's height, its circle and its label. */
     public val TileHeight: Dp = 110.dp
 
-    /** Colors from [MaterialTheme]: the primary color for a tile that is on. */
+    /** Colors for the camera\'s dark glass: the accent for a tile that is on. */
     @Composable
     public fun tileColors(
-        contentColor: Color = MaterialTheme.colorScheme.onSurface,
-        activeContentColor: Color = MaterialTheme.colorScheme.primary,
+        contentColor: Color = PvotCameraGlassDefaults.ContentColor,
+        activeContentColor: Color = PvotCameraGlassDefaults.accentColor(),
         containerColor: Color = contentColor.copy(alpha = 0.1f),
         activeContainerColor: Color = contentColor.copy(alpha = 0.2f),
     ): PvotControlTileColors =
