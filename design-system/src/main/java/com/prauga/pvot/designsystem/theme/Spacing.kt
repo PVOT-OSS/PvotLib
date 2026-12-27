@@ -16,4 +16,6 @@ public object PvotSpacing {
     public val M: Dp = 12.dp
     /** Padding around a screen's content. */
     public val L: Dp = 16.dp
+    /** Gaps between the sections of a screen. */
+    public val Section: Dp = 28.dp
 }

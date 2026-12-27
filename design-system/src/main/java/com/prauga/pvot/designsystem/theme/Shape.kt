@@ -16,6 +16,8 @@ public object PvotShapes {
     public val Card: Shape = RoundedCornerShape(16.dp)
     /** The selection row of a picker wheel. */
     public val Selection: Shape = RoundedCornerShape(20.dp)
+    /** Dialogs, sheets and other large surfaces. */
+    public val Overlay: Shape = RoundedCornerShape(28.dp)
     /** Fully rounded elements, such as an unselected nav item. */
     public val Pill: Shape = CircleShape
 }

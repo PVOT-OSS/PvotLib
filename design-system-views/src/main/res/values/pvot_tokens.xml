@@ -98,11 +98,13 @@
     <dimen name="pvot_corner_small">8dp</dimen>
     <dimen name="pvot_corner_card">16dp</dimen>
     <dimen name="pvot_corner_selection">20dp</dimen>
+    <dimen name="pvot_corner_overlay">28dp</dimen>
 
     <dimen name="pvot_spacing_xs">4dp</dimen>
     <dimen name="pvot_spacing_s">8dp</dimen>
     <dimen name="pvot_spacing_m">12dp</dimen>
     <dimen name="pvot_spacing_l">16dp</dimen>
+    <dimen name="pvot_spacing_section">28dp</dimen>
 
     <integer name="pvot_duration_short">200</integer>
     <integer name="pvot_duration_medium">240</integer>

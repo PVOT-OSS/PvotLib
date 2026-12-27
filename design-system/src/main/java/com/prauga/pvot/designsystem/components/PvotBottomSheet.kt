@@ -44,6 +44,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.designsystem.effects.pvotPressScale
+import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
 /** Defaults for [PvotBottomSheet]. */
@@ -195,7 +196,7 @@ public fun PvotSheetItem(
             modifier
                 .fillMaxWidth()
                 .pvotPressScale(interactionSource)
-                .clip(RoundedCornerShape(16.dp))
+                .clip(PvotShapes.Card)
                 .clickable(
                     interactionSource = interactionSource,
                     indication = null,

@@ -2155,6 +2155,7 @@ public final class com/prauga/pvot/designsystem/theme/PvotShapes {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/theme/PvotShapes;
 	public final fun getCard ()Landroidx/compose/ui/graphics/Shape;
+	public final fun getOverlay ()Landroidx/compose/ui/graphics/Shape;
 	public final fun getPill ()Landroidx/compose/ui/graphics/Shape;
 	public final fun getSelection ()Landroidx/compose/ui/graphics/Shape;
 	public final fun getSmall ()Landroidx/compose/ui/graphics/Shape;
@@ -2166,6 +2167,7 @@ public final class com/prauga/pvot/designsystem/theme/PvotSpacing {
 	public final fun getL-D9Ej5fM ()F
 	public final fun getM-D9Ej5fM ()F
 	public final fun getS-D9Ej5fM ()F
+	public final fun getSection-D9Ej5fM ()F
 	public final fun getXS-D9Ej5fM ()F
 }
 

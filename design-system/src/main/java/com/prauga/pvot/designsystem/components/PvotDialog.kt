@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -50,13 +49,14 @@ import androidx.compose.ui.window.DialogWindowProvider
 import com.prauga.pvot.designsystem.effects.pvotPressScale
 import com.prauga.pvot.designsystem.motion.PvotDurations
 import com.prauga.pvot.designsystem.motion.PvotMotion
+import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
 /** Defaults for [PvotDialog]. */
 public object PvotDialogDefaults {
 
     /** Corner shape of the dialog surface. */
-    public val Shape: Shape = RoundedCornerShape(28.dp)
+    public val Shape: Shape = PvotShapes.Overlay
 
     /** The widest the dialog gets, so it stays a dialog on tablets. */
     public val MaxWidth: Dp = 360.dp
