@@ -1433,7 +1433,7 @@ public final class com/prauga/pvot/designsystem/components/list/PvotSwipeRowStat
 }
 
 public final class com/prauga/pvot/designsystem/components/picker/PvotClockPickerKt {
-	public static final fun PvotClockPicker (Ljava/time/LocalTime;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lcom/prauga/pvot/designsystem/components/picker/PvotPickerColors;Landroidx/compose/runtime/Composer;II)V
+	public static final fun PvotClockPicker (Ljava/time/LocalTime;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lcom/prauga/pvot/designsystem/components/picker/PvotPickerColors;ZLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/prauga/pvot/designsystem/components/picker/PvotDatePickerDefaults {

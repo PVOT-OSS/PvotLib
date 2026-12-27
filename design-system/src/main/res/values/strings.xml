@@ -11,6 +11,7 @@
     <string name="pvot_picker_label_hours">Hours</string>
     <string name="pvot_picker_label_minutes">Minutes</string>
     <string name="pvot_picker_label_seconds">Seconds</string>
+    <string name="pvot_picker_label_period">AM or PM</string>
 
     <!-- Accessibility actions for moving a picker wheel -->
     <string name="pvot_picker_action_next">Next value</string>

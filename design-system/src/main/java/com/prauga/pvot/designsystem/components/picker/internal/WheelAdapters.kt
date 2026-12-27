@@ -18,14 +18,37 @@ private fun twoDigits(value: Int): String = String.format(Locale.getDefault(), "
 private fun plain(value: Int): String = value.toString(10)
 
 @RequiresApi(Build.VERSION_CODES.O)
-internal fun LocalTime.toWheelConfigs(): List<WheelConfig> =
+internal fun LocalTime.toWheelConfigs(
+    is24Hour: Boolean = true,
+    amPm: List<String> = emptyList(),
+): List<WheelConfig> =
+    if (!is24Hour) toTwelveHourWheelConfigs(amPm)
+    else
+        listOf(
+            WheelConfig(
+                values = (0..23).toList(),
+                label = ::twoDigits,
+                suffixRes = R.string.pvot_picker_suffix_hours,
+                descriptionRes = R.string.pvot_picker_label_hours,
+                initialIndex = hour,
+            ),
+            WheelConfig(
+                values = (0..59).toList(),
+                label = ::twoDigits,
+                suffixRes = R.string.pvot_picker_suffix_minutes,
+                descriptionRes = R.string.pvot_picker_label_minutes,
+                initialIndex = minute,
+            ),
+        )
+
+@RequiresApi(Build.VERSION_CODES.O)
+private fun LocalTime.toTwelveHourWheelConfigs(amPm: List<String>): List<WheelConfig> =
     listOf(
         WheelConfig(
-            values = (0..23).toList(),
-            label = ::twoDigits,
-            suffixRes = R.string.pvot_picker_suffix_hours,
+            values = (1..12).toList(),
+            label = ::plain,
             descriptionRes = R.string.pvot_picker_label_hours,
-            initialIndex = hour,
+            initialIndex = (hour + 11) % 12,
         ),
         WheelConfig(
             values = (0..59).toList(),
@@ -34,12 +57,24 @@ internal fun LocalTime.toWheelConfigs(): List<WheelConfig> =
             descriptionRes = R.string.pvot_picker_label_minutes,
             initialIndex = minute,
         ),
+        WheelConfig(
+            values = listOf(0, 1),
+            label = { amPm.getOrElse(it) { if (it == 0) "AM" else "PM" } },
+            descriptionRes = R.string.pvot_picker_label_period,
+            initialIndex = hour / 12,
+        ),
     )
 
+private const val DIAL_HOURS = 12
+
+/**
+ * Hour and minute wheel values back to a time; a third value is AM (0) or PM (1) on a 12-hour dial.
+ */
 @RequiresApi(Build.VERSION_CODES.O)
 internal fun wheelValuesToLocalTime(values: List<Int>): LocalTime {
     require(values.size >= 2) { "Need at least hour and minute values" }
-    return LocalTime.of(values[0], values[1])
+    if (values.size == 2) return LocalTime.of(values[0], values[1])
+    return LocalTime.of(values[0] % DIAL_HOURS + values[2] * DIAL_HOURS, values[1])
 }
 
 internal fun Duration.toWheelConfigs(): List<WheelConfig> {
