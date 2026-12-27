@@ -7,6 +7,7 @@
     <string name="pvot_app_lock_title">App lock</string>
     <string name="pvot_app_lock_summary">Ask for your fingerprint, face or screen lock to open the app</string>
     <string name="pvot_app_lock_unavailable">Set a screen lock in Android settings to use this</string>
+    <string name="pvot_app_lock_set_screen_lock">Set a screen lock</string>
     <string name="pvot_app_lock_after">Lock after</string>
     <string name="pvot_app_lock_immediately">Right away</string>
     <string name="pvot_app_lock_one_minute">1 minute away</string>
