@@ -3,6 +3,9 @@
 
 package com.prauga.pvot.catalog.data.model
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class FeedEntry(
     val title: String,
     val link: String,

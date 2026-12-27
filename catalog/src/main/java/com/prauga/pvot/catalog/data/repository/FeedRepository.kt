@@ -3,116 +3,109 @@
 
 package com.prauga.pvot.catalog.data.repository
 
+import android.content.Context
+import androidx.core.content.edit
 import com.prauga.pvot.catalog.data.model.FeedEntry
+import com.prauga.pvot.catalog.data.model.Story
+import com.prauga.pvot.catalog.data.model.toStories
 import com.prauga.pvot.catalog.utils.Constants
+import com.prauga.pvot.coreui.UiState
 import java.io.IOException
 import java.net.HttpURLConnection
-import java.net.SocketTimeoutException
 import java.net.URL
-import java.net.UnknownHostException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import org.xmlpull.v1.XmlPullParser
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import org.xmlpull.v1.XmlPullParserException
-import org.xmlpull.v1.XmlPullParserFactory
 
+/**
+ * The blog's stories, kept while the app runs and on the device, so they show at once and offline.
+ */
 object FeedRepository {
-    suspend fun getFeedEntries(): Result<List<FeedEntry>> =
-        withContext(Dispatchers.IO) {
-            try {
-                val url = URL(Constants.FEED_URL)
-                val connection = url.openConnection() as HttpURLConnection
-                connection.requestMethod = "GET"
-                connection.connectTimeout = 10000
-                connection.readTimeout = 10000
+    private const val PREFS_NAME = "feed_cache"
+    private const val KEY_ENTRIES = "entries"
+    private const val KEY_TIME = "time"
+    private const val TIMEOUT_MILLIS = 10_000
+    private const val FRESH_MILLIS = 10 * 60 * 1000L
 
-                val entries = mutableListOf<FeedEntry>()
+    private val json = Json { ignoreUnknownKeys = true }
+    private val loading = Mutex()
+    private val mutableStories = MutableStateFlow<UiState<List<Story>>>(UiState.Loading)
+    private lateinit var appContext: Context
 
-                connection.inputStream.use { inputStream ->
-                    val factory = XmlPullParserFactory.newInstance()
-                    factory.isNamespaceAware = true
-                    val parser = factory.newPullParser()
-                    parser.setInput(inputStream, null)
+    val stories: StateFlow<UiState<List<Story>>> = mutableStories.asStateFlow()
 
-                    var eventType = parser.eventType
-                    var currentEntry: MutableMap<String, String>? = null
-                    var currentTag: String? = null
-                    var inAuthor = false
+    fun init(context: Context) {
+        appContext = context.applicationContext
+    }
 
-                    while (eventType != XmlPullParser.END_DOCUMENT) {
-                        when (eventType) {
-                            XmlPullParser.START_TAG -> {
-                                currentTag = parser.name
-                                when (currentTag) {
-                                    "entry" -> currentEntry = mutableMapOf()
-                                    "author" -> inAuthor = true
-                                    "link" -> {
-                                        if (currentEntry != null && !inAuthor) {
-                                            val href = parser.getAttributeValue(null, "href")
-                                            if (href != null) {
-                                                currentEntry["link"] = href
-                                            }
-                                        }
-                                    }
-                                    "category" -> {
-                                        if (currentEntry != null) {
-                                            val term = parser.getAttributeValue(null, "term")
-                                            if (term != null) {
-                                                currentEntry["category"] = term
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                            XmlPullParser.TEXT -> {
-                                val text = parser.text?.trim()
-                                if (currentEntry != null && !text.isNullOrEmpty()) {
-                                    when {
-                                        currentTag == "name" && inAuthor ->
-                                            currentEntry["author"] = text
-                                        currentTag == "title" && !inAuthor ->
-                                            currentEntry["title"] = text
-                                        currentTag == "published" ->
-                                            currentEntry["published"] = text
-                                        currentTag == "summary" -> currentEntry["summary"] = text
-                                    }
-                                }
-                            }
-                            XmlPullParser.END_TAG -> {
-                                when (parser.name) {
-                                    "entry" -> {
-                                        currentEntry?.let { entry ->
-                                            entries.add(
-                                                FeedEntry(
-                                                    title = entry["title"] ?: "",
-                                                    link = entry["link"] ?: "",
-                                                    published = entry["published"] ?: "",
-                                                    summary = entry["summary"] ?: "",
-                                                    category = entry["category"],
-                                                    author = entry["author"],
-                                                ),
-                                            )
-                                        }
-                                        currentEntry = null
-                                    }
-                                    "author" -> inAuthor = false
-                                }
-                                currentTag = null
-                            }
-                        }
-                        eventType = parser.next()
-                    }
+    /** Shows the saved stories, then fetches new ones unless the saved ones are recent. */
+    suspend fun load() {
+        val savedAt = withContext(Dispatchers.IO) { showSaved() }
+        if (System.currentTimeMillis() - savedAt !in 0..FRESH_MILLIS) refresh()
+    }
+
+    /**
+     * Fetches the stories again; false when that failed, which leaves any shown stories in place.
+     */
+    suspend fun refresh(): Boolean = loading.withLock {
+        if (mutableStories.value is UiState.Error) mutableStories.value = UiState.Loading
+        getFeedEntries()
+            .onSuccess { entries ->
+                withContext(Dispatchers.IO) { save(entries) }
+                mutableStories.value = UiState.Success(entries.toStories())
+            }
+            .onFailure {
+                if (mutableStories.value !is UiState.Success) {
+                    mutableStories.value = UiState.Error(it.message.orEmpty(), it)
                 }
+            }
+            .isSuccess
+    }
 
-                Result.success(entries)
+    private fun showSaved(): Long {
+        val prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val entries = prefs.getString(KEY_ENTRIES, null)?.let(::decode)
+        if (entries != null && mutableStories.value !is UiState.Success) {
+            mutableStories.value = UiState.Success(entries.toStories())
+        }
+        return if (entries == null) 0L else prefs.getLong(KEY_TIME, 0L)
+    }
+
+    private fun decode(body: String): List<FeedEntry>? =
+        try {
+            json.decodeFromString<List<FeedEntry>>(body)
+        } catch (_: SerializationException) {
+            null
+        }
+
+    private fun save(entries: List<FeedEntry>) {
+        appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit {
+            putString(KEY_ENTRIES, json.encodeToString(entries))
+            putLong(KEY_TIME, System.currentTimeMillis())
+        }
+    }
+
+    private suspend fun getFeedEntries(): Result<List<FeedEntry>> =
+        withContext(Dispatchers.IO) {
+            val connection = URL(Constants.FEED_URL).openConnection() as HttpURLConnection
+            try {
+                connection.connectTimeout = TIMEOUT_MILLIS
+                connection.readTimeout = TIMEOUT_MILLIS
+                Result.success(connection.inputStream.use(::parseFeed))
             } catch (e: IOException) {
-                Result.failure(e)
-            } catch (e: SocketTimeoutException) {
-                Result.failure(e)
-            } catch (e: UnknownHostException) {
                 Result.failure(e)
             } catch (e: XmlPullParserException) {
                 Result.failure(e)
+            } finally {
+                connection.disconnect()
             }
         }
 }
