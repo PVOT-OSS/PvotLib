@@ -27,6 +27,8 @@
     <string name="pvot_top_bar_back">Back</string>
     <string name="pvot_search_placeholder">Search</string>
     <string name="pvot_search_clear">Clear search</string>
+    <string name="pvot_date_previous_month">Previous month</string>
+    <string name="pvot_date_next_month">Next month</string>
 
     <!-- Snackbar: spoken label of the close button -->
     <string name="pvot_snackbar_dismiss">Dismiss</string>

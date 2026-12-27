@@ -1432,6 +1432,17 @@ public final class com/prauga/pvot/designsystem/components/picker/PvotClockPicke
 	public static final fun PvotClockPicker (Ljava/time/LocalTime;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lcom/prauga/pvot/designsystem/components/picker/PvotPickerColors;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/prauga/pvot/designsystem/components/picker/PvotDatePickerDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/prauga/pvot/designsystem/components/picker/PvotDatePickerDefaults;
+	public final fun getDayMinHeight-D9Ej5fM ()F
+	public final fun getTodayRingWidth-D9Ej5fM ()F
+}
+
+public final class com/prauga/pvot/designsystem/components/picker/PvotDatePickerDialogKt {
+	public static final fun PvotDatePickerDialog (ZLjava/time/LocalDate;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/time/LocalDate;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class com/prauga/pvot/designsystem/components/picker/PvotDurationPickerKt {
 	public static final fun PvotDurationPicker-ABIMYHs (JLkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lcom/prauga/pvot/designsystem/components/picker/PvotPickerColors;Landroidx/compose/runtime/Composer;II)V
 }
