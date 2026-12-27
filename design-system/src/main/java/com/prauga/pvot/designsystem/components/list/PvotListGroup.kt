@@ -53,7 +53,7 @@ public object PvotListGroupDefaults {
     @Composable
     public fun colors(): PvotListGroupColors =
         PvotListGroupColors(
-            titleColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            titleColor = MaterialTheme.colorScheme.onBackground,
             dividerColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = DividerAlpha),
         )
 }
@@ -107,15 +107,9 @@ public fun PvotListGroup(
         if (title != null) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.titleMedium,
                 color = colors.titleColor,
-                modifier =
-                    Modifier.padding(
-                            start = PvotSpacing.L,
-                            end = PvotSpacing.L,
-                            bottom = PvotSpacing.S,
-                        )
-                        .semantics { heading() },
+                modifier = Modifier.padding(bottom = PvotSpacing.S).semantics { heading() },
             )
         }
         PvotCard(Modifier.fillMaxWidth()) {
