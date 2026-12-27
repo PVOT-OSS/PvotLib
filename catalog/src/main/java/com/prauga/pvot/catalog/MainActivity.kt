@@ -5,8 +5,10 @@ package com.prauga.pvot.catalog
 
 import android.os.Bundle
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
@@ -15,17 +17,18 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.prauga.pvot.catalog.components.LiveBackground
 import com.prauga.pvot.catalog.components.LocalBackgroundBackdrop
+import com.prauga.pvot.catalog.data.repository.FeedRepository
 import com.prauga.pvot.catalog.data.repository.GithubRepository
 import com.prauga.pvot.catalog.hub.CatalogHub
+import com.prauga.pvot.catalog.hub.LocalCatalogSnackbar
 import com.prauga.pvot.catalog.legacy.CatalogNavBar
 import com.prauga.pvot.catalog.legacy.LegacyIcons
 import com.prauga.pvot.catalog.legacy.LocalAppIcons
@@ -39,19 +42,23 @@ import com.prauga.pvot.catalog.screens.EmptyScreen
 import com.prauga.pvot.catalog.screens.HomeScreen
 import com.prauga.pvot.catalog.utils.PreferencesManager
 import com.prauga.pvot.designsystem.components.PvotScreenScaffold
+import com.prauga.pvot.designsystem.components.PvotSnackbarHost
 import com.prauga.pvot.designsystem.effects.LocalPvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.ProvidePvotGlassIntensity
 import com.prauga.pvot.designsystem.effects.pvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.rememberPvotGlassBackdrop
 import com.prauga.pvot.designsystem.navigation.PvotTabItem
+import com.prauga.pvot.designsystem.navigation.rememberPvotCompactNavState
 import com.prauga.pvot.designsystem.platform.PvotBaseActivity
 import com.prauga.pvot.designsystem.theme.PvotAppTheme
+import com.prauga.pvot.designsystem.theme.PvotSpacing
 
 class MainActivity : PvotBaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         PreferencesManager.init(applicationContext)
         GithubRepository.init(applicationContext)
+        FeedRepository.init(applicationContext)
         setPvotContent {
             val dynamicColor by PreferencesManager.dynamicColorEnabled.collectAsState()
             val newUi by PreferencesManager.newUiEnabled.collectAsState()
@@ -72,22 +79,13 @@ class MainActivity : PvotBaseActivity() {
     }
 }
 
-// Pixels of scroll in one event before the nav bar reacts, so a jitter doesn't flip it.
-private const val ScrollThreshold = 4f
-
 @Composable
 fun DesignSystemShowcase() {
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
-    var navCompact by rememberSaveable { mutableStateOf(false) }
-    val scrollConnection = remember {
-        object : NestedScrollConnection {
-            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                if (available.y < -ScrollThreshold) navCompact = true
-                else if (available.y > ScrollThreshold) navCompact = false
-                return Offset.Zero
-            }
-        }
-    }
+    var openPage by rememberSaveable { mutableStateOf<String?>(null) }
+    val nav = rememberPvotCompactNavState(selectedTab to openPage)
+    val tabStates = rememberSaveableStateHolder()
+    val snackbar = remember { SnackbarHostState() }
     val newUi = LocalNewUi.current
     val backgroundBackdrop = rememberPvotGlassBackdrop()
 
@@ -129,35 +127,37 @@ fun DesignSystemShowcase() {
             CatalogNavBar(
                 selectedTab = selectedTab,
                 onTabClick = {
+                    if (it == selectedTab) openPage = null
                     selectedTab = it
-                    navCompact = false
+                    nav.expand()
                 },
                 tabs = tabs,
-                compact = navCompact,
+                compact = nav.compact,
                 backdrop = LocalPvotGlassBackdrop.current,
             )
         },
-    ) { innerPadding ->
-        run {
-            CompositionLocalProvider(
-                LocalBackgroundBackdrop provides if (newUi) null else backgroundBackdrop,
-            ) {
-                val containerModifier =
-                    Modifier.fillMaxSize()
-                        .nestedScroll(scrollConnection)
-                        .padding(top = innerPadding.calculateTopPadding())
-
-                when (selectedTab) {
-                    0 -> HomeScreen(label = "Home", modifier = containerModifier)
-                    1 -> AppsScreen(label = "Apps", modifier = containerModifier)
-                    2 ->
-                        if (newUi) {
-                            CatalogHub(modifier = containerModifier)
-                        } else {
-                            CatalogScreen(label = "Design Catalog", modifier = containerModifier)
-                        }
-                    3 -> AboutScreen(label = "About", modifier = containerModifier)
-                    else -> EmptyScreen(label = "None", modifier = containerModifier)
+        snackbarHost = {
+            PvotSnackbarHost(
+                hostState = snackbar,
+                modifier = Modifier.padding(horizontal = PvotSpacing.L),
+            )
+        },
+    ) {
+        CompositionLocalProvider(
+            LocalBackgroundBackdrop provides if (newUi) null else backgroundBackdrop,
+            LocalCatalogSnackbar provides snackbar,
+        ) {
+            Box(Modifier.fillMaxSize().nestedScroll(nav.connection)) {
+                tabStates.SaveableStateProvider(selectedTab) {
+                    when (selectedTab) {
+                        0 -> HomeScreen(label = stringResource(R.string.tab_home))
+                        1 -> AppsScreen(label = stringResource(R.string.tab_apps))
+                        2 ->
+                            if (newUi) CatalogHub(openPage, { openPage = it })
+                            else CatalogScreen(stringResource(R.string.catalog_title))
+                        3 -> AboutScreen(label = stringResource(R.string.tab_about))
+                        else -> EmptyScreen(label = stringResource(R.string.app_name))
+                    }
                 }
             }
         }

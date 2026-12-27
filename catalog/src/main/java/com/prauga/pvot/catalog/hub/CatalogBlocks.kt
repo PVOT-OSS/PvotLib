@@ -10,6 +10,7 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -37,19 +39,24 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.R
 import com.prauga.pvot.catalog.components.GlassPanel
+import com.prauga.pvot.catalog.components.ScreenFrame
 import com.prauga.pvot.designsystem.components.PvotScreen
+import com.prauga.pvot.designsystem.components.PvotScreenDefaults
 import com.prauga.pvot.designsystem.components.PvotSwitch
 import com.prauga.pvot.designsystem.components.slider.PvotSlider
+import com.prauga.pvot.designsystem.navigation.rememberPvotTopBarCompact
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 import kotlinx.coroutines.launch
 
 internal val LocalCatalogSnackbar = staticCompositionLocalOf { SnackbarHostState() }
 
-internal val SectionGap = 28.dp
+internal val SectionGap = PvotSpacing.Section
 internal val ItemGap = PvotSpacing.M
 
 @Composable
@@ -90,45 +97,37 @@ internal fun DetailPage(
     code: String? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    PvotScreen(
-        modifier =
-            modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).imePadding(),
-        horizontalAlignment = Alignment.Start,
-        verticalArrangement = Arrangement.spacedBy(SectionGap),
+    val listState = rememberLazyListState()
+    ScreenFrame(
+        title = title,
+        scrolled = rememberPvotTopBarCompact(listState),
+        modifier = modifier.background(MaterialTheme.colorScheme.background),
+        onBack = onBack,
     ) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(PvotSpacing.S)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_t_arrow_left),
-                            contentDescription = "Back",
-                        )
-                    }
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier.padding(start = PvotSpacing.XS),
-                    )
-                }
+        PvotScreen(
+            modifier = Modifier.fillMaxSize().imePadding(),
+            state = listState,
+            contentPadding = PvotScreenDefaults.contentPadding(top = PvotSpacing.S),
+            horizontalAlignment = Alignment.Start,
+            verticalArrangement = Arrangement.spacedBy(SectionGap),
+        ) {
+            item(key = "summary") {
                 Text(
                     text = summary,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = PvotSpacing.S),
                 )
             }
-        }
-        item {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(SectionGap),
-                content = content,
-            )
-        }
-        if (code != null) {
-            item { DemoSection(title = "Usage") { CodeBlock(code) } }
+            item(key = "demos") {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(SectionGap),
+                    content = content,
+                )
+            }
+            if (code != null) {
+                item(key = "usage") { DemoSection(title = "Usage") { CodeBlock(code) } }
+            }
         }
     }
 }
@@ -145,14 +144,12 @@ internal fun DemoSection(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(ItemGap),
     ) {
-        Column(
-            modifier = Modifier.padding(horizontal = PvotSpacing.S),
-            verticalArrangement = Arrangement.spacedBy(PvotSpacing.XS),
-        ) {
+        Column(verticalArrangement = Arrangement.spacedBy(PvotSpacing.XS)) {
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.semantics { heading() },
             )
             if (caption != null) {
                 Text(
@@ -280,7 +277,7 @@ internal fun <T> ChoiceChips(
 
 @Composable
 internal fun IconBadge(@DrawableRes icon: Int, modifier: Modifier = Modifier, size: Int = 44) {
-    androidx.compose.foundation.layout.Box(
+    Box(
         modifier =
             modifier
                 .size(size.dp)

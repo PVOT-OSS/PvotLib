@@ -18,6 +18,7 @@
     <string name="home_error_title">Failed to load feed</string>
     <string name="home_empty_title">No posts found</string>
     <string name="home_error_message">Check your connection and try again.</string>
+    <string name="home_refresh_failed">Couldn\'t refresh. Check your connection.</string>
     <string name="home_part">%1$s, part %2$d</string>
     <string name="home_app_of_the_day">App of the day</string>
     <string name="home_whats_new">What\'s new in PvotLib</string>
@@ -31,6 +32,11 @@
     <string name="home_library_version">Version %1$s</string>
 
 
+    <string name="catalog_title">Design Catalog</string>
+    <plurals name="catalog_intro">
+        <item quantity="one">%1$d page of tokens and components</item>
+        <item quantity="other">%1$d pages of tokens and components</item>
+    </plurals>
     <string name="catalog_navbar">PvotNavBar</string>
     <string name="catalog_clock_picker">PvotClockPicker</string>
     <string name="catalog_duration_picker">PvotDurationPicker</string>

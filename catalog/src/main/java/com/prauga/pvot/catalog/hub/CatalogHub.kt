@@ -3,19 +3,16 @@
 
 package com.prauga.pvot.catalog.hub
 
-import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.ContentTransform
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.SeekableTransitionState
+import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,7 +20,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -34,34 +31,39 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.R
 import com.prauga.pvot.catalog.components.GlassPanel
+import com.prauga.pvot.catalog.components.ScreenFrame
 import com.prauga.pvot.coreui.PvotEmptyContent
 import com.prauga.pvot.coreui.PvotSectionHeader
 import com.prauga.pvot.designsystem.components.PvotScreen
-import com.prauga.pvot.designsystem.components.PvotSnackbarHost
+import com.prauga.pvot.designsystem.components.PvotScreenDefaults
 import com.prauga.pvot.designsystem.components.textfield.PvotTextField
-import com.prauga.pvot.designsystem.motion.PvotDurations
-import com.prauga.pvot.designsystem.motion.PvotMotion
+import com.prauga.pvot.designsystem.motion.PvotPageTransitions
 import com.prauga.pvot.designsystem.motion.pvotReveal
-import com.prauga.pvot.designsystem.navigation.LocalPvotNavBarSizes
+import com.prauga.pvot.designsystem.navigation.rememberPvotTopBarCompact
 import com.prauga.pvot.designsystem.theme.PvotSpacing
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.launch
 
 internal class CatalogEntry(
     val id: String,
@@ -80,64 +82,52 @@ internal enum class CatalogGroup(val title: String) {
 }
 
 @Composable
-internal fun CatalogHub(modifier: Modifier = Modifier) {
+internal fun CatalogHub(
+    openId: String?,
+    onOpenChange: (String?) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val entries = remember { catalogEntries() }
-    var openId by rememberSaveable { mutableStateOf<String?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
     val listState = rememberLazyListState()
-    val snackbar = remember { SnackbarHostState() }
-    val navBarHeight = LocalPvotNavBarSizes.current.barHeight
+    val index = rememberSaveableStateHolder()
+    val scope = rememberCoroutineScope()
+    val shown = remember { SeekableTransitionState(openId) }
 
-    BackHandler(enabled = openId != null) { openId = null }
+    LaunchedEffect(openId) { shown.animateTo(openId) }
+    PredictiveBackHandler(enabled = openId != null) { gesture ->
+        try {
+            gesture.collect { shown.seekTo(it.progress, targetState = null) }
+            onOpenChange(null)
+        } catch (e: CancellationException) {
+            scope.launch { shown.animateTo(openId) }
+            throw e
+        }
+    }
 
-    CompositionLocalProvider(
-        LocalCatalogSnackbar provides snackbar,
-        LocalContentColor provides MaterialTheme.colorScheme.onBackground,
-    ) {
-        Box(modifier = modifier.fillMaxSize()) {
-            AnimatedContent(
-                targetState = openId,
-                modifier = Modifier.fillMaxSize(),
-                transitionSpec = { pageTransition(forward = targetState != null) },
-                label = "catalogPage",
-            ) { id ->
-                val entry = entries.firstOrNull { it.id == id }
-                if (entry == null) {
+    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onBackground) {
+        rememberTransition(shown, label = "catalogPage").AnimatedContent(
+            modifier = modifier.fillMaxSize(),
+            transitionSpec = {
+                if (targetState != null) PvotPageTransitions.push() else PvotPageTransitions.pop()
+            },
+        ) { id ->
+            val entry = entries.firstOrNull { it.id == id }
+            if (entry == null) {
+                index.SaveableStateProvider("index") {
                     CatalogIndex(
                         entries = entries,
                         query = query,
                         onQueryChange = { query = it },
                         listState = listState,
-                        onOpen = { openId = it.id },
+                        onOpen = { onOpenChange(it.id) },
                     )
-                } else {
-                    entry.page { openId = null }
                 }
+            } else {
+                entry.page { onOpenChange(null) }
             }
-            PvotSnackbarHost(
-                hostState = snackbar,
-                modifier =
-                    Modifier.align(Alignment.BottomCenter)
-                        .navigationBarsPadding()
-                        .padding(bottom = navBarHeight + PvotSpacing.M * 2 + PvotSpacing.S)
-                        .padding(horizontal = PvotSpacing.L),
-            )
         }
     }
-}
-
-private fun pageTransition(forward: Boolean): ContentTransform {
-    val slide = tween<IntOffset>(PvotDurations.Long, easing = PvotMotion.Settle)
-    val fadeIn = fadeIn(tween(PvotDurations.Long, easing = PvotMotion.Settle))
-    val fadeOut = fadeOut(tween(PvotDurations.Short))
-    return if (forward) {
-            (slideInHorizontally(slide) { it / 4 } + fadeIn) togetherWith
-                (slideOutHorizontally(slide) { -it / 8 } + fadeOut)
-        } else {
-            (slideInHorizontally(slide) { -it / 8 } + fadeIn) togetherWith
-                (slideOutHorizontally(slide) { it / 4 } + fadeOut)
-        }
-        .apply { targetContentZIndex = if (forward) 1f else -1f }
 }
 
 @Composable
@@ -158,62 +148,59 @@ private fun CatalogIndex(
                     it.keywords.contains(needle, ignoreCase = true)
             }
 
-    PvotScreen(
-        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
-        state = listState,
-        horizontalAlignment = Alignment.Start,
-        verticalArrangement = Arrangement.spacedBy(ItemGap),
+    ScreenFrame(
+        title = stringResource(R.string.catalog_title),
+        scrolled = rememberPvotTopBarCompact(listState),
+        modifier = Modifier.background(MaterialTheme.colorScheme.background),
     ) {
-        item(key = "title") {
-            Column(
-                modifier = Modifier.padding(bottom = PvotSpacing.XS),
-                verticalArrangement = Arrangement.spacedBy(PvotSpacing.XS),
-            ) {
-                Text(
-                    text = "Design Catalog",
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onBackground,
-                )
+        PvotScreen(
+            modifier = Modifier.fillMaxSize().imePadding(),
+            state = listState,
+            contentPadding = PvotScreenDefaults.contentPadding(top = PvotSpacing.S),
+            horizontalAlignment = Alignment.Start,
+            verticalArrangement = Arrangement.spacedBy(ItemGap),
+        ) {
+            item(key = "intro") {
                 Text(
                     text =
-                        "${entries.size} pages across tokens, Pvot components and the Material " +
-                            "elements the theme styles.",
+                        pluralStringResource(R.plurals.catalog_intro, entries.size, entries.size),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-        }
-        item(key = "search") { SearchField(query, onQueryChange) }
+            item(key = "search") { SearchField(query, onQueryChange) }
 
-        if (visible.isEmpty()) {
-            item(key = "empty") {
-                Box(
-                    modifier = Modifier.fillMaxWidth().padding(top = SectionGap),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    PvotEmptyContent(message = "Nothing matches \"$needle\"")
+            if (visible.isEmpty()) {
+                item(key = "empty") {
+                    Box(
+                        modifier = Modifier.fillMaxWidth().padding(top = SectionGap),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        PvotEmptyContent(message = "Nothing matches \"$needle\"")
+                    }
                 }
             }
-        }
 
-        var revealIndex = 0
-        CatalogGroup.entries.forEach { group ->
-            val inGroup = visible.filter { it.group == group }
-            if (inGroup.isEmpty()) return@forEach
-            item(key = "header-${group.name}") {
-                PvotSectionHeader(
-                    modifier = Modifier.fillMaxWidth().padding(top = PvotSpacing.M).animateItem(),
-                    title = group.title,
-                )
-            }
-            inGroup.forEach { entry ->
-                val index = revealIndex++
-                item(key = entry.id) {
-                    EntryRow(
-                        entry = entry,
-                        onClick = { onOpen(entry) },
-                        modifier = Modifier.animateItem().pvotReveal(index),
+            var revealIndex = 0
+            CatalogGroup.entries.forEach { group ->
+                val inGroup = visible.filter { it.group == group }
+                if (inGroup.isEmpty()) return@forEach
+                item(key = "header-${group.name}", contentType = "header") {
+                    PvotSectionHeader(
+                        modifier =
+                            Modifier.fillMaxWidth().padding(top = PvotSpacing.M).animateItem(),
+                        title = group.title,
                     )
+                }
+                inGroup.forEach { entry ->
+                    val index = revealIndex++
+                    item(key = entry.id, contentType = "entry") {
+                        EntryRow(
+                            entry = entry,
+                            onClick = { onOpen(entry) },
+                            modifier = Modifier.animateItem().pvotReveal(index),
+                        )
+                    }
                 }
             }
         }

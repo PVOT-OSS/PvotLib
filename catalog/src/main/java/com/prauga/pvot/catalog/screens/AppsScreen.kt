@@ -6,11 +6,9 @@ package com.prauga.pvot.catalog.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.prauga.pvot.catalog.components.AppTileBlock
+import com.prauga.pvot.catalog.components.ScreenFrame
 import com.prauga.pvot.catalog.components.TileBlock
 import com.prauga.pvot.catalog.components.TileGap
 import com.prauga.pvot.catalog.components.randomTileBlocks
@@ -29,6 +28,8 @@ import com.prauga.pvot.catalog.data.model.PvotApp
 import com.prauga.pvot.designsystem.components.PvotPullToRefreshBox
 import com.prauga.pvot.designsystem.components.PvotScreenDefaults
 import com.prauga.pvot.designsystem.motion.pvotReveal
+import com.prauga.pvot.designsystem.navigation.rememberPvotTopBarCompact
+import com.prauga.pvot.designsystem.theme.PvotSpacing
 import kotlin.random.Random
 import kotlinx.coroutines.delay
 
@@ -51,32 +52,33 @@ fun AppsScreen(label: String, modifier: Modifier = Modifier) {
         }
     }
     val open = rememberLinkOpener()
-    PvotPullToRefreshBox(
-        isRefreshing = shuffling,
-        onRefresh = { shuffling = true },
-        modifier = modifier.fillMaxSize(),
-    ) {
-        LazyVerticalGrid(
-            columns = GridCells.Adaptive(MinBlockWidth),
+    val gridState = rememberLazyGridState()
+    ScreenFrame(label, scrolled = rememberPvotTopBarCompact(gridState), modifier = modifier) {
+        PvotPullToRefreshBox(
+            isRefreshing = shuffling,
+            onRefresh = { shuffling = true },
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PvotScreenDefaults.contentPadding(),
-            horizontalArrangement = Arrangement.spacedBy(TileGap),
-            verticalArrangement = Arrangement.spacedBy(TileGap),
         ) {
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onBackground,
-                )
-            }
-            itemsIndexed(blocks, key = { index, _ -> "$seed-$index" }) { index, (block, apps) ->
-                AppTileBlock(
-                    block = block,
-                    apps = apps,
-                    onOpen = { open(it.storeUrl) },
-                    modifier = Modifier.pvotReveal(index),
-                )
+            LazyVerticalGrid(
+                columns = GridCells.Adaptive(MinBlockWidth),
+                state = gridState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PvotScreenDefaults.contentPadding(top = PvotSpacing.S),
+                horizontalArrangement = Arrangement.spacedBy(TileGap),
+                verticalArrangement = Arrangement.spacedBy(TileGap),
+            ) {
+                itemsIndexed(
+                    items = blocks,
+                    key = { index, _ -> "$seed-$index" },
+                    contentType = { _, (block, _) -> block },
+                ) { index, (block, apps) ->
+                    AppTileBlock(
+                        block = block,
+                        apps = apps,
+                        onOpen = { open(it.storeUrl) },
+                        modifier = Modifier.pvotReveal(index),
+                    )
+                }
             }
         }
     }
