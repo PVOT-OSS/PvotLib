@@ -3,6 +3,7 @@
 
 package com.prauga.pvot.designsystem.platform
 
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -18,6 +19,15 @@ public abstract class PvotBaseActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enablePvotEdgeToEdge()
+    }
+
+    /**
+     * Sets the system bar icons again, since an activity that handles `uiMode` itself is not
+     * recreated when the theme changes.
+     */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
         enablePvotEdgeToEdge()
     }
 

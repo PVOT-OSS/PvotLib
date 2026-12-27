@@ -2037,6 +2037,7 @@ public final class com/prauga/pvot/designsystem/platform/PvotActivityKt {
 public abstract class com/prauga/pvot/designsystem/platform/PvotBaseActivity : androidx/activity/ComponentActivity {
 	public static final field $stable I
 	public fun <init> ()V
+	public fun onConfigurationChanged (Landroid/content/res/Configuration;)V
 	protected fun onCreate (Landroid/os/Bundle;)V
 	public final fun setPvotContent (Lkotlin/jvm/functions/Function2;)V
 }
