@@ -5,6 +5,7 @@ package com.prauga.pvot.designsystem.navigation
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -41,6 +43,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -229,6 +232,51 @@ public fun rememberPvotTopBarCompact(
         }
     LaunchedEffect(state, thresholdPx) {
         snapshotFlow { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }
+            .collect { (index, offset) ->
+                compact = pvotTopBarCompact(compact, index, offset, thresholdPx)
+            }
+    }
+    return compact
+}
+
+/**
+ * [rememberPvotTopBarCompact] for a staggered grid under the bar.
+ *
+ * @param state The scroll state of the grid under the bar
+ * @param threshold How far the grid scrolls before the bar compacts
+ */
+@Composable
+public fun rememberPvotTopBarCompact(
+    state: LazyStaggeredGridState,
+    threshold: Dp = PvotTopBarDefaults.CompactThreshold,
+): Boolean =
+    rememberScrollCompact(state, threshold) {
+        state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset
+    }
+
+/**
+ * [rememberPvotTopBarCompact] for content that scrolls with `Modifier.verticalScroll`.
+ *
+ * @param state The scroll state of the content under the bar
+ * @param threshold How far the content scrolls before the bar compacts
+ */
+@Composable
+public fun rememberPvotTopBarCompact(
+    state: ScrollState,
+    threshold: Dp = PvotTopBarDefaults.CompactThreshold,
+): Boolean = rememberScrollCompact(state, threshold) { 0 to state.value }
+
+@Composable
+private fun rememberScrollCompact(
+    key: Any,
+    threshold: Dp,
+    position: () -> Pair<Int, Int>,
+): Boolean {
+    val thresholdPx = with(LocalDensity.current) { threshold.toPx() }
+    val currentPosition by rememberUpdatedState(position)
+    var compact by remember(key, thresholdPx) { mutableStateOf(false) }
+    LaunchedEffect(key, thresholdPx) {
+        snapshotFlow { currentPosition() }
             .collect { (index, offset) ->
                 compact = pvotTopBarCompact(compact, index, offset, thresholdPx)
             }
