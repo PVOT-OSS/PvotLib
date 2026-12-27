@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -68,7 +70,11 @@ public fun PvotEmptyContent(
             textAlign = TextAlign.Center,
         )
         if (actionLabel != null && onAction != null) {
-            FilledTonalButton(onClick = onAction, modifier = Modifier.padding(top = 4.dp)) {
+            FilledTonalButton(
+                onClick = onAction,
+                modifier = Modifier.padding(top = 4.dp),
+                colors = pvotTonalButtonColors(),
+            ) {
                 Text(actionLabel)
             }
         }
@@ -87,3 +93,10 @@ public fun PvotEmptyContent(
 public fun PvotEmptyContent(message: String, modifier: Modifier = Modifier) {
     PvotEmptyContent(message = message, modifier = modifier, icon = null)
 }
+
+@Composable
+internal fun pvotTonalButtonColors(): ButtonColors =
+    ButtonDefaults.filledTonalButtonColors(
+        containerColor = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+    )

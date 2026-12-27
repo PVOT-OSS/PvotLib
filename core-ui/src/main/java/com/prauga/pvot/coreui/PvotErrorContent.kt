@@ -77,6 +77,8 @@ public fun PvotErrorContent(
                 textAlign = TextAlign.Center,
             )
         }
-        FilledTonalButton(onClick = onRetry) { Text(stringResource(R.string.pvot_retry)) }
+        FilledTonalButton(onClick = onRetry, colors = pvotTonalButtonColors()) {
+            Text(stringResource(R.string.pvot_retry))
+        }
     }
 }
