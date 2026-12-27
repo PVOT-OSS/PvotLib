@@ -15,8 +15,8 @@
     <string name="cd_about">Navigate to about</string>
 
 
-    <string name="home_error_title">Failed to load feed</string>
-    <string name="home_empty_title">No posts found</string>
+    <string name="home_error_title">Couldn\'t load the stories</string>
+    <string name="home_empty_title">No stories yet</string>
     <string name="home_error_message">Check your connection and try again.</string>
     <string name="home_refresh_failed">Couldn\'t refresh. Check your connection.</string>
     <string name="home_part">%1$s, part %2$d</string>

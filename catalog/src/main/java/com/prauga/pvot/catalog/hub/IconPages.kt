@@ -91,8 +91,8 @@ internal fun IconsPage(onBack: () -> Unit) {
                 "round caps. Tap one to copy its name.",
         onBack = onBack,
         code =
-            "Icon(\n    painter = painterResource(R.drawable.ic_home),\n    contentDescription = null,\n" +
-                "    modifier = Modifier.size(24.dp)\n)",
+            "Icon(\n    painter = painterResource(R.drawable.ic_home),\n" +
+                "    contentDescription = null,\n    modifier = Modifier.size(24.dp)\n)",
     ) {
         PvotTextField(
             value = query,

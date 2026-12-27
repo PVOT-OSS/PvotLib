@@ -66,6 +66,8 @@ import com.prauga.pvot.designsystem.theme.PvotSpacing
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.launch
 
+private const val GESTURE_REACH = 0.12f
+
 internal class CatalogEntry(
     val id: String,
     val title: String,
@@ -98,7 +100,7 @@ internal fun CatalogHub(
     LaunchedEffect(openId) { shown.animateTo(openId) }
     PredictiveBackHandler(enabled = openId != null) { gesture ->
         try {
-            gesture.collect { shown.seekTo(it.progress, targetState = null) }
+            gesture.collect { shown.seekTo(it.progress * GESTURE_REACH, targetState = null) }
             onOpenChange(null)
         } catch (e: CancellationException) {
             scope.launch { shown.animateTo(openId) }
