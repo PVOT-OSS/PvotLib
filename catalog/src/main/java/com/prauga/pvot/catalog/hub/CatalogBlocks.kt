@@ -24,6 +24,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -31,8 +32,14 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -49,6 +56,8 @@ import com.prauga.pvot.catalog.components.ScreenFrame
 import com.prauga.pvot.designsystem.components.PvotScreen
 import com.prauga.pvot.designsystem.components.PvotScreenDefaults
 import com.prauga.pvot.designsystem.components.PvotSwitch
+import com.prauga.pvot.designsystem.components.button.PvotButton
+import com.prauga.pvot.designsystem.components.button.PvotButtonStyle
 import com.prauga.pvot.designsystem.components.slider.PvotSlider
 import com.prauga.pvot.designsystem.navigation.rememberPvotTopBarCompact
 import com.prauga.pvot.designsystem.theme.PvotSpacing
@@ -98,6 +107,11 @@ internal fun DetailPage(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val listState = rememberLazyListState()
+    var entered by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        withFrameNanos {}
+        entered = true
+    }
     ScreenFrame(
         title = title,
         scrolled = rememberPvotTopBarCompact(listState),
@@ -118,6 +132,7 @@ internal fun DetailPage(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            if (!entered) return@PvotScreen
             item(key = "demos") {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
@@ -126,7 +141,9 @@ internal fun DetailPage(
                 )
             }
             if (code != null) {
-                item(key = "usage") { DemoSection(title = "Usage") { CodeBlock(code) } }
+                item(key = "usage") {
+                    DemoSection(title = "Usage", framed = false) { CodeBlock(code) }
+                }
             }
         }
     }
@@ -207,6 +224,11 @@ internal fun CodeBlock(code: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
+internal fun TextAction(label: String, onClick: () -> Unit) {
+    PvotButton(label, onClick = onClick, style = PvotButtonStyle.Text)
+}
+
+@Composable
 internal fun OptionSwitch(
     label: String,
     checked: Boolean,
@@ -270,6 +292,11 @@ internal fun <T> ChoiceChips(
                 onClick = { onSelect(option) },
                 label = { Text(label(option)) },
                 shape = CircleShape,
+                colors =
+                    FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                        selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    ),
             )
         }
     }

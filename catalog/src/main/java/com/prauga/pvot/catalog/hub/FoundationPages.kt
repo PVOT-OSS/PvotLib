@@ -3,7 +3,6 @@
 
 package com.prauga.pvot.catalog.hub
 
-import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -13,8 +12,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -25,10 +24,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -46,14 +43,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.prauga.pvot.catalog.R
 import com.prauga.pvot.catalog.components.GlassPanel
 import com.prauga.pvot.designsystem.components.PvotCard
 import com.prauga.pvot.designsystem.components.PvotSkeleton
+import com.prauga.pvot.designsystem.components.button.PvotButton
+import com.prauga.pvot.designsystem.components.button.PvotButtonStyle
 import com.prauga.pvot.designsystem.components.textfield.PvotTextField
 import com.prauga.pvot.designsystem.motion.PvotDurations
 import com.prauga.pvot.designsystem.motion.PvotMotion
@@ -100,6 +97,15 @@ private fun swatches(cs: ColorScheme): List<Pair<String, List<Swatch>>> =
                 Swatch("onError", cs.onError, cs.error),
                 Swatch("errorContainer", cs.errorContainer, cs.onErrorContainer),
                 Swatch("onErrorContainer", cs.onErrorContainer, cs.errorContainer),
+            ),
+        "Surface containers" to
+            listOf(
+                Swatch("surfaceContainerLowest", cs.surfaceContainerLowest, cs.onSurface),
+                Swatch("surfaceContainerLow", cs.surfaceContainerLow, cs.onSurface),
+                Swatch("surfaceContainer", cs.surfaceContainer, cs.onSurface),
+                Swatch("surfaceContainerHigh", cs.surfaceContainerHigh, cs.onSurface),
+                Swatch("surfaceContainerHighest", cs.surfaceContainerHighest, cs.onSurface),
+                Swatch("surfaceBright", cs.surfaceBright, cs.onSurface),
             ),
         "Surfaces" to
             listOf(
@@ -213,8 +219,9 @@ internal fun TypographyPage(onBack: () -> Unit) {
     DetailPage(
         title = "Typography",
         summary =
-            "PvotTypography changes bodyLarge (16/24sp, 0.5sp tracking); every other style is " +
-                "the Material default. Type your own text to preview, tap a style to copy its name.",
+            "Material's sizes in the system font, ranked by weight: bold headlines, semi-bold " +
+                "titles, regular body. Type your own text to preview it; tap a style to copy " +
+                "its name.",
         onBack = onBack,
         code = "Text(\n    text = \"Title\",\n    style = MaterialTheme.typography.titleLarge\n)",
     ) {
@@ -260,7 +267,7 @@ internal fun ShapeSpacingPage(onBack: () -> Unit) {
     DetailPage(
         title = "Shape & spacing",
         summary =
-            "Four shape tokens and four spacing steps cover the library. Use PvotSpacing for " +
+            "One set of corners and one spacing scale cover the library. Use PvotSpacing for " +
                 "gaps and padding, PvotShapes for corners.",
         onBack = onBack,
         code =
@@ -272,6 +279,7 @@ internal fun ShapeSpacingPage(onBack: () -> Unit) {
                     Triple("Small", PvotShapes.Small, "8dp"),
                     Triple("Card", PvotShapes.Card, "16dp"),
                     Triple("Selection", PvotShapes.Selection, "20dp"),
+                    Triple("Overlay", PvotShapes.Overlay, "28dp"),
                     Triple("Pill", PvotShapes.Pill, "circle"),
                 )
             Row(
@@ -282,7 +290,7 @@ internal fun ShapeSpacingPage(onBack: () -> Unit) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Box(
                             modifier =
-                                Modifier.size(64.dp)
+                                Modifier.size(56.dp)
                                     .clip(shape)
                                     .background(MaterialTheme.colorScheme.primary),
                         )
@@ -322,6 +330,7 @@ internal fun ShapeSpacingPage(onBack: () -> Unit) {
                     "S" to PvotSpacing.S,
                     "M" to PvotSpacing.M,
                     "L" to PvotSpacing.L,
+                    "Section" to PvotSpacing.Section,
                 )
                 .forEach { (name, size) ->
                     Row(
@@ -332,7 +341,7 @@ internal fun ShapeSpacingPage(onBack: () -> Unit) {
                             text = name,
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.width(32.dp),
+                            modifier = Modifier.width(72.dp),
                         )
                         Box(
                             modifier =
@@ -380,14 +389,14 @@ internal fun MotionPage(onBack: () -> Unit) {
                     "Long" to PvotDurations.Long,
                 )
             items.forEach { (name, ms) -> DurationBar(name = name, millis = ms, run = durationRun) }
-            TextButton(onClick = { durationRun++ }) { Text("Play") }
+            TextAction("Play", onClick = { durationRun++ })
         }
         DemoSection(
             title = "Settle easing",
             caption = "PvotMotion.Settle, expo-out: fast start, long soft landing",
         ) {
             EasingCurve(run = curveRun)
-            TextButton(onClick = { curveRun++ }) { Text("Replay") }
+            TextAction("Replay", onClick = { curveRun++ })
         }
         DemoSection(
             title = "Springs",
@@ -403,7 +412,11 @@ internal fun MotionPage(onBack: () -> Unit) {
                 toRight = springRight,
                 spec = PvotMotion.bounceSpring(),
             )
-            TextButton(onClick = { springRight = !springRight }) { Text("Move") }
+            PvotButton(
+                "Move",
+                onClick = { springRight = !springRight },
+                style = PvotButtonStyle.Text,
+            )
         }
         DemoSection(
             title = "Press feedback",
@@ -443,7 +456,7 @@ internal fun MotionPage(onBack: () -> Unit) {
                     }
                 }
             }
-            TextButton(onClick = { revealRun++ }) { Text("Replay") }
+            TextAction("Replay", onClick = { revealRun++ })
         }
     }
 }
@@ -554,123 +567,6 @@ private fun SpringTrack(
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.primary),
             )
-        }
-    }
-}
-
-private class IconEntry(val name: String, @DrawableRes val res: Int)
-
-private val CatalogIcons =
-    listOf(
-        IconEntry("home", R.drawable.ic_home),
-        IconEntry("layout-grid", R.drawable.ic_apps),
-        IconEntry("components", R.drawable.ic_catalog),
-        IconEntry("info-circle", R.drawable.ic_about),
-        IconEntry("brand-github", R.drawable.ic_github),
-        IconEntry("link", R.drawable.ic_link),
-        IconEntry("star", R.drawable.ic_star),
-        IconEntry("arrow-left", R.drawable.ic_t_arrow_left),
-        IconEntry("chevron-right", R.drawable.ic_t_chevron_right),
-        IconEntry("copy", R.drawable.ic_t_copy),
-        IconEntry("search", R.drawable.ic_t_search),
-        IconEntry("check", R.drawable.ic_t_check),
-        IconEntry("x", R.drawable.ic_t_x),
-        IconEntry("plus", R.drawable.ic_t_plus),
-        IconEntry("heart", R.drawable.ic_t_heart),
-        IconEntry("settings", R.drawable.ic_t_settings),
-        IconEntry("palette", R.drawable.ic_t_palette),
-        IconEntry("typography", R.drawable.ic_t_typography),
-        IconEntry("shape", R.drawable.ic_t_shape),
-        IconEntry("wave-sine", R.drawable.ic_t_wave_sine),
-        IconEntry("eye", R.drawable.ic_t_eye),
-        IconEntry("eye-off", R.drawable.ic_t_eye_off),
-        IconEntry("trash", R.drawable.ic_t_trash),
-        IconEntry("bell", R.drawable.ic_t_bell),
-        IconEntry("forms", R.drawable.ic_t_forms),
-        IconEntry("click", R.drawable.ic_t_click),
-        IconEntry("toggle-left", R.drawable.ic_t_toggle_left),
-        IconEntry("list", R.drawable.ic_t_list),
-        IconEntry("layout-navbar", R.drawable.ic_t_layout_navbar),
-        IconEntry("loader-2", R.drawable.ic_t_loader_2),
-        IconEntry("message-circle", R.drawable.ic_t_message_circle),
-        IconEntry("icons", R.drawable.ic_t_icons),
-        IconEntry("cards", R.drawable.ic_t_cards),
-        IconEntry("rectangle", R.drawable.ic_t_rectangle),
-        IconEntry("player-play", R.drawable.ic_t_player_play),
-        IconEntry("arrow-back-up", R.drawable.ic_t_arrow_back_up),
-    )
-
-@Composable
-internal fun IconsPage(onBack: () -> Unit) {
-    var size by remember { mutableFloatStateOf(24f) }
-    var query by remember { mutableStateOf("") }
-    val copy = rememberCopier()
-    val shown = CatalogIcons.filter { it.name.contains(query.trim(), ignoreCase = true) }
-    DetailPage(
-        title = "Icons",
-        summary =
-            "The catalog uses Tabler Icons (MIT): a 24dp outline set with a 2dp stroke and " +
-                "round caps. Tap one to copy its name.",
-        onBack = onBack,
-        code =
-            "Icon(\n    painter = painterResource(R.drawable.ic_home),\n    contentDescription = null,\n" +
-                "    modifier = Modifier.size(24.dp)\n)",
-    ) {
-        PvotTextField(
-            value = query,
-            onValueChange = { query = it },
-            modifier = Modifier.fillMaxWidth(),
-            label = "Filter icons",
-            singleLine = true,
-        )
-        DemoSection(title = "Size", framed = false) {
-            OptionSlider(
-                label = "Icon size",
-                value = size,
-                onValueChange = { size = it },
-                valueRange = 16f..48f,
-                valueText = "${size.toInt()}dp",
-            )
-        }
-        DemoSection(title = "${shown.size} icons", framed = false) {
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(PvotSpacing.S),
-                verticalArrangement = Arrangement.spacedBy(PvotSpacing.S),
-            ) {
-                shown.forEach { icon ->
-                    Column(
-                        modifier =
-                            Modifier.width(100.dp)
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(
-                                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                                )
-                                .clickable { copy(icon.name, "${icon.name} copied") }
-                                .padding(vertical = PvotSpacing.M, horizontal = PvotSpacing.XS),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(PvotSpacing.S),
-                    ) {
-                        Box(
-                            modifier = Modifier.height(48.dp),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                painter = painterResource(icon.res),
-                                contentDescription = icon.name,
-                                modifier = Modifier.size(size.dp),
-                                tint = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-                        Text(
-                            text = icon.name,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                        )
-                    }
-                }
-            }
         }
     }
 }

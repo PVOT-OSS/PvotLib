@@ -25,11 +25,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -433,10 +431,11 @@ internal fun PickersPage(onBack: () -> Unit) {
         ) {
             PvotClockPicker(time = time, onTimeChange = { time = it })
             Row(horizontalArrangement = Arrangement.spacedBy(PvotSpacing.S)) {
-                TextButton(onClick = { time = LocalTime.now().withSecond(0).withNano(0) }) {
-                    Text("Set to now")
-                }
-                TextButton(onClick = { timeDialog = true }) { Text("In a dialog") }
+                TextAction(
+                    "Set to now",
+                    onClick = { time = LocalTime.now().withSecond(0).withNano(0) },
+                )
+                TextAction("In a dialog", onClick = { timeDialog = true })
             }
         }
         DemoSection(
@@ -450,7 +449,7 @@ internal fun PickersPage(onBack: () -> Unit) {
             PvotDurationPicker(duration = duration, onDurationChange = { duration = it })
             Row(horizontalArrangement = Arrangement.spacedBy(PvotSpacing.S)) {
                 listOf(5, 25, 60).forEach { m ->
-                    TextButton(onClick = { duration = m.minutes }) { Text("$m min") }
+                    TextAction("$m min", onClick = { duration = m.minutes })
                 }
             }
         }
@@ -670,21 +669,22 @@ internal fun OverlaysPage(onBack: () -> Unit) {
                 "    Composer(onSend = { scope.launch { sheet.hide(); composing = false } })\n}",
     ) {
         DemoSection(title = "Dialogs", caption = "Tap outside or go back to dismiss") {
-            Button(onClick = { alert = true }, modifier = Modifier.fillMaxWidth()) {
-                Text("Confirm")
-            }
-            OutlinedButton(onClick = { destructive = true }, modifier = Modifier.fillMaxWidth()) {
-                Text("Destructive")
-            }
-            OutlinedButton(
+            PvotButton("Confirm", onClick = { alert = true }, modifier = Modifier.fillMaxWidth())
+            PvotButton(
+                "Destructive",
+                onClick = { destructive = true },
+                modifier = Modifier.fillMaxWidth(),
+                style = PvotButtonStyle.Tonal,
+            )
+            PvotButton(
+                "With a field",
                 onClick = {
                     draft = name
                     rename = true
                 },
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text("With a field")
-            }
+                style = PvotButtonStyle.Tonal,
+            )
         }
         DemoSection(
             title = "Dialog card",
@@ -706,15 +706,23 @@ internal fun OverlaysPage(onBack: () -> Unit) {
             title = "Bottom sheets",
             caption = "Drag down, tap the scrim or go back to dismiss",
         ) {
-            Button(onClick = { actions = true }, modifier = Modifier.fillMaxWidth()) {
-                Text("Action list")
-            }
-            OutlinedButton(onClick = { filters = true }, modifier = Modifier.fillMaxWidth()) {
-                Text("With controls")
-            }
-            OutlinedButton(onClick = { choosing = true }, modifier = Modifier.fillMaxWidth()) {
-                Text("Choice: ${SnoozeChoices[choice]}")
-            }
+            PvotButton(
+                "Action list",
+                onClick = { actions = true },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            PvotButton(
+                "With controls",
+                onClick = { filters = true },
+                modifier = Modifier.fillMaxWidth(),
+                style = PvotButtonStyle.Tonal,
+            )
+            PvotButton(
+                "Choice: ${SnoozeChoices[choice]}",
+                onClick = { choosing = true },
+                modifier = Modifier.fillMaxWidth(),
+                style = PvotButtonStyle.Tonal,
+            )
         }
         DemoSection(
             title = "Onboarding sheet",
@@ -755,7 +763,7 @@ internal fun OverlaysPage(onBack: () -> Unit) {
             PersistentSheetDemo()
         }
         DemoSection(title = "Snackbar", caption = "A brief message that fades itself") {
-            TextButton(onClick = { send("This is a snackbar") }) { Text("Show snackbar") }
+            TextAction("Show snackbar", onClick = { send("This is a snackbar") })
         }
     }
 

@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
@@ -578,9 +577,11 @@ internal fun TopBarPage(onBack: () -> Unit) {
             title = "Sub-screen",
             caption = "A whole screen below the tabs: this bar, a back button and a list",
         ) {
-            Button(onClick = { subScreen = true }, modifier = Modifier.fillMaxWidth()) {
-                Text("Open a sub-screen")
-            }
+            PvotButton(
+                "Open a sub-screen",
+                onClick = { subScreen = true },
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }
