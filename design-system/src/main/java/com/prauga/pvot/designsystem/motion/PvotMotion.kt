@@ -32,16 +32,15 @@ public object PvotMotion {
     /** Scale of an element while it is pressed. */
     public const val PressedScale: Float = 0.97f
 
-    /** Slightly underdamped, so a press settles with some life. */
+    /** Quick and barely underdamped, so a press answers at once and settles without a wobble. */
     public val PressSpring: SpringSpec<Float> = pressSpring()
 
     /** [PressSpring] for animations of other types. */
-    public fun <T> pressSpring(): SpringSpec<T> =
-        spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow)
+    public fun <T> pressSpring(): SpringSpec<T> = spring(dampingRatio = 0.8f, stiffness = 900f)
 
-    /** Springy overshoot for playful state changes, such as a nav item growing into its pill. */
+    /** A slight overshoot for playful state changes, such as a nav item growing into its pill. */
     public fun <T> bounceSpring(): SpringSpec<T> =
-        spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMedium)
+        spring(dampingRatio = 0.75f, stiffness = Spring.StiffnessMedium)
 
     /**
      * How long a touch rests on a control before the control owns it rather than the list it is in:

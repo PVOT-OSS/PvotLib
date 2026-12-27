@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.IntOffset
 public object PvotPageTransitions {
 
     /** Length of a page push or pop. */
-    public const val DurationMillis: Int = 350
+    public const val DurationMillis: Int = 300
 
     private const val UNDERLAP_DIVISOR = 4
     private const val SHEET_BACKDROP_SCALE = 0.94f
