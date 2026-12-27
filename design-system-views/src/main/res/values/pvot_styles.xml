@@ -26,7 +26,7 @@
     <style name="PvotTextAppearance.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
         <item name="android:textSize">16sp</item>
         <item name="lineHeight">24sp</item>
-        <item name="android:letterSpacing">0.03125</item>
+        <item name="android:letterSpacing">0.009375</item>
     </style>
 
     <style name="PvotWidget.CardView" parent="Widget.Material3.CardView.Filled">
