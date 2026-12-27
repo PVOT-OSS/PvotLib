@@ -1847,6 +1847,17 @@ public final class com/prauga/pvot/designsystem/motion/PvotRevealKt {
 	public static final fun pvotReveal-AFY4PWA (Landroidx/compose/ui/Modifier;IFIIILandroidx/compose/animation/core/Easing;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
 }
 
+public final class com/prauga/pvot/designsystem/navigation/PvotCompactNavState {
+	public static final field $stable I
+	public final fun expand ()V
+	public final fun getCompact ()Z
+	public final fun getConnection ()Landroidx/compose/ui/input/nestedscroll/NestedScrollConnection;
+}
+
+public final class com/prauga/pvot/designsystem/navigation/PvotCompactNavStateKt {
+	public static final fun rememberPvotCompactNavState-rAjV9yQ (Ljava/lang/Object;FLandroidx/compose/runtime/Composer;II)Lcom/prauga/pvot/designsystem/navigation/PvotCompactNavState;
+}
+
 public final class com/prauga/pvot/designsystem/navigation/PvotNavBarColors {
 	public static final field $stable I
 	public synthetic fun <init> (Landroidx/compose/ui/graphics/Brush;JJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -1876,6 +1887,7 @@ public final class com/prauga/pvot/designsystem/navigation/PvotNavBarDefaults {
 	public final fun colors-jdqzblg (Landroidx/compose/ui/graphics/Brush;JJJJJ)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarColors;
 	public static synthetic fun colors-jdqzblg$default (Lcom/prauga/pvot/designsystem/navigation/PvotNavBarDefaults;Landroidx/compose/ui/graphics/Brush;JJJJJILjava/lang/Object;)Lcom/prauga/pvot/designsystem/navigation/PvotNavBarColors;
 	public final fun getCollapsedChipColor-0d7_KjU ()J
+	public final fun getCompactThreshold-D9Ej5fM ()F
 	public final fun getContainerColor-0d7_KjU ()J
 	public final fun getGradient ()Landroidx/compose/ui/graphics/Brush;
 	public final fun getGradientEnd-0d7_KjU ()J

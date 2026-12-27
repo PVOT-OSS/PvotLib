@@ -26,6 +26,9 @@ public object PvotNavBarDefaults {
     /** How much wider and taller than the item under it the lens is while a drag holds it. */
     public val LensGrow: DpSize = DpSize(24.dp, 16.dp)
 
+    /** How far content scrolls in one direction before the bar changes form. */
+    public val CompactThreshold: Dp = 24.dp
+
     /** Start of the brand gradient behind a selected item. */
     public val GradientStart: Color = Color(0xFF8258E6)
     /** End of the brand gradient behind a selected item. */
