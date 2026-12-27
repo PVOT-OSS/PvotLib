@@ -1889,6 +1889,7 @@ public final class com/prauga/pvot/designsystem/navigation/PvotNavBarDefaults {
 	public final fun getCollapsedChipColor-0d7_KjU ()J
 	public final fun getCompactThreshold-D9Ej5fM ()F
 	public final fun getContainerColor-0d7_KjU ()J
+	public final fun getGlassBlur-D9Ej5fM ()F
 	public final fun getGradient ()Landroidx/compose/ui/graphics/Brush;
 	public final fun getGradientEnd-0d7_KjU ()J
 	public final fun getGradientStart-0d7_KjU ()J

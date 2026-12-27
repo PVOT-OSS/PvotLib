@@ -146,7 +146,11 @@ public fun PvotNavBar(
 ) {
     val barShape = RoundedCornerShape(sizes.cornerRadius)
     val glassIntensity = PvotGlassDefaults.currentIntensity()
-    val glassStyle = PvotGlassDefaults.style(glassIntensity)
+    val glassStyle =
+        PvotGlassDefaults.style(
+            glassIntensity,
+            PvotGlassDefaults.Style.copy(blur = PvotNavBarDefaults.GlassBlur),
+        )
     val shadowColor =
         if (backdrop != null) {
             Color.Black.copy(alpha = PvotGlassDefaults.ShadowAlpha)

@@ -29,6 +29,9 @@ public object PvotNavBarDefaults {
     /** How far content scrolls in one direction before the bar changes form. */
     public val CompactThreshold: Dp = 24.dp
 
+    /** Blur of the bar's glass, enough that its icons read over text scrolling under them. */
+    public val GlassBlur: Dp = 8.dp
+
     /** Start of the brand gradient behind a selected item. */
     public val GradientStart: Color = Color(0xFF8258E6)
     /** End of the brand gradient behind a selected item. */
