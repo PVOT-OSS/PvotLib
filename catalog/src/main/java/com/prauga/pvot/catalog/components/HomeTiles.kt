@@ -139,7 +139,7 @@ private fun TileText(title: String, text: String, modifier: Modifier = Modifier)
             text = text,
             style = MaterialTheme.typography.labelMedium,
             color = Color.White,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
     }

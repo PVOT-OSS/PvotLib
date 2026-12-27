@@ -136,6 +136,7 @@ fun DesignSystemShowcase() {
                 backdrop = LocalPvotGlassBackdrop.current,
             )
         },
+        fullBleedContent = true,
         snackbarHost = {
             PvotSnackbarHost(
                 hostState = snackbar,

@@ -54,6 +54,14 @@ internal fun TeamTiles(
     onOpen: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    if (isLargeText()) {
+        Column(modifier, verticalArrangement = Arrangement.spacedBy(TileGap)) {
+            TeamMember.entries.forEach {
+                MemberTile(it, users[it], onOpen, Modifier.fillMaxWidth().height(PhotoHeight))
+            }
+        }
+        return
+    }
     Row(
         modifier = modifier.fillMaxWidth().height(PhotoHeight.grownWithText()),
         horizontalArrangement = Arrangement.spacedBy(TileGap),

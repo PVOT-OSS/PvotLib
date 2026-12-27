@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 private val RoomForTwo = 600.dp
+private const val LARGE_TEXT = 1.3f
 private const val MAX_GROWTH = 1.6f
 
 /** [first] above [second], or beside it when there is room, as on a phone held sideways. */
@@ -44,6 +45,9 @@ internal fun SideBySide(
         }
     }
 }
+
+/** Whether the person's text is too large for three tiles in a row to keep their words. */
+@Composable internal fun isLargeText(): Boolean = LocalDensity.current.fontScale >= LARGE_TEXT
 
 /** This height, grown with the person's text size so a tile's words still fit. */
 @Composable

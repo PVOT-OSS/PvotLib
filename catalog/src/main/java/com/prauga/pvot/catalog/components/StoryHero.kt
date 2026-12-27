@@ -142,6 +142,7 @@ internal fun TileChip(text: String, modifier: Modifier = Modifier) {
                 .padding(horizontal = PvotSpacing.M, vertical = PvotSpacing.XS),
         style = MaterialTheme.typography.labelMedium,
         color = Color.White,
-        maxLines = 1,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
     )
 }

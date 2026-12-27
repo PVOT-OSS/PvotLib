@@ -5,8 +5,8 @@ package com.prauga.pvot.catalog.components
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -36,36 +36,49 @@ private val LinkHeight = 92.dp
 @Composable
 internal fun LinkTiles(onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
     val icons = LocalAppIcons.current
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(TileGap)) {
+    val tiles: @Composable (Modifier) -> Unit = { tile ->
         LinkTile(
-            stringResource(R.string.about_link_source),
-            icons.github,
-            TilePalette.Ink,
+            label = stringResource(R.string.about_link_source),
+            icon = icons.github,
+            colors = TilePalette.Ink,
             onClick = { onOpen(Constants.GITHUB_REPO_URL) },
+            modifier = tile,
         )
         LinkTile(
-            stringResource(R.string.about_link_org),
-            icons.apps,
-            TilePalette.Indigo,
+            label = stringResource(R.string.about_link_org),
+            icon = icons.apps,
+            colors = TilePalette.Indigo,
             onClick = { onOpen(Constants.GITHUB_ORG_URL) },
+            modifier = tile,
         )
         LinkTile(
-            stringResource(R.string.about_link_website),
-            icons.link,
-            TilePalette.Sky,
+            label = stringResource(R.string.about_link_website),
+            icon = icons.link,
+            colors = TilePalette.Sky,
             onClick = { onOpen(Constants.WEBSITE_URL) },
+            modifier = tile,
         )
+    }
+    if (isLargeText()) {
+        Column(modifier, verticalArrangement = Arrangement.spacedBy(TileGap)) {
+            tiles(Modifier.fillMaxWidth())
+        }
+    } else {
+        Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(TileGap)) {
+            tiles(Modifier.weight(1f))
+        }
     }
 }
 
 @Composable
-private fun RowScope.LinkTile(
+private fun LinkTile(
     label: String,
     @DrawableRes icon: Int,
     colors: TileColors,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    Tile(colors, onClick, Modifier.weight(1f).height(LinkHeight.grownWithText())) {
+    Tile(colors, onClick, modifier.height(LinkHeight.grownWithText())) {
         Icon(
             painter = painterResource(icon),
             contentDescription = null,
