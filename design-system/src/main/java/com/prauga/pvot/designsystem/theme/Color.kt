@@ -103,6 +103,36 @@ public val PvotSurfaceVariantDark: Color = Color(0xFF231F36)
 /** Material `onSurfaceVariant` of the dark Pvot palette. */
 public val PvotOnSurfaceVariantDark: Color = Color(0xFFB9B3D6)
 
+/** Material `surfaceDim` of the light Pvot palette. */
+public val PvotSurfaceDimLight: Color = Color(0xFFDED8F0)
+/** Material `surfaceBright` of the light Pvot palette. */
+public val PvotSurfaceBrightLight: Color = Color(0xFFFFFFFF)
+/** Material `surfaceContainerLowest` of the light Pvot palette. */
+public val PvotSurfaceContainerLowestLight: Color = Color(0xFFFFFFFF)
+/** Material `surfaceContainerLow` of the light Pvot palette. */
+public val PvotSurfaceContainerLowLight: Color = Color(0xFFFAF8FF)
+/** Material `surfaceContainer` of the light Pvot palette. */
+public val PvotSurfaceContainerLight: Color = Color(0xFFF5F2FF)
+/** Material `surfaceContainerHigh` of the light Pvot palette. */
+public val PvotSurfaceContainerHighLight: Color = Color(0xFFEEE9FF)
+/** Material `surfaceContainerHighest` of the light Pvot palette. */
+public val PvotSurfaceContainerHighestLight: Color = Color(0xFFE6DFFC)
+
+/** Material `surfaceDim` of the dark Pvot palette. */
+public val PvotSurfaceDimDark: Color = Color(0xFF000000)
+/** Material `surfaceBright` of the dark Pvot palette. */
+public val PvotSurfaceBrightDark: Color = Color(0xFF332E47)
+/** Material `surfaceContainerLowest` of the dark Pvot palette. */
+public val PvotSurfaceContainerLowestDark: Color = Color(0xFF000000)
+/** Material `surfaceContainerLow` of the dark Pvot palette. */
+public val PvotSurfaceContainerLowDark: Color = Color(0xFF0E0C16)
+/** Material `surfaceContainer` of the dark Pvot palette. */
+public val PvotSurfaceContainerDark: Color = Color(0xFF14121F)
+/** Material `surfaceContainerHigh` of the dark Pvot palette. */
+public val PvotSurfaceContainerHighDark: Color = Color(0xFF1D1A2B)
+/** Material `surfaceContainerHighest` of the dark Pvot palette. */
+public val PvotSurfaceContainerHighestDark: Color = Color(0xFF241F34)
+
 /** Material `outline` of the light Pvot palette. */
 public val PvotOutlineLight: Color = Color(0xFF7A757F)
 /** Material `outlineVariant` of the light Pvot palette. */

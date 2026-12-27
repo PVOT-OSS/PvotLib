@@ -48,6 +48,13 @@ public val PvotDarkColorScheme: ColorScheme =
         inverseOnSurface = PvotInverseOnSurfaceDark,
         inversePrimary = PvotInversePrimaryDark,
         scrim = PvotScrim,
+        surfaceDim = PvotSurfaceDimDark,
+        surfaceBright = PvotSurfaceBrightDark,
+        surfaceContainerLowest = PvotSurfaceContainerLowestDark,
+        surfaceContainerLow = PvotSurfaceContainerLowDark,
+        surfaceContainer = PvotSurfaceContainerDark,
+        surfaceContainerHigh = PvotSurfaceContainerHighDark,
+        surfaceContainerHighest = PvotSurfaceContainerHighestDark,
     )
 
 /** The Pvot palette arranged for a light background. */
@@ -81,6 +88,13 @@ public val PvotLightColorScheme: ColorScheme =
         inverseOnSurface = PvotInverseOnSurfaceLight,
         inversePrimary = PvotInversePrimaryLight,
         scrim = PvotScrim,
+        surfaceDim = PvotSurfaceDimLight,
+        surfaceBright = PvotSurfaceBrightLight,
+        surfaceContainerLowest = PvotSurfaceContainerLowestLight,
+        surfaceContainerLow = PvotSurfaceContainerLowLight,
+        surfaceContainer = PvotSurfaceContainerLight,
+        surfaceContainerHigh = PvotSurfaceContainerHighLight,
+        surfaceContainerHighest = PvotSurfaceContainerHighestLight,
     )
 
 /**

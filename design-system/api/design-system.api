@@ -2092,7 +2092,21 @@ public final class com/prauga/pvot/designsystem/theme/ColorKt {
 	public static final fun getPvotSuccessContainerLight ()J
 	public static final fun getPvotSuccessDark ()J
 	public static final fun getPvotSuccessLight ()J
+	public static final fun getPvotSurfaceBrightDark ()J
+	public static final fun getPvotSurfaceBrightLight ()J
+	public static final fun getPvotSurfaceContainerDark ()J
+	public static final fun getPvotSurfaceContainerHighDark ()J
+	public static final fun getPvotSurfaceContainerHighLight ()J
+	public static final fun getPvotSurfaceContainerHighestDark ()J
+	public static final fun getPvotSurfaceContainerHighestLight ()J
+	public static final fun getPvotSurfaceContainerLight ()J
+	public static final fun getPvotSurfaceContainerLowDark ()J
+	public static final fun getPvotSurfaceContainerLowLight ()J
+	public static final fun getPvotSurfaceContainerLowestDark ()J
+	public static final fun getPvotSurfaceContainerLowestLight ()J
 	public static final fun getPvotSurfaceDark ()J
+	public static final fun getPvotSurfaceDimDark ()J
+	public static final fun getPvotSurfaceDimLight ()J
 	public static final fun getPvotSurfaceLight ()J
 	public static final fun getPvotSurfaceVariantDark ()J
 	public static final fun getPvotSurfaceVariantLight ()J
