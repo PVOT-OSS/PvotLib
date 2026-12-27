@@ -35,6 +35,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -281,29 +283,79 @@ internal fun PvotRowLayout(
                 content = leading,
             )
         }
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            CompositionLocalProvider(
-                LocalContentColor provides colors.titleColor,
-                LocalTextStyle provides MaterialTheme.typography.bodyLarge,
-                content = title,
-            )
-            if (supportingText != null) {
+        RowBody(Modifier.weight(1f), title, supportingText, trailing, colors)
+    }
+}
+
+@Composable
+private fun RowBody(
+    modifier: Modifier,
+    title: @Composable () -> Unit,
+    supportingText: (@Composable () -> Unit)?,
+    trailing: (@Composable () -> Unit)?,
+    colors: PvotListRowColors,
+) {
+    val largeText = LocalDensity.current.fontScale >= LARGE_TEXT
+    Layout(
+        content = {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 CompositionLocalProvider(
-                    LocalContentColor provides colors.supportingTextColor,
-                    LocalTextStyle provides MaterialTheme.typography.bodyMedium,
-                    content = supportingText,
+                    LocalContentColor provides colors.titleColor,
+                    LocalTextStyle provides MaterialTheme.typography.bodyLarge,
+                    content = title,
                 )
+                if (supportingText != null) {
+                    CompositionLocalProvider(
+                        LocalContentColor provides colors.supportingTextColor,
+                        LocalTextStyle provides MaterialTheme.typography.bodyMedium,
+                        content = supportingText,
+                    )
+                }
             }
-        }
-        if (trailing != null) {
-            CompositionLocalProvider(
-                LocalContentColor provides colors.trailingColor,
-                LocalTextStyle provides MaterialTheme.typography.labelLarge,
-                content = trailing,
+            if (trailing != null) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(PvotSpacing.L),
+                ) {
+                    CompositionLocalProvider(
+                        LocalContentColor provides colors.trailingColor,
+                        LocalTextStyle provides MaterialTheme.typography.labelLarge,
+                        content = trailing,
+                    )
+                }
+            }
+        },
+        modifier = modifier,
+    ) { measurables, constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val end = measurables.getOrNull(1)?.measure(loose)
+        val gap = if (end == null) 0 else PvotSpacing.L.roundToPx()
+        val below = end != null && largeText && end.width > constraints.maxWidth * TRAILING_SHARE
+        val textWidth =
+            if (end == null || below) constraints.maxWidth
+            else (constraints.maxWidth - end.width - gap).coerceAtLeast(0)
+        val text = measurables[0].measure(loose.copy(minWidth = textWidth, maxWidth = textWidth))
+        val endHeight = end?.height ?: 0
+        val under = PvotSpacing.XS.roundToPx()
+        val height =
+            maxOf(
+                constraints.minHeight,
+                if (below) text.height + under + endHeight else maxOf(text.height, endHeight),
             )
+        layout(constraints.maxWidth, height) {
+            if (below) {
+                text.placeRelative(0, 0)
+                end.placeRelative(0, text.height + under)
+            } else {
+                text.placeRelative(0, (height - text.height) / 2)
+                end?.placeRelative(constraints.maxWidth - end.width, (height - endHeight) / 2)
+            }
         }
     }
 }
+
+private const val LARGE_TEXT = 1.3f
+private const val TRAILING_SHARE = 0.35f
 
 @Composable
 internal fun PvotRowIcon(

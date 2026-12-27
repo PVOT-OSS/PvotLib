@@ -18,11 +18,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -512,6 +515,7 @@ private fun MenuCard(
         Column(
             modifier =
                 Modifier.width(PvotMenuDefaults.Width)
+                    .verticalScroll(rememberScrollState())
                     .padding(vertical = PvotSpacing.XS)
                     .graphicsLayer {
                         val focus = morph.coerceIn(0f, 1f)
@@ -541,7 +545,7 @@ private fun MenuCard(
                     maxLines = 1,
                     modifier =
                         Modifier.fillMaxWidth()
-                            .height(PvotMenuDefaults.TitleHeight)
+                            .heightIn(min = PvotMenuDefaults.TitleHeight)
                             .wrapContentHeight(Alignment.CenterVertically)
                             .padding(horizontal = PvotSpacing.L),
                 )
@@ -562,7 +566,7 @@ private fun MenuCard(
                         Row(
                             modifier =
                                 Modifier.fillMaxWidth()
-                                    .height(PvotMenuDefaults.ItemHeight)
+                                    .heightIn(min = PvotMenuDefaults.ItemHeight)
                                     .onGloballyPositioned { onBounds(index, it.boundsInWindow()) }
                                     .background(
                                         if (hovered == index) colors.highlightColor
@@ -576,7 +580,10 @@ private fun MenuCard(
                                             if (entry.enabled) 1f
                                             else PvotMenuDefaults.DisabledAlpha
                                     }
-                                    .padding(horizontal = PvotSpacing.L),
+                                    .padding(
+                                        horizontal = PvotSpacing.L,
+                                        vertical = PvotSpacing.S,
+                                    ),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             CompositionLocalProvider(LocalContentColor provides tint) {
