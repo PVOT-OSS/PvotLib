@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Saalim Quadri <danascape@gmail.com>
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+
+    <style name="Theme.WhatsInPvot" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/pvot_background_dark</item>
+    </style>
+</resources>

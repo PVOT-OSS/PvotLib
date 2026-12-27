@@ -5,5 +5,7 @@
 -->
 <resources>
 
-    <style name="Theme.WhatsInPvot" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.WhatsInPvot" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/pvot_background_light</item>
+    </style>
 </resources>
