@@ -5,6 +5,9 @@ package com.prauga.pvot.designsystem.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
@@ -13,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.prauga.pvot.designsystem.navigation.LocalPvotNavBarSizes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 
@@ -27,18 +29,21 @@ public object PvotScreenDefaults {
     public val TopPadding: Dp = PvotSpacing.L
 
     /** Gap left below the last item, on top of the nav bar's own height. */
-    public val BottomSpacing: Dp = 28.dp
+    public val BottomSpacing: Dp = PvotSpacing.Section
 
     /** Gap between the screen's items. */
     public val VerticalArrangement: Arrangement.HorizontalOrVertical =
         Arrangement.spacedBy(PvotSpacing.M)
 
-    /** Padding around a screen's content that clears the nav bar below it. */
+    /** Padding around a screen's content that clears the nav bar and the system bar below it. */
     @Composable
     public fun contentPadding(
         horizontal: Dp = HorizontalPadding,
         top: Dp = TopPadding,
-        bottom: Dp = LocalPvotNavBarSizes.current.barHeight + BottomSpacing,
+        bottom: Dp =
+            LocalPvotNavBarSizes.current.barHeight +
+                BottomSpacing +
+                WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
     ): PaddingValues =
         PaddingValues(start = horizontal, end = horizontal, top = top, bottom = bottom)
 }
