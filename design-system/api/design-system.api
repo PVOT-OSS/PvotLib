@@ -634,6 +634,10 @@ public final class com/prauga/pvot/designsystem/components/PvotTileGridScope$Def
 	public static synthetic fun tile$default (Lcom/prauga/pvot/designsystem/components/PvotTileGridScope;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
 }
 
+public final class com/prauga/pvot/designsystem/components/PvotTopBarMenuKt {
+	public static final fun PvotTopBarMenu (Ljava/util/List;Ljava/lang/String;Landroidx/compose/ui/Modifier;IZLandroidx/compose/runtime/Composer;II)V
+}
+
 public final class com/prauga/pvot/designsystem/components/background/PhotoBlurKt {
 	public static final fun preparePvotPhotoBackground-2lqI77k (Landroid/graphics/Bitmap;Landroidx/compose/ui/unit/Density;IFLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun preparePvotPhotoBackground-2lqI77k$default (Landroid/graphics/Bitmap;Landroidx/compose/ui/unit/Density;IFLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
