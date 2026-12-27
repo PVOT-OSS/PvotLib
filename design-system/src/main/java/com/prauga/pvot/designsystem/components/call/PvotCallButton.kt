@@ -96,7 +96,7 @@ public object PvotCallButtonDefaults {
             contentColor = MaterialTheme.colorScheme.onSurface,
             checkedContainerColor = MaterialTheme.colorScheme.primary,
             checkedContentColor = MaterialTheme.colorScheme.onPrimary,
-            labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            labelColor = MaterialTheme.colorScheme.onSurface,
         )
 
     /** Colors for a button that is its own glass: the glass is the fill while the button is off. */
