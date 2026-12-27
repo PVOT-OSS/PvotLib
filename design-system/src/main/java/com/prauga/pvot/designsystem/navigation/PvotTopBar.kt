@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Icon
@@ -248,6 +249,21 @@ public fun rememberPvotTopBarCompact(
 @Composable
 public fun rememberPvotTopBarCompact(
     state: LazyStaggeredGridState,
+    threshold: Dp = PvotTopBarDefaults.CompactThreshold,
+): Boolean =
+    rememberScrollCompact(state, threshold) {
+        state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset
+    }
+
+/**
+ * [rememberPvotTopBarCompact] for a grid under the bar.
+ *
+ * @param state The scroll state of the grid under the bar
+ * @param threshold How far the grid scrolls before the bar compacts
+ */
+@Composable
+public fun rememberPvotTopBarCompact(
+    state: LazyGridState,
     threshold: Dp = PvotTopBarDefaults.CompactThreshold,
 ): Boolean =
     rememberScrollCompact(state, threshold) {

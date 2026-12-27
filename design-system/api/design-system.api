@@ -2025,6 +2025,7 @@ public final class com/prauga/pvot/designsystem/navigation/PvotTopBarKt {
 	public static final fun PvotTopBarAction (Landroidx/compose/ui/graphics/painter/Painter;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
 	public static final fun rememberPvotTopBarCompact-rAjV9yQ (Landroidx/compose/foundation/ScrollState;FLandroidx/compose/runtime/Composer;II)Z
 	public static final fun rememberPvotTopBarCompact-rAjV9yQ (Landroidx/compose/foundation/lazy/LazyListState;FLandroidx/compose/runtime/Composer;II)Z
+	public static final fun rememberPvotTopBarCompact-rAjV9yQ (Landroidx/compose/foundation/lazy/grid/LazyGridState;FLandroidx/compose/runtime/Composer;II)Z
 	public static final fun rememberPvotTopBarCompact-rAjV9yQ (Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridState;FLandroidx/compose/runtime/Composer;II)Z
 }
 
