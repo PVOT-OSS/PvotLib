@@ -56,13 +56,13 @@ public object PvotTextFieldDefaults {
     /** Text field colors derived from [colorScheme], each overridable. */
     public fun colors(
         colorScheme: ColorScheme,
-        containerColor: Color = colorScheme.onSurface.copy(alpha = 0.07f),
+        containerColor: Color = colorScheme.surfaceContainerHigh,
         focusedBorderColor: Color = colorScheme.primary,
         errorColor: Color = colorScheme.error,
         textColor: Color = colorScheme.onSurface,
         labelColor: Color = colorScheme.onSurfaceVariant,
         focusedLabelColor: Color = colorScheme.primary,
-        placeholderColor: Color = colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+        placeholderColor: Color = colorScheme.onSurfaceVariant,
         supportingTextColor: Color = colorScheme.onSurfaceVariant,
         cursorColor: Color = colorScheme.primary,
         iconColor: Color = colorScheme.onSurfaceVariant,
