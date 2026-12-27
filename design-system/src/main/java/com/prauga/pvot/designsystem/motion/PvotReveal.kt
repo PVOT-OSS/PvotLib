@@ -10,7 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -20,6 +20,8 @@ import androidx.compose.ui.unit.Dp
 
 /**
  * Fades and lifts content into place, staggered by [index].
+ *
+ * Content reveals once: an item scrolled away and back, or a screen returned to, is simply there.
  *
  * The delay stops growing past [maxStaggered] so a long list does not end up waiting on an
  * animation that started off screen.
@@ -42,7 +44,7 @@ public fun Modifier.pvotReveal(
 ): Modifier {
     val risePx = with(LocalDensity.current) { rise.toPx() }
     val inspecting = LocalInspectionMode.current
-    var appeared by remember { mutableStateOf(inspecting) }
+    var appeared by rememberSaveable { mutableStateOf(inspecting) }
 
     val progress by
         animateFloatAsState(
