@@ -1,0 +1,57 @@
+public final class com/prauga/pvot/applock/PvotAppLock {
+	public static final field $stable I
+	public static final field Companion Lcom/prauga/pvot/applock/PvotAppLock$Companion;
+	public synthetic fun <init> (Landroid/content/Context;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun isAvailable ()Z
+	public final fun setEnabled (Z)V
+	public final fun setTimeout (Lcom/prauga/pvot/applock/PvotLockTimeout;)V
+}
+
+public final class com/prauga/pvot/applock/PvotAppLock$Companion {
+	public final fun get (Landroid/content/Context;)Lcom/prauga/pvot/applock/PvotAppLock;
+}
+
+public final class com/prauga/pvot/applock/PvotAppLockDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/prauga/pvot/applock/PvotAppLockDefaults;
+	public final fun getIconSize-D9Ej5fM ()F
+}
+
+public final class com/prauga/pvot/applock/PvotAppLockGateKt {
+	public static final fun PvotAppLockGate (Lcom/prauga/pvot/applock/PvotAppLock;Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/prauga/pvot/applock/PvotAppLockSettingsKt {
+	public static final fun PvotAppLockSettings (Lcom/prauga/pvot/applock/PvotAppLock;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/prauga/pvot/applock/PvotAppLockState {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (ZZLcom/prauga/pvot/applock/PvotLockTimeout;Z)V
+	public synthetic fun <init> (ZZLcom/prauga/pvot/applock/PvotLockTimeout;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Lcom/prauga/pvot/applock/PvotLockTimeout;
+	public final fun component4 ()Z
+	public final fun copy (ZZLcom/prauga/pvot/applock/PvotLockTimeout;Z)Lcom/prauga/pvot/applock/PvotAppLockState;
+	public static synthetic fun copy$default (Lcom/prauga/pvot/applock/PvotAppLockState;ZZLcom/prauga/pvot/applock/PvotLockTimeout;ZILjava/lang/Object;)Lcom/prauga/pvot/applock/PvotAppLockState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public final fun getLoaded ()Z
+	public final fun getLocked ()Z
+	public final fun getTimeout ()Lcom/prauga/pvot/applock/PvotLockTimeout;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/prauga/pvot/applock/PvotLockTimeout : java/lang/Enum {
+	public static final field FiveMinutes Lcom/prauga/pvot/applock/PvotLockTimeout;
+	public static final field Immediately Lcom/prauga/pvot/applock/PvotLockTimeout;
+	public static final field OneMinute Lcom/prauga/pvot/applock/PvotLockTimeout;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getMillis ()J
+	public static fun valueOf (Ljava/lang/String;)Lcom/prauga/pvot/applock/PvotLockTimeout;
+	public static fun values ()[Lcom/prauga/pvot/applock/PvotLockTimeout;
+}

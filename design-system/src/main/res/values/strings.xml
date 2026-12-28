@@ -11,6 +11,7 @@
     <string name="pvot_picker_label_hours">Hours</string>
     <string name="pvot_picker_label_minutes">Minutes</string>
     <string name="pvot_picker_label_seconds">Seconds</string>
+    <string name="pvot_picker_label_period">AM or PM</string>
 
     <!-- Accessibility actions for moving a picker wheel -->
     <string name="pvot_picker_action_next">Next value</string>
@@ -27,6 +28,8 @@
     <string name="pvot_top_bar_back">Back</string>
     <string name="pvot_search_placeholder">Search</string>
     <string name="pvot_search_clear">Clear search</string>
+    <string name="pvot_date_previous_month">Previous month</string>
+    <string name="pvot_date_next_month">Next month</string>
 
     <!-- Snackbar: spoken label of the close button -->
     <string name="pvot_snackbar_dismiss">Dismiss</string>
@@ -42,4 +45,15 @@
     <string name="pvot_sheet_action_collapse">Collapse</string>
     <string name="pvot_sheet_action_medium">Show half</string>
     <string name="pvot_sheet_action_expand">Expand</string>
+
+    <!-- About page -->
+    <string name="pvot_about_title">About</string>
+    <string name="pvot_about_version">Version %1$s</string>
+    <string name="pvot_about_maintainer">Maintainer</string>
+    <string name="pvot_about_license">License</string>
+    <string name="pvot_about_open_source_licenses">Open-source licenses</string>
+    <string name="pvot_about_source">Source code</string>
+    <string name="pvot_about_report_bug">Report a bug</string>
+    <string name="pvot_about_privacy_policy">Privacy policy</string>
+    <string name="pvot_about_link_failed">No app can open this link</string>
 </resources>

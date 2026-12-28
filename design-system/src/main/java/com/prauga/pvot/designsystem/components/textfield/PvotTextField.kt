@@ -206,54 +206,60 @@ public fun PvotTextField(
                     content = { leadingIcon() },
                 )
             }
-            Box(modifier = Modifier.weight(1f).padding(vertical = PvotSpacing.L)) {
-                if (label != null) {
-                    Text(
-                        text = label,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = labelColor,
-                        maxLines = 1,
-                        modifier =
-                            Modifier.offset(y = lerp(0.dp, -LabelRise, floatProgress))
-                                .graphicsLayer {
-                                    val scale = 1f - (1f - FloatedLabelScale) * floatProgress
-                                    scaleX = scale
-                                    scaleY = scale
-                                    transformOrigin = TransformOrigin(0f, 0f)
-                                },
-                    )
-                }
-                Box(modifier = Modifier.padding(top = labelTopPadding)) {
-                    val showPlaceholder =
-                        placeholder != null && value.isEmpty() && (label == null || floated)
-                    if (showPlaceholder) {
-                        Text(
-                            text = placeholder.orEmpty(),
-                            style = textStyle,
-                            color = colors.placeholderColor,
-                            maxLines = 1,
-                        )
+            // Label and placeholder sit in the decoration box so they belong to the text field's
+            // node, which is how TalkBack reads them as its name.
+            BasicTextField(
+                value = value,
+                onValueChange = { next ->
+                    if (maxLength == null || next.length <= maxLength) onValueChange(next)
+                },
+                modifier = Modifier.weight(1f).focusRequester(focusRequester),
+                enabled = enabled,
+                readOnly = readOnly,
+                textStyle = textStyle,
+                cursorBrush = SolidColor(colors.cursorColor),
+                keyboardOptions = keyboardOptions,
+                keyboardActions = keyboardActions,
+                singleLine = singleLine,
+                minLines = minLines,
+                maxLines = maxLines,
+                visualTransformation = visualTransformation,
+                interactionSource = interactionSource,
+                decorationBox = { innerTextField ->
+                    Box(modifier = Modifier.padding(vertical = PvotSpacing.L)) {
+                        if (label != null) {
+                            Text(
+                                text = label,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = labelColor,
+                                maxLines = 1,
+                                modifier =
+                                    Modifier.offset(y = lerp(0.dp, -LabelRise, floatProgress))
+                                        .graphicsLayer {
+                                            val scale =
+                                                1f - (1f - FloatedLabelScale) * floatProgress
+                                            scaleX = scale
+                                            scaleY = scale
+                                            transformOrigin = TransformOrigin(0f, 0f)
+                                        },
+                            )
+                        }
+                        Box(modifier = Modifier.padding(top = labelTopPadding)) {
+                            val showPlaceholder =
+                                placeholder != null && value.isEmpty() && (label == null || floated)
+                            if (showPlaceholder) {
+                                Text(
+                                    text = placeholder.orEmpty(),
+                                    style = textStyle,
+                                    color = colors.placeholderColor,
+                                    maxLines = 1,
+                                )
+                            }
+                            innerTextField()
+                        }
                     }
-                    BasicTextField(
-                        value = value,
-                        onValueChange = { next ->
-                            if (maxLength == null || next.length <= maxLength) onValueChange(next)
-                        },
-                        modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
-                        enabled = enabled,
-                        readOnly = readOnly,
-                        textStyle = textStyle,
-                        cursorBrush = SolidColor(colors.cursorColor),
-                        keyboardOptions = keyboardOptions,
-                        keyboardActions = keyboardActions,
-                        singleLine = singleLine,
-                        minLines = minLines,
-                        maxLines = maxLines,
-                        visualTransformation = visualTransformation,
-                        interactionSource = interactionSource,
-                    )
-                }
-            }
+                },
+            )
             if (trailingIcon != null) {
                 CompositionLocalProvider(
                     LocalContentColor provides colors.iconColor,

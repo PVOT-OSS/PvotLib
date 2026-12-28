@@ -67,6 +67,17 @@ public final class com/prauga/pvot/designsystem/adaptive/PvotWindowWidth : java/
 	public static fun values ()[Lcom/prauga/pvot/designsystem/adaptive/PvotWindowWidth;
 }
 
+public final class com/prauga/pvot/designsystem/components/PvotAboutScreenDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/prauga/pvot/designsystem/components/PvotAboutScreenDefaults;
+	public static final field Maintainer Ljava/lang/String;
+	public final fun issuesUrl (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class com/prauga/pvot/designsystem/components/PvotAboutScreenKt {
+	public static final fun PvotAboutScreen (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+}
+
 public final class com/prauga/pvot/designsystem/components/PvotBottomSheetDefaults {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/prauga/pvot/designsystem/components/PvotBottomSheetDefaults;
@@ -393,6 +404,22 @@ public final class com/prauga/pvot/designsystem/components/PvotSegmentedControlK
 	public static final fun PvotSegmentedControl (Ljava/util/List;ILkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ZLcom/prauga/pvot/designsystem/components/PvotSegmentedControlColors;Landroidx/compose/runtime/Composer;II)V
 }
 
+public abstract interface class com/prauga/pvot/designsystem/components/PvotSettingsScope {
+	public abstract fun group (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun group$default (Lcom/prauga/pvot/designsystem/components/PvotSettingsScope;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public abstract fun item (Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun item$default (Lcom/prauga/pvot/designsystem/components/PvotSettingsScope;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+}
+
+public final class com/prauga/pvot/designsystem/components/PvotSettingsScope$DefaultImpls {
+	public static synthetic fun group$default (Lcom/prauga/pvot/designsystem/components/PvotSettingsScope;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public static synthetic fun item$default (Lcom/prauga/pvot/designsystem/components/PvotSettingsScope;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+}
+
+public final class com/prauga/pvot/designsystem/components/PvotSettingsScreenKt {
+	public static final fun PvotSettingsScreen (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Landroidx/compose/foundation/lazy/LazyListState;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class com/prauga/pvot/designsystem/components/PvotSheetDetent : java/lang/Enum {
 	public static final field Collapsed Lcom/prauga/pvot/designsystem/components/PvotSheetDetent;
 	public static final field Expanded Lcom/prauga/pvot/designsystem/components/PvotSheetDetent;
@@ -632,6 +659,10 @@ public abstract interface class com/prauga/pvot/designsystem/components/PvotTile
 
 public final class com/prauga/pvot/designsystem/components/PvotTileGridScope$DefaultImpls {
 	public static synthetic fun tile$default (Lcom/prauga/pvot/designsystem/components/PvotTileGridScope;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
+}
+
+public final class com/prauga/pvot/designsystem/components/PvotTopBarMenuKt {
+	public static final fun PvotTopBarMenu (Ljava/util/List;Ljava/lang/String;Landroidx/compose/ui/Modifier;IZLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/prauga/pvot/designsystem/components/background/PhotoBlurKt {
@@ -1439,7 +1470,18 @@ public final class com/prauga/pvot/designsystem/components/list/PvotSwipeRowStat
 }
 
 public final class com/prauga/pvot/designsystem/components/picker/PvotClockPickerKt {
-	public static final fun PvotClockPicker (Ljava/time/LocalTime;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lcom/prauga/pvot/designsystem/components/picker/PvotPickerColors;Landroidx/compose/runtime/Composer;II)V
+	public static final fun PvotClockPicker (Ljava/time/LocalTime;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lcom/prauga/pvot/designsystem/components/picker/PvotPickerColors;ZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/prauga/pvot/designsystem/components/picker/PvotDatePickerDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/prauga/pvot/designsystem/components/picker/PvotDatePickerDefaults;
+	public final fun getDayMinHeight-D9Ej5fM ()F
+	public final fun getTodayRingWidth-D9Ej5fM ()F
+}
+
+public final class com/prauga/pvot/designsystem/components/picker/PvotDatePickerDialogKt {
+	public static final fun PvotDatePickerDialog (ZLjava/time/LocalDate;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/time/LocalDate;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/prauga/pvot/designsystem/components/picker/PvotDurationPickerKt {
@@ -2014,7 +2056,9 @@ public final class com/prauga/pvot/designsystem/navigation/PvotTopBarDefaults {
 public final class com/prauga/pvot/designsystem/navigation/PvotTopBarKt {
 	public static final fun PvotTopBar (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;ZLcom/prauga/pvot/designsystem/effects/PvotGlassBackdrop;Lcom/prauga/pvot/designsystem/effects/PvotGlassMaterial;Lcom/prauga/pvot/designsystem/navigation/PvotTopBarColors;Landroidx/compose/foundation/layout/WindowInsets;ZLjava/lang/String;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
 	public static final fun PvotTopBarAction (Landroidx/compose/ui/graphics/painter/Painter;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
+	public static final fun rememberPvotTopBarCompact-rAjV9yQ (Landroidx/compose/foundation/ScrollState;FLandroidx/compose/runtime/Composer;II)Z
 	public static final fun rememberPvotTopBarCompact-rAjV9yQ (Landroidx/compose/foundation/lazy/LazyListState;FLandroidx/compose/runtime/Composer;II)Z
+	public static final fun rememberPvotTopBarCompact-rAjV9yQ (Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridState;FLandroidx/compose/runtime/Composer;II)Z
 }
 
 public final class com/prauga/pvot/designsystem/platform/PvotActivityKt {

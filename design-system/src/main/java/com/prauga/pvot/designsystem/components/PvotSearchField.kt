@@ -40,7 +40,7 @@ public object PvotSearchFieldDefaults {
     public val IconSize: Dp = 20.dp
 
     /** Touch target of the clear button. */
-    public val ClearTouchSize: Dp = 44.dp
+    public val ClearTouchSize: Dp = 48.dp
 }
 
 /**

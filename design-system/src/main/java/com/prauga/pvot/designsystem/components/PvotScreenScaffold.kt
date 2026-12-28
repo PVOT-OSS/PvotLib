@@ -3,6 +3,7 @@
 
 package com.prauga.pvot.designsystem.components
 
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -81,7 +82,8 @@ public object PvotScreenScaffoldDefaults {
  *   `PvotPhotoBackground` for a screen about a photo, such as a call
  * @param topBar The bar at the top, over the content; typically a `PvotTopBar`
  * @param bottomBar The bar at the bottom, over the content; typically a `PvotNavBar`
- * @param floatingAction The floating action above the bottom bar's end; typically a `PvotFab`
+ * @param floatingAction The floating action above the bottom bar's end, lifted above a showing
+ *   snackbar; typically a `PvotFab`
  * @param snackbarHost The snackbar host above the bottom bar
  * @param overlay Sheets, dialogs and anything else drawn last, over everything
  * @param fullBleedContent Whether the content runs under a camera cutout or navigation bar at the
@@ -112,6 +114,7 @@ public fun PvotScreenScaffold(
     val density = LocalDensity.current
     var topBarHeight by remember { mutableIntStateOf(0) }
     var bottomBarHeight by remember { mutableIntStateOf(0) }
+    var snackbarHeight by remember { mutableIntStateOf(0) }
     val topBarFold = remember { PvotTopBarFold() }
     // A screen with no top bar still clears the status bar; a top bar already pads itself by it.
     val statusBar = WindowInsets.statusBars.getTop(density)
@@ -123,6 +126,11 @@ public fun PvotScreenScaffold(
             )
         }
     val aboveBottomBar = with(density) { bottomBarHeight.toDp() }
+    val aboveSnackbar by
+        animateDpAsState(
+            targetValue = with(density) { snackbarHeight.toDp() },
+            label = "pvotFabAboveSnackbar",
+        )
 
     CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
         Box(modifier.fillMaxSize()) {
@@ -177,7 +185,7 @@ public fun PvotScreenScaffold(
                 Box(
                     modifier =
                         Modifier.align(Alignment.BottomEnd)
-                            .padding(bottom = aboveBottomBar)
+                            .padding(bottom = aboveBottomBar + aboveSnackbar)
                             .then(
                                 if (bottomBarHeight == 0) Modifier.navigationBarsPadding()
                                 else Modifier,
@@ -193,7 +201,8 @@ public fun PvotScreenScaffold(
                             .then(
                                 if (bottomBarHeight == 0) Modifier.navigationBarsPadding()
                                 else Modifier,
-                            ),
+                            )
+                            .onSizeChanged { snackbarHeight = it.height },
                 ) {
                     snackbarHost()
                 }

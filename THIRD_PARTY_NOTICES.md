@@ -12,6 +12,12 @@ The catalog app's icons (`catalog/src/main/res/drawable/ic_*.xml`) and the desig
 [Phosphor Icons](https://phosphoricons.com), Copyright (c) 2023 Phosphor Icons, MIT License.
 The license text is in `LICENSES/MIT.txt`.
 
+## Tabler Icons
+
+The app lock's icon (`app-lock/src/main/res/drawable/pvot_ic_lock.xml`) is converted from
+[Tabler Icons](https://tabler.io/icons), Copyright (c) 2020-2026 Paweł Kuna, MIT License.
+The license text is in `LICENSES/MIT.txt`.
+
 ## Plus Jakarta Sans
 
 `design-system/src/main/res/font/pvot_plus_jakarta_sans.ttf` is

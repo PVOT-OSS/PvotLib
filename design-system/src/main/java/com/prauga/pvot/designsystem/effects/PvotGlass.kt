@@ -166,9 +166,16 @@ public object PvotGlassDefaults {
     public val isBlurSupported: Boolean
         get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
-    /** Whether this device can draw the edge lens, Android 13 and up. */
+    /**
+     * Whether this device can draw the edge lens: Android 13 and up on a device that declares media
+     * performance class 13 or higher. The lens shader roughly doubles the GPU time of a scrolling
+     * screen on a mid-range GPU, which then misses a 90 Hz frame on most frames, so such devices
+     * keep the frosted look.
+     */
     public val isLensSupported: Boolean
-        get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+        get() =
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                Build.VERSION.MEDIA_PERFORMANCE_CLASS >= Build.VERSION_CODES.TIRAMISU
 
     /**
      * The most glass this device can draw: 1 ([GlassIntensity]) where it can blur (Android 12+),

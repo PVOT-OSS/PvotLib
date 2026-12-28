@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2023 Phosphor Icons
+  SPDX-License-Identifier: MIT
+-->
+<!-- Phosphor Icons 'caret-left' (regular), MIT License, https://phosphoricons.com -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256"
+    android:autoMirrored="true">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M74.34,133.66l80,80a8,8,0,0,0,11.32-11.32L91.31,128,165.66,53.66a8,8,0,0,0-11.32-11.32l-80,80A8,8,0,0,0,74.34,133.66Z" />
+</vector>
