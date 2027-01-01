@@ -37,7 +37,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -51,6 +53,8 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -67,8 +71,8 @@ import com.prauga.pvot.designsystem.theme.PvotSpacing
  * and cross-fades when it changes, so a validation message arrives smoothly. With [maxLength] the
  * field stops accepting input at the limit and shows a counter.
  *
- * @param value The text to show
- * @param onValueChange Called with the new text as the user types
+ * @param value The text, selection and composition to show
+ * @param onValueChange Called with the new value as the user types or moves the cursor
  * @param modifier Modifier for the whole field, including its supporting text
  * @param label Name of the field; it rests inside the field and floats above the text once the
  *   field is focused or filled
@@ -89,6 +93,62 @@ import com.prauga.pvot.designsystem.theme.PvotSpacing
  * @param shape Corner shape of the field
  * @param colors Color configuration
  * @param interactionSource Source of the field's focus and press interactions
+ */
+@Composable
+public fun PvotTextField(
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    modifier: Modifier = Modifier,
+    label: String? = null,
+    placeholder: String? = null,
+    supportingText: String? = null,
+    isError: Boolean = false,
+    enabled: Boolean = true,
+    readOnly: Boolean = false,
+    leadingIcon: (@Composable () -> Unit)? = null,
+    trailingIcon: (@Composable () -> Unit)? = null,
+    singleLine: Boolean = false,
+    minLines: Int = 1,
+    maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE,
+    maxLength: Int? = null,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    shape: Shape = PvotTextFieldDefaults.Shape,
+    colors: PvotTextFieldColors = PvotTextFieldDefaults.themeColors(),
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+) {
+    PvotTextFieldImpl(
+        value = value,
+        onValueChange = onValueChange,
+        modifier = modifier,
+        label = label,
+        placeholder = placeholder,
+        supportingText = supportingText,
+        isError = isError,
+        enabled = enabled,
+        readOnly = readOnly,
+        leadingIcon = leadingIcon,
+        trailingIcon = trailingIcon,
+        singleLine = singleLine,
+        minLines = minLines,
+        maxLines = maxLines,
+        maxLength = maxLength,
+        keyboardOptions = keyboardOptions,
+        keyboardActions = keyboardActions,
+        visualTransformation = visualTransformation,
+        shape = shape,
+        colors = colors,
+        interactionSource = interactionSource,
+    )
+}
+
+/**
+ * A text field that edits a plain [String]. Use the [TextFieldValue] overload when the caller needs
+ * to control the selection or composition as well.
+ *
+ * @param value The text to show
+ * @param onValueChange Called with the new text as the user types
  */
 @Composable
 public fun PvotTextField(
@@ -114,9 +174,67 @@ public fun PvotTextField(
     colors: PvotTextFieldColors = PvotTextFieldDefaults.themeColors(),
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
+    var fieldValue by remember { mutableStateOf(TextFieldValue(value)) }
+    if (fieldValue.text != value) {
+        val start = fieldValue.selection.start.coerceIn(0, value.length)
+        val end = fieldValue.selection.end.coerceIn(0, value.length)
+        fieldValue = TextFieldValue(value, TextRange(start, end))
+    }
+    PvotTextFieldImpl(
+        value = fieldValue,
+        onValueChange = { next ->
+            fieldValue = next
+            onValueChange(next.text)
+        },
+        modifier = modifier,
+        label = label,
+        placeholder = placeholder,
+        supportingText = supportingText,
+        isError = isError,
+        enabled = enabled,
+        readOnly = readOnly,
+        leadingIcon = leadingIcon,
+        trailingIcon = trailingIcon,
+        singleLine = singleLine,
+        minLines = minLines,
+        maxLines = maxLines,
+        maxLength = maxLength,
+        keyboardOptions = keyboardOptions,
+        keyboardActions = keyboardActions,
+        visualTransformation = visualTransformation,
+        shape = shape,
+        colors = colors,
+        interactionSource = interactionSource,
+    )
+}
+
+@Composable
+private fun PvotTextFieldImpl(
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    modifier: Modifier = Modifier,
+    label: String? = null,
+    placeholder: String? = null,
+    supportingText: String? = null,
+    isError: Boolean = false,
+    enabled: Boolean = true,
+    readOnly: Boolean = false,
+    leadingIcon: (@Composable () -> Unit)? = null,
+    trailingIcon: (@Composable () -> Unit)? = null,
+    singleLine: Boolean = false,
+    minLines: Int = 1,
+    maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE,
+    maxLength: Int? = null,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    shape: Shape = PvotTextFieldDefaults.Shape,
+    colors: PvotTextFieldColors = PvotTextFieldDefaults.themeColors(),
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+) {
     val focused by interactionSource.collectIsFocusedAsState()
     val focusRequester = remember { FocusRequester() }
-    val floated = label != null && (focused || value.isNotEmpty())
+    val floated = label != null && (focused || value.text.isNotEmpty())
 
     val floatProgress by
         animateFloatAsState(
@@ -211,7 +329,7 @@ public fun PvotTextField(
             BasicTextField(
                 value = value,
                 onValueChange = { next ->
-                    if (maxLength == null || next.length <= maxLength) onValueChange(next)
+                    if (maxLength == null || next.text.length <= maxLength) onValueChange(next)
                 },
                 modifier = Modifier.weight(1f).focusRequester(focusRequester),
                 enabled = enabled,
@@ -246,7 +364,9 @@ public fun PvotTextField(
                         }
                         Box(modifier = Modifier.padding(top = labelTopPadding)) {
                             val showPlaceholder =
-                                placeholder != null && value.isEmpty() && (label == null || floated)
+                                placeholder != null &&
+                                    value.text.isEmpty() &&
+                                    (label == null || floated)
                             if (showPlaceholder) {
                                 Text(
                                     text = placeholder.orEmpty(),
@@ -302,10 +422,10 @@ public fun PvotTextField(
                 }
                 if (maxLength != null) {
                     Text(
-                        text = "${value.length}/$maxLength",
+                        text = "${value.text.length}/$maxLength",
                         style = MaterialTheme.typography.bodySmall,
                         color =
-                            if (value.length >= maxLength) colors.errorColor
+                            if (value.text.length >= maxLength) colors.errorColor
                             else colors.supportingTextColor,
                     )
                 }
