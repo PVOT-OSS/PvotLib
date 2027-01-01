@@ -102,6 +102,8 @@ public fun PvotBottomSheet(
     LaunchedEffect(visible) {
         if (visible) {
             shown = true
+            // A cancelled hide can leave the sheet part-way down; drive it back up.
+            sheetState.show()
         } else if (shown) {
             sheetState.hide()
             shown = false
